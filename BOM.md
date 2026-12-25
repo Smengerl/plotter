@@ -25,12 +25,13 @@ All `.stl` files are in the `print/stl/` folder. Preview images are available in
 | 1 | `./print/stl/frame_front.stl`</BR><img src="./print/png/frame_front.png"/> | PLA / PETG |  |
 | optional | `./print/stl/housing_back.stl`</BR><img src="./print/png/housing_back.png"/> | PLA / PETG | In case a housing is required. |
 | optional | `./print/stl/housing_front.stl`</BR><img src="./print/png/housing_front.png"/> | PLA / PETG | In case a housing is required |
-| optional: 4 | `./print/png/housing_feet.stl`</BR><img src="./print/png/housing_feet.png"/> | TPU | Only required if housing is required and no standard rubber dampers are used instead, e.g. [AliExpress](https://de.aliexpress.com/item/1005008240903321.html) |
+| optional: 4 | `./print/stl/housing_feet.stl`</BR><img src="./print/png/housing_feet.png"/> | TPU | Only required if housing is required and no standard rubber dampers are used instead, e.g. [AliExpress](https://de.aliexpress.com/item/1005008240903321.html) |
 | 1 | `./print/stl/paper_guide_back.stl`</BR><img src="./print/png/paper_guide_back.png"/> | PLA / PETG |  |
 | 1 | `./print/stl/paper_guide_front.stl`</BR><img src="./print/png/paper_guide_front.png"/> | PLA / PETG |  |
 | 1 | `./print/stl/paper_bail_lever.stl`</BR><img src="./print/png/paper_bail_lever.png"/> | PLA / PETG |  |
 | 1 | `./print/stl/paper_bail_pusher_front.stl`</BR><img src="./print/png/paper_bail_pusher_front.png"/> | PLA / PETG |  |
 | 1 | `./print/stl/paper_bail_pusher_back.stl`</BR><img src="./print/png/paper_bail_pusher_back.png"/> | PLA / PETG |  |
+| 2 | `./print/stl/paper_bail_roll.stl`</BR><img src="./print/png/paper_bail_roll.png"/> | PLA / PETG |  |
 | 2 | `./print/stl/paper_bail_roll_fork.stl`</BR><img src="./print/png/paper_bail_roll_fork.png"/> | PLA / PETG |  |
 | 2 | `./print/stl/paper_bail_roll_holder.stl`</BR><img src="./print/png/paper_bail_roll_holder.png"/> | PLA / PETG |  |
 | optional | `./print/stl/shaft_connector_flange.stl`</BR><img src="./print/png/shaft_connector_flange.png"> | PLA / PETG | Only required if standard couplers are not used. |
@@ -39,6 +40,45 @@ All `.stl` files are in the `print/stl/` folder. Preview images are available in
 | optional | `./print/stl/pcb_holder.stl`</BR><img src="./print/png/pcb_holder.png"/> | PLA / PETG |  |
 | optional | `./print/stl/cable_management.stl`</BR><img src="./print/png/cable_management.png"> | PLA / PETG | Print as needed |
 
+### Print time and material
+
+**Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PETG (housing feet: TPU), 15 % grid infill, supports (tree, auto) only for `housing_back` and `carriage`.
+
+The STL files are already turned into print orientation: load them as they are (the picture shows each part on the bed). Times and weights are slicer estimates, not measured prints.
+
+**Required**
+
+| Part | On the print bed | Qty | Orientation | Time each | Weight each |
+| ---- | ---------------- | --- | ----------- | --------- | ----------- |
+| `carriage_penholder_base.stl` | <img src="print/png/carriage_penholder_base.png" width="200"/> | 1 | as loaded | 21 min | 4.0 g |
+| `carriage_penholder_connector_screw.stl` | <img src="print/png/carriage_penholder_connector_screw.png" width="200"/> | 1 | as loaded | 20 min | 1.4 g |
+| `carriage.stl` | <img src="print/png/carriage.png" width="200"/> | 1 | as loaded, enable supports | 54 min | 12 g |
+| `flat_steel_flange.stl` | <img src="print/png/flat_steel_flange.png" width="200"/> | 2 | as loaded | 11 min | 0.5 g |
+| `flat_steel_lever.stl` | <img src="print/png/flat_steel_lever.png" width="200"/> | 1 | as loaded | 15 min | 1.0 g |
+| `frame_back.stl` | <img src="print/png/frame_back.png" width="200"/> | 1 | as loaded | 1 h 05 min | 26 g |
+| `frame_front.stl` | <img src="print/png/frame_front.png" width="200"/> | 1 | as loaded | 2 h 10 min | 45 g |
+| `paper_guide_back.stl` | <img src="print/png/paper_guide_back.png" width="200"/> | 1 | as loaded | 38 min | 8.0 g |
+| `paper_guide_front.stl` | <img src="print/png/paper_guide_front.png" width="200"/> | 1 | as loaded | 39 min | 8.0 g |
+| `paper_bail_lever.stl` | <img src="print/png/paper_bail_lever.png" width="200"/> | 1 | as loaded | 20 min | 3.0 g |
+| `paper_bail_pusher_front.stl` | <img src="print/png/paper_bail_pusher_front.png" width="200"/> | 1 | as loaded | 18 min | 2.0 g |
+| `paper_bail_pusher_back.stl` | <img src="print/png/paper_bail_pusher_back.png" width="200"/> | 1 | as loaded | 18 min | 2.0 g |
+| `paper_bail_roll.stl` | <img src="print/png/paper_bail_roll.png" width="200"/> | 2 | as loaded | 17 min | 1.4 g |
+| `paper_bail_roll_fork.stl` | <img src="print/png/paper_bail_roll_fork.png" width="200"/> | 2 | as loaded | 14 min | 2.0 g |
+| `paper_bail_roll_holder.stl` | <img src="print/png/paper_bail_roll_holder.png" width="200"/> | 2 | as loaded | 29 min | 4.3 g |
+| `shaft_end_flange.stl` | <img src="print/png/shaft_end_flange.png" width="200"/> | 1 | as loaded | 12 min | 0.8 g |
+| `solenoid_slider.stl` | <img src="print/png/solenoid_slider.png" width="200"/> | 1 | as loaded | 14 min | 1.5 g |
+| **Total** | | | | **10 h 06 min** | **131 g** |
+
+**Optional**
+
+| Part | On the print bed | Qty | Orientation | Time each | Weight each |
+| ---- | ---------------- | --- | ----------- | --------- | ----------- |
+| `housing_front.stl` | <img src="print/png/housing_front.png" width="200"/> | 1 | as loaded | 2 h 27 min | 54 g |
+| `housing_back.stl` | <img src="print/png/housing_back.png" width="200"/> | 1 | as loaded, enable supports | 2 h 15 min | 49 g |
+| `housing_feet.stl` | <img src="print/png/housing_feet.png" width="200"/> | 4 | as loaded | 13 min | 2.4 g |
+| `shaft_connector_flange.stl` | <img src="print/png/shaft_connector_flange.png" width="200"/> | 1 | as loaded | 19 min | 1.7 g |
+| `pcb_holder.stl` | <img src="print/png/pcb_holder.png" width="200"/> | 1 | as loaded | 45 min | 8.7 g |
+| `cable_management.stl` | <img src="print/png/cable_management.png" width="200"/> | 1 | as loaded | 17 min | 1.4 g |
 
 ## Mechanical hardware 
 
@@ -72,7 +112,7 @@ All `.stl` files are in the `print/stl/` folder. Preview images are available in
 | 36 | M3 x 6 hex socket screws (DIN EN ISO 4762) | general assembly unless otherwise specified |
 | 4 | M3 x 20 hex socket screws (DIN EN ISO 4762) | For shaft stepper |
 | 4 | M3 x 16 hex socket screws (DIN EN ISO 4762) | For tension springs in rollers |
-| 12 | M3 x 0.6 hex nuts (DIN 439-2) | Press into into printed part to counter screws where indicated |
+| 12 | M3 x 0.5 hex nuts (DIN 439-2) | Press into into printed part to counter screws where indicated |
 | 1 | M4 x 16 threaded pin (DIN EN ISO 4027) | For timing belt idler |
 
 
