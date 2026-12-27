@@ -63,7 +63,7 @@ Refer to the `print/stl/` and `print/png/` folders for all printable parts and p
 - `carriage_penholder_base.stl`, `carriage_penholder_connector_screw.stl` — carriage and pen holder
 - `flat_steel_flange.stl`, `flat_steel_lever.stl` — parts that interface with the steel pen-raising strip
 - `paper_bail_*.stl` — paper bail and rollers
-- `paper_guide_front.stl`, `paper_guide_back.stl` — paper gudie
+- `paper_guide_front.stl`, `paper_guide_back.stl` — paper guide
 - `shaft_end_flange.stl`, `shaft_connector_flange.stl` — shaft support parts
 - `solenoid_slider.stl` — slider to make the pull solenoid a push solenoid (optional)
 - `cable_management.stl` — optional cable management clips
