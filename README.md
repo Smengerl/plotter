@@ -11,7 +11,7 @@ This plotter draws vector graphics in G-code format using a pen. It is compatibl
 The plotter's firmware is based on GRBL v1.1, which is a widely used open-source CNC controller firmware.
 It comes with a GUI toolset to transform images provided by the user to drawings in different styles via AI (technical drawing, pencil drawing, oil painting etc.) to send them to the plotter for drawing.
 
-![Assembly overview](./print/zsb/full.png)
+![Assembly overview](./print/rendering/full.png)
 
 > ⚠️ **Work in progress.** Hardware wiring, firmware configuration and the software pipeline are still changing. Known issues are tracked in **[TODO.md](TODO.md)**.
 
@@ -70,22 +70,27 @@ Refer to the `print/stl/` and `print/png/` folders for all printable parts and p
 
 ### Standard hardware (selected)
 
-- 12 mm square rods
+- 10 mm square rods
+- 15 x 2 mm flat steel
 - 6 mm round rods
 - 12 mm steel shaft
 - 2x 6mm linear ball bearings
 - 2x NEMA 17 stepper motors
 - 2GT 5mm timing belt, timing pulley and idler pulley
-- Assorted M2/M3/M4 screws and nuts (details in original BOM)
+- Assorted M2/M3/M4 screws and nuts (quantities in the BOM)
 - Bearings: F624ZZ bearings used in the rollers
 - Springs: compression and extension springs as needed for pen lift and paper drive
 - Pull solenoid 12 V (example: TAU-0530)
 
-For a complete part list including quantities and McMaster/AliExpress references, see the original [BOM](BOM.md) in the repository.
+For a complete part list including quantities and McMaster/AliExpress references, see the [BOM](BOM.md).
 
 ## Assembly
 
-The repository contains step-by-step photos and GIFs in `print/zsb/` that show how parts fit together. The high-level assembly steps are:
+The pictures show how the parts fit together.
+
+![View without housing](./print/rendering/inside.png)
+
+The high-level assembly steps are:
 
 1. Prepare the back frame: press in M3 nuts, install bearings, fit the timing-belt pulley and mount the optical endstop and solenoid.
 
@@ -94,23 +99,23 @@ The repository contains step-by-step photos and GIFs in `print/zsb/` that show h
 3. Join both frame halves: insert the paper guide rods, shaft, and the movable flat-steel strip used for pen lifting.
 
 Fully assembled lever mechanism:
-<img src="./print/zsb/lever_assembly.png">
+<img src="./print/rendering/lever_assembly.png">
 
 Fully assembled drive shaft:
-<img src="./print/zsb/drive_assembly.png">
+<img src="./print/rendering/drive_assembly.png">
 
 4. Slide the carriage onto the guide rods and secure the timing belt to the carriage. Fit the belt around the drive and idler pulleys and tension appropriately.
 
 Fully assembled carriage and timing belt mechanism:
-<img src="./print/zsb/carriage_assembly.png">
+<img src="./print/rendering/carriage_assembly.png">
 
 5. Assemble and install the paper bail rollers and springs that hold and move the paper.
 
 Detail for each paper bail roller:
-<img src="./print/zsb/paper_bail_roller_assembly.png">
+<img src="./print/rendering/paper_bail_roller_assembly.png">
 
 Fully assembled paper bail:
-<img src="./print/zsb/paper_bail_assembly.png">
+<img src="./print/rendering/paper_bail_assembly.png">
 
 6. Optionally assemble and attach the housing halves for a finished enclosure.
 
@@ -129,7 +134,7 @@ Assembly steps:
 2. Secure cables with cable ties and cable management clips to avoid interference with moving parts.
 3. Prepare the PCB holder by pressing in the M3 nuts. Screw the Arduino to it. Add the CNC Shield and the stepper drivers. Finally slide the PCB holder over the rods.
 4. Assemble all wires according to [electronics.md](electronics.md).
-5. Attach the housing and fix it to the PCB holder and rods with M3 screws. Make sure the USB port and power jack are accessible.
+5. Attach the housing and fix it to the PCB holder and rods with M3 screws. Make sure the USB port and power jack are accessible. The frame rod on that side is in the way of the power jack, see [issue 11](https://github.com/Smengerl/plotter/issues/11).
 
 ## Firmware
 

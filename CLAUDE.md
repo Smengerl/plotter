@@ -1,34 +1,51 @@
 # G-code pen plotter
 
+## Where the files come from
+
+| Files | Source |
+| ----- | ------ |
+| `print/stl`, `print/png`, `print/zsb/full.png`, `print/rendering` | Fusion design `Plotter_V2`, [AutoExporter](#exporting-the-print-files) |
+| `print/full_export.f3z` | Fusion design `Plotter_V2`, *File > Export*, not in Git (see `.gitignore`) |
+
 ## Exporting the print files
 
-`print/stl`, `print/png` and `print/zsb` are generated from the Fusion design `Plotter_V2` with the
-[AutoExporter](https://github.com/Smengerl/fusion-exporter), expected next to this repository. Never edit them by hand.
-**Whenever something changes in Fusion that shows in a part or a picture, export again.**
+The files are generated with the [AutoExporter](https://github.com/Smengerl/fusion-exporter), expected next to this
+repository. Never edit them by hand. **Whenever something changes in Fusion that shows in a part or a picture, export again.**
 
-With `Plotter_V2` open and active in Fusion, run from the root of this repository (takes about 4 minutes):
+With `Plotter_V2` open and active in Fusion, show the view `full`, then run from the root of this repository:
 
 ```bash
 ../fusion-exporter/fusion_export.py --doc Plotter_V2 export --out print \
-    --width 800 --height 600 --visual shaded_edges --no-render --no-zsb --no-full
+    --width 800 --height 600 --visual shaded_edges --no-zsb \
+    --render-width 842 --render-height 632
 ```
 
-Expected result: the 23 STL files and part pictures listed in `BOM.md`.
-
-### Not reproduced by this command
-
-`print/zsb/` (overview and assembly pictures): they depend on what is visible in the design. Do not overwrite them
-until the visibility is set up.
+Expected result: the 23 STL files and part pictures listed in `BOM.md`, `print/zsb/full.png` and the renderings `full`, `inside`,
+`lever_assembly`, `drive_assembly`, `carriage_assembly`, `paper_bail_roller_assembly` and `paper_bail_assembly`. The renderings
+take several minutes. `--no-zsb` leaves out pictures of sub assemblies, the renderings replace them. The older views `Focus_*`
+are rendered too, but not used (see `.gitignore`).
 
 ### Settings in the Fusion design
 
-- The 23 printed parts have a print bed face.
-- **Still open** (not saved in the design yet): the bought and mirrored parts, whose names start with `_`, have to be
-  excluded from print (`fusion_export.py --doc Plotter_V2 exclude <names> --save`). Until then the export also writes
-  them as `_*.stl` / `_*.png`: delete those before committing. Remove this item once done.
+- The 23 printed parts have a print bed face. All bought and mirrored parts (names start with `_`) are excluded from print.
+- Materials: `PETG`, housing feet `TPU`. A new material also resets the colour.
+- Holes: 2.53 mm where an M3 screw cuts into the plastic, 3.3 mm and more where it goes through.
+- The square of `flat_steel_flange` fits through the 4 mm bearing and is solid (`Vierkant_voll`). It used to have a 2 mm hole
+  that left walls of 0.34 mm.
+- Shaft stepper: M3x20 through a 16 mm flange, 4 mm in the motor. If the flange changes, keep below 4.5 mm.
+- Optical endstops, button module and MOSFET module are simplified. From the printed parts: holes, window, button positions, slot
+  of the button board. Assumed: heights, small components and the whole MOSFET module including its place.
+- `shaft_connector_flange` is the alternative to the bought coupling and sits in the same place: it is hidden in all views.
+- The frame rod collides with the power jack ([issue 11](https://github.com/Smengerl/plotter/issues/11)). The timing belt is not modelled.
+- Known warnings in the timeline: `Abrundung6`, `Starre Gruppe 71`, and "Die Schraube passt nicht mehr" on screws whose hole was
+  changed to 2.53 mm. Parts and positions are correct.
+- `frame_back` and the lever shaft can jump when joints or positions change: compare the positions afterwards.
+- Changing a dimension takes 25 to 50 s. Change several with one `design.modifyParameters` call.
 
 ### After the export
 
-- Look at the pictures, then check `git diff --stat`.
-- Compare the hardware in `BOM.md` with `fusion_export.py --doc Plotter_V2 bom`.
+- Look at the pictures, then check `git diff --stat`. An STL can differ only in how finely curves are divided: that is not a change.
+- Compare the hardware in `BOM.md` with `fusion_export.py --doc Plotter_V2 bom` and the components `_Cylinder head screw *`:
+  4 x M3x4, 1 x M3x5, 50 x M3x6, 5 x M3x16, 4 x M3x20, 14 x M3 nut, M2x12 with nut, M4x16 pin.
 - If an STL changed, slice it again and update weight and print time in `BOM.md`.
+- The design is kept read-only (limit of 10 editable documents). If you unlock it for a change, save and lock it again.
