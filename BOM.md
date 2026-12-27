@@ -9,7 +9,7 @@ This file provides a Bill of Materials for the G-code Pen Plotter project. Quant
 
 ## 3D-printed parts
 
-All `.stl` files are in the `print/stl/` folder. Preview images are available in `print/png/` and assembly images in `print/zsb/`.
+All `.stl` files are in the `print/stl/` folder. Preview images are available in `print/png/` and assembly images in `print/rendering/`.
 
 
 ### 3D-Printed Parts
@@ -18,7 +18,7 @@ All `.stl` files are in the `print/stl/` folder. Preview images are available in
 | ------- | ---- | -------- | ----- |
 | 1 | `./print/stl/carriage_penholder_base.stl`</BR><img src="./print/png/carriage_penholder_base.png"/> | PLA / PETG | Recutting the thread after printing recommended |
 | 1 | `./print/stl/carriage_penholder_connector_screw.stl`</BR><img src="./print/png/carriage_penholder_connector_screw.png"/> | PLA / PETG | |
-| 1 | `./print/stl/carriage.stl`</BR><img src="./print/png/carriage.png"/> | PLA / PETG | |
+| 1 | `./print/stl/carriage.stl`</BR><img src="./print/png/carriage.png"/> | PLA / PETG | The file contains two pieces: the carriage and the belt clamp |
 | 2 | `./print/stl/flat_steel_flange.stl`</BR><img src="./print/png/flat_steel_flange.png"/> | PLA / PETG |  |
 | 1 | `./print/stl/flat_steel_lever.stl`</BR><img src="./print/png/flat_steel_lever.png"/> | PLA / PETG |  |
 | 1 | `./print/stl/frame_back.stl`</BR><img src="./print/png/frame_back.png"/> | PLA / PETG |  |
@@ -53,7 +53,7 @@ The STL files are already turned into print orientation: load them as they are (
 | `carriage_penholder_base.stl` | <img src="print/png/carriage_penholder_base.png" width="200"/> | 1 | as loaded | 21 min | 4.0 g |
 | `carriage_penholder_connector_screw.stl` | <img src="print/png/carriage_penholder_connector_screw.png" width="200"/> | 1 | as loaded | 20 min | 1.4 g |
 | `carriage.stl` | <img src="print/png/carriage.png" width="200"/> | 1 | as loaded, enable supports | 54 min | 12 g |
-| `flat_steel_flange.stl` | <img src="print/png/flat_steel_flange.png" width="200"/> | 2 | as loaded | 11 min | 0.5 g |
+| `flat_steel_flange.stl` | <img src="print/png/flat_steel_flange.png" width="200"/> | 2 | as loaded | 12 min | 0.6 g |
 | `flat_steel_lever.stl` | <img src="print/png/flat_steel_lever.png" width="200"/> | 1 | as loaded | 15 min | 1.0 g |
 | `frame_back.stl` | <img src="print/png/frame_back.png" width="200"/> | 1 | as loaded | 1 h 05 min | 26 g |
 | `frame_front.stl` | <img src="print/png/frame_front.png" width="200"/> | 1 | as loaded | 2 h 10 min | 45 g |
@@ -67,7 +67,9 @@ The STL files are already turned into print orientation: load them as they are (
 | `paper_bail_roll_holder.stl` | <img src="print/png/paper_bail_roll_holder.png" width="200"/> | 2 | as loaded | 29 min | 4.3 g |
 | `shaft_end_flange.stl` | <img src="print/png/shaft_end_flange.png" width="200"/> | 1 | as loaded | 12 min | 0.8 g |
 | `solenoid_slider.stl` | <img src="print/png/solenoid_slider.png" width="200"/> | 1 | as loaded | 14 min | 1.5 g |
-| **Total** | | | | **10 h 06 min** | **131 g** |
+| **Total** | | | | **10 h 08 min** | **131 g** |
+
+**Tip:** print the small parts on one plate. Two `flat_steel_flange`, two `paper_bail_roll`, `flat_steel_lever`, `shaft_end_flange`, `solenoid_slider` and `carriage_penholder_connector_screw` take 39 min together instead of about 2 h one by one.
 
 **Optional**
 
@@ -86,9 +88,11 @@ The STL files are already turned into print orientation: load them as they are (
 | ------- | ---- | ----- |
 | 1 | Pull Solenoid 12V TAU-0530 | [AliExpress](https://de.aliexpress.com/item/32748229525.html) |
 | 2 | Stepper Motor NEMA 17 | Square body recommended, e.g. McMaster Carr Part No: 6627T64 |
-| 3 | 12mm square rod aluminium/steel | Minimum length for A4: 250 mm without housing, 380 mm with housing. |
-| 2 | 6mm round rod aluminium/steel | Minimum length for A4: 250 mm. |
-| 3 | 12mm steel shaft | Minimum length for A4: 250 mm. |
+| 2 | 10 mm square rod aluminium/steel | Frame rods, 380 mm long in the model (with housing). The pockets in the printed parts are 10.3 mm wide. One rod runs through the place of the Arduino power jack, see [issue 11](https://github.com/Smengerl/plotter/issues/11) |
+| 1 | 10 mm square rod aluminium/steel | Paper bail, 282 mm long in the model |
+| 3 | Flat steel 15 x 2 mm | 242 mm long: one for the pen lift, two as paper support |
+| 2 | 6 mm round rod aluminium/steel | Guides of the carriage, 290 mm long in the model |
+| 1 | 12 mm steel shaft | Paper drive, 270 mm long in the model |
 | 2 | Linear ball Bearing (6mm ID, 12mm OD, 19mm length) | example McMaster Carr Part No: 3766n13 |
 | optional: 1 | 5mm/12mm shaft diameter couplings | Alternatively use printed version |
 | 7 | F624ZZ flanged bearings (4mm ID, 13mm OD) | example McMaster Carr Part No: 57155K563 |
@@ -108,11 +112,14 @@ The STL files are already turned into print orientation: load them as they are (
 | ------- | ---- | ----- |
 | 1 | M2 x 12 hex socket screw (DIN EN ISO 4762) | For solenoid pin |
 | 1 | M2 x 0.4 hex nut (DIN 439-2) | For solenoid pin |
-| 6 | M3 x 4 hex socket screws (DIN EN ISO 4762) | for optical endstops and solenoid |
-| 36 | M3 x 6 hex socket screws (DIN EN ISO 4762) | general assembly unless otherwise specified |
-| 4 | M3 x 20 hex socket screws (DIN EN ISO 4762) | For shaft stepper |
-| 4 | M3 x 16 hex socket screws (DIN EN ISO 4762) | For tension springs in rollers |
-| 12 | M3 x 0.5 hex nuts (DIN 439-2) | Press into into printed part to counter screws where indicated |
+| 4 | M3 x 4 hex socket screws (DIN EN ISO 4762) | Optical endstops |
+| 1 | M3 x 5 hex socket screw (DIN EN ISO 4762) | Holds the spring of the paper bail lever at `frame_back` |
+| 42 | M3 x 6 hex socket screws (DIN EN ISO 4762) | General assembly, including solenoid and carriage stepper |
+| optional: 8 | M3 x 6 hex socket screws (DIN EN ISO 4762) | Housing and PCB holder (4), Arduino (4) |
+| 5 | M3 x 16 hex socket screws (DIN EN ISO 4762) | Tension springs in the rollers (4), pen holder (1) |
+| 4 | M3 x 20 hex socket screws (DIN EN ISO 4762) | Shaft stepper. They go 4 mm into the motor, NEMA 17 threads are typically at least 4.5 mm deep |
+| 10 | M3 x 0.5 hex nuts (DIN 439-2) | Press into printed part to counter screws where indicated |
+| optional: 4 | M3 x 0.5 hex nuts (DIN 439-2) | Housing and PCB holder |
 | 1 | M4 x 16 threaded pin (DIN EN ISO 4027) | For timing belt idler |
 
 

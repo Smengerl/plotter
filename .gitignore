@@ -25,3 +25,5 @@ pipeline/input/*
 
 .hf_token
 output/
+# Renderings of older named views, not used in the documentation
+print/rendering/Focus_*.png
