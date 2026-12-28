@@ -32,8 +32,8 @@ params via `$`). Remaining:
   teach procedure (home X_MIN, jog to X_MAX, read MPos) works on the hardware.
 - [ ] **Verify homing + solenoid on the real board** now that `config.h` is
   wired in: `$H` homes X only (no Z/Y move), `M3`/`M5` drive the pen on D11.
-- [ ] **`testing.md` TC9-G M3/M5 order** — `M5` (pen down) → dwell → `M3 S1000`
-  (pen up). Confirm against the assembled hardware.
+- [ ] **`testing.md` TC9-G M3/M5 order** — `M3 S1000` (pen up) → dwell → `M5`
+  (pen down). Confirm against the assembled hardware.
 - [ ] **GRBL startup banner** — `testing.md` §2.0 shows
   `Grbl 1.1h ['$' for help]` + `[MSG:Caution: Unlocked]`; confirm the exact
   strings the shipped build prints.

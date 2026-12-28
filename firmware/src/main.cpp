@@ -68,7 +68,7 @@ extern "C"
 {
     // GRBL is written in C; we declare its main() so C++ can call it.
     int grbl_main(void);
-    // Switches the solenoid off when it stays on too long (solenoid_guard.c)
+    // Limits current and on-time of the solenoid (solenoid_guard.c)
     void solenoid_guard_init(void);
 }
 
