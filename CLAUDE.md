@@ -38,6 +38,8 @@ are rendered too, but not used (see `.gitignore`).
   of the button board. Assumed: heights, small components and the whole MOSFET module including its place.
 - `shaft_connector_flange` is the alternative to the bought coupling and sits in the same place: it is hidden in all views.
 - The frame rod collides with the power jack ([issue 11](https://github.com/Smengerl/plotter/issues/11)). The timing belt is not modelled ([issue 19](https://github.com/Smengerl/plotter/issues/19)).
+- The three extension springs are drawn hooked in and stretched: rollers 25 mm, lever 50 mm (inside the loops). They do not stretch
+  when parts move. If a screw moves, build the spring again.
 - The joints do not show the real movement of the paper bail and the pen lift ([16](https://github.com/Smengerl/plotter/issues/16), [17](https://github.com/Smengerl/plotter/issues/17)).
 - Known warnings in the timeline: `Abrundung6`, `Starre Gruppe 71`, and "Die Schraube passt nicht mehr" on screws whose hole was
   changed to 2.53 mm. Parts and positions are correct.
