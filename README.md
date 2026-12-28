@@ -76,7 +76,7 @@ Refer to the `print/stl/` and `print/png/` folders for all printable parts and p
 - 12 mm steel shaft
 - 2x 6mm linear ball bearings
 - 2x NEMA 17 stepper motors
-- 2GT 5mm timing belt, timing pulley and idler pulley
+- 2GT timing belt (6 mm wide, 650 mm long), timing pulley and idler pulley (20 teeth)
 - Assorted M2/M3/M4 screws and nuts (quantities in the BOM)
 - Bearings: F624ZZ bearings used in the rollers
 - Springs: compression and extension springs as needed for pen lift and paper drive
