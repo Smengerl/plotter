@@ -44,7 +44,11 @@ are rendered too, but not used (see `.gitignore`).
   fixed to `carriage_penholder_base`. For another pen diameter change `d2598` and `d2594` (clamping screw) by the same amount in
   opposite directions, together in one `design.modifyParameters` call: `d2598` alone moves the whole carriage.
 - The belt has no teeth and is straight. The clamp presses it 0.6 mm to the side, so it overlaps the clamp by 43 mm³ in the model.
-- The joints do not show the real movement of the paper bail and the pen lift ([16](https://github.com/Smengerl/plotter/issues/16), [17](https://github.com/Smengerl/plotter/issues/17)).
+- Paper bail: `Umdrehung 44` turns it, from 31° (lower stop) to -1° (open). It is drawn at 25°. The stops are where the lever hits its window in
+  `frame_back`. The forks turn by 15° to both sides (`Umdrehung 109`, `Gabel links dreht`), the rollers turn on their bearings.
+- Never set `Umdrehung 109`, `Schieberegler 76` or another joint without readable `occurrenceOne`/`occurrenceTwo` from a script: Fusion crashes.
+  Move them with the mouse.
+- The joints do not show the real movement of the pen lift ([issue 17](https://github.com/Smengerl/plotter/issues/17)).
 - Known warnings in the timeline: `Abrundung6`, `Starre Gruppe 71`, and "Die Schraube passt nicht mehr" on screws whose hole was
   changed to 2.53 mm. Parts and positions are correct.
 - `frame_back` and the lever shaft can jump when joints or positions change: compare the positions afterwards.
