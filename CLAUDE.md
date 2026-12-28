@@ -28,7 +28,8 @@ are rendered too, but not used (see `.gitignore`).
 ### Settings in the Fusion design
 
 - The 23 printed parts have a print bed face. All bought and mirrored parts (names start with `_`) are excluded from print.
-- Materials: `PETG`, housing feet `TPU`. A new material also resets the colour.
+- Materials: `PETG`, housing feet `TPU`, metal parts steel. A new material also resets the colour.
+- Colours: moving and small printed parts red (`Kunststoff - matt (Rot)`), frame, housing, paper guides and PCB holder grey, feet black.
 - Holes: 2.53 mm where an M3 screw cuts into the plastic, 3.3 mm and more where it goes through.
 - The square of `flat_steel_flange` fits through the 4 mm bearing and is solid (`Vierkant_voll`). It used to have a 2 mm hole
   that left walls of 0.34 mm.
@@ -36,7 +37,8 @@ are rendered too, but not used (see `.gitignore`).
 - Optical endstops, button module and MOSFET module are simplified. From the printed parts: holes, window, button positions, slot
   of the button board. Assumed: heights, small components and the whole MOSFET module including its place.
 - `shaft_connector_flange` is the alternative to the bought coupling and sits in the same place: it is hidden in all views.
-- The frame rod collides with the power jack ([issue 11](https://github.com/Smengerl/plotter/issues/11)). The timing belt is not modelled.
+- The frame rod collides with the power jack ([issue 11](https://github.com/Smengerl/plotter/issues/11)). The timing belt is not modelled ([issue 19](https://github.com/Smengerl/plotter/issues/19)).
+- The joints do not show the real movement of the paper bail and the pen lift ([16](https://github.com/Smengerl/plotter/issues/16), [17](https://github.com/Smengerl/plotter/issues/17)).
 - Known warnings in the timeline: `Abrundung6`, `Starre Gruppe 71`, and "Die Schraube passt nicht mehr" on screws whose hole was
   changed to 2.53 mm. Parts and positions are correct.
 - `frame_back` and the lever shaft can jump when joints or positions change: compare the positions afterwards.
