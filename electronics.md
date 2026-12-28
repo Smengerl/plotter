@@ -36,10 +36,11 @@ match this table.
 | Y    | Paper feed  | **none**                      | no               |
 | Z    | (unused)    | none                          | no               |
 
-- **Both X switches are wired in parallel onto the X_LIMIT pin (D9).** GRBL
-  1.1 on the Uno has only one limit pin per axis, so it cannot tell X_MIN
-  from X_MAX — it only ever reports "X limit tripped".
-- `$H` homes X toward X_MIN. X_MAX is therefore only a hard-limit backstop.
+- **X_MIN is wired to the X_LIMIT pin (D9), X_MAX to the free Y_LIMIT pin
+  (D10).** GRBL 1.1 on the Uno has only one limit pin per axis, so it reports
+  X_MAX as "Y limit" (`Pn:Y`). As a hard limit it stops the machine all the
+  same.
+- `$H` homes X toward X_MIN and does not look at X_MAX.
   The usable X length must be **measured once and stored in `$130`** — see
   [testing.md → TC5b-G "Teach the X-axis length"](testing.md#tc5b-g--teach-the-x-axis-length).
 - **Y has no reference.** `Y = 0` is wherever the axis sits at power-up or
@@ -119,10 +120,10 @@ The recommended solution is a small **stripboard / perfboard distribution board*
 | Z Step (unused) | Z.STEP | D4 | |
 | Z Direction (unused) | Z.DIR | D7 | |
 | Stepper Enable | EN | D8 | active LOW |
-| X endstops **X_MIN + X_MAX** | X- | D9 | both switches in parallel on this one pin |
-| Y endstop *(none)* | Y- | D10 | GRBL `Y_LIMIT` — unused, connect to GND if `$5=1`, see [Endstops](#endstops) |
+| X endstop **X_MIN** | X- | D9 | GRBL `X_LIMIT` |
+| X endstop **X_MAX** | Y- | D10 | GRBL `Y_LIMIT` (Y itself has no endstop), see [Endstops](#endstops) |
 | Pen-lift solenoid | *(see below)* | **D11** | GRBL `SPINDLE_PWM` (needs `VARIABLE_SPINDLE`). Not on the "SpnEn" header — that is **D12**. Tap D11 at the **Z-endstop header** (hard-wired to D11 on the shield) or solder to the D11 pin. |
-| *(Z_LIMIT — unused)* | SpnEn | D12 | relocated here by `VARIABLE_SPINDLE`; connect to GND if `$5=1`, see [Endstops](#endstops) |
+| *(Z_LIMIT — unused)* | SpnEn | D12 | relocated here by `VARIABLE_SPINDLE`; **connect to GND**, see [Endstops](#endstops) |
 | Abort / Reset | -- | A0 | optional |
 | Feed Hold | -- | A1 | optional |
 | Cycle Start | -- | A2 | optional |
@@ -153,7 +154,7 @@ This matches `$100`/`$101` = 5 steps/mm (see
 5. Build and mount the 5 V / GND distribution board (see section above); connect it to the Arduino's 5 V and GND pins.
 6. Route stepper motor and endstop cables through the frame openings into the enclosure.
 7. Connect stepper motors to the X and Y terminals on the shield.
-8. Connect **both X optical endstops** (X_MIN and X_MAX) to the **X-** endstop header (3-pin: GND / 5 V / Signal), signal lines combined onto the one pin; take GND and 5 V from the distribution board. **Read [Endstops](#endstops) first:** the listed modules probably cannot simply be connected in parallel.
+8. Connect the X optical endstops (3-pin: GND / 5 V / Signal): signal of **X_MIN** to the **X-** header (D9), signal of **X_MAX** to the **Y-** header (D10); take GND and 5 V from the distribution board. Connect **D12** ("SpnEn" header) to GND, see [Endstops](#endstops).
 9. Connect the solenoid MOSFET gate circuit to **D11** (tap the Z-endstop header or solder the D11 pin — see [pin mapping](#pin-mapping-cnc-shield-v3--arduino-uno)); connect the gate pull-down GND to the distribution board (see solenoid section below).
 10. Connect the 12 V supply to the **screw terminals on the CNC Shield** (not the Arduino barrel jack).
 11. Secure all cables with cable ties and cable management clips to avoid interference with moving parts.
@@ -166,14 +167,17 @@ The design uses **two optical endstops, both on the X axis** — `X_MIN` at the
 home end and `X_MAX` at the far end. **The Y axis (paper feed) has no
 endstop.** See the [canonical table](#machine-configuration-canonical).
 
-- Both X switch signal lines are combined onto the single **X-** header pin
-  (Arduino D9 = GRBL `X_LIMIT`). GRBL cannot distinguish the two; it only
-  reports "X limit tripped". `$H` homes to X_MIN; the X_MAX position is
+- X_MIN goes to the **X-** header (D9 = GRBL `X_LIMIT`), X_MAX to the **Y-**
+  header (D10 = GRBL `Y_LIMIT`). In a status report `Pn:X` means X_MIN and
+  `Pn:Y` means X_MAX. `$H` homes to X_MIN; the X_MAX position is
   taught into `$130` (see [testing.md → TC5b-G](testing.md#tc5b-g--teach-the-x-axis-length)).
-- The unused `Y_LIMIT` (D10) and `Z_LIMIT` (D12) pins are pulled HIGH by GRBL.
-  With `$5=0` that reads as "clear". With `$5=1` (needed for the listed
-  modules) it reads as **"triggered"**: connect D10 and D12 to GND then.
+- **Do not connect the two modules in parallel on one pin.** The one that is
+  clear holds the line LOW while the other one wants to signal HIGH.
+- The unused `Z_LIMIT` pin (D12) is pulled HIGH by GRBL. With `$5=1` (needed
+  for the listed modules) that reads as **"triggered"**: connect D12 to GND.
   Otherwise GRBL starts in the alarm state when hard limits (`$21=1`) are on.
+- With `$5=1` a module that is not connected also reads as triggered. A broken
+  signal wire is noticed that way.
 - Optical endstops need the +5 V supply pin; mechanical microswitches only need GND and Signal.
 - Internal pull-ups are enabled by GRBL; no external resistors needed for the signal line.
 
@@ -181,16 +185,8 @@ The seller of the [listed module](BOM.md#electronics-high-level) states: signal
 **LOW while the beam is clear, HIGH when it is blocked**. That fits `$5=1`
 ("pin HIGH = triggered").
 
-> **Two of these modules directly in parallel on D9 will probably not work.**
-> The one that is clear holds the line LOW while the other one wants to signal
-> HIGH. Depending on the output stage the signal then never arrives, or the two
-> outputs work against each other. Measure the output before connecting them.
-> Possible solutions are in
-> [issue 41](https://github.com/Smengerl/plotter/issues/41).
-
 > **TODO** ([TODO.md](TODO.md)): `$5=1` is taken from the seller's data and not
-> measured. The test sketch `tc2_endstops` still expects LOW = blocked: set
-> `TRIGGERED_LEVEL` to `HIGH` for these modules.
+> measured. The test sketch `tc2_endstops` expects the same (HIGH = blocked).
 
 ## Solenoid pen lift
 
@@ -250,6 +246,15 @@ third of full power during travel.
   `document_start` and `line_end`): the lowest value that still holds the pen
   fully up during a travel move. Raise it if the pen drifts down; lower it if
   the coil still gets more than warm after a long plot.
+
+### Time limit in the firmware
+
+If the USB connection is lost while the pen is up, no `M5` arrives any more.
+`firmware/src/solenoid_guard.c` therefore switches the solenoid off by itself
+after **15 seconds** without a break. The longest move with the pen up (a whole
+A4 sheet at 3000 mm/min) takes about 6 seconds. The pen is down afterwards; if
+that happens while the plot is on hold, the first move after it draws a line.
+Change the time with `-DSOLENOID_MAX_ON_SECONDS=…` in `platformio.ini`.
 
 ## Hardware verification before flashing GRBL
 

@@ -24,7 +24,7 @@ GRBL default.
 | `$2` | Step port invert mask | bitmask | 0 | bit 0/1/2 = X/Y/Z |
 | `$3` | Direction port invert mask | bitmask | 0 | flip a bit if an axis runs backwards (see calibration) |
 | `$4` | Step enable invert | bool | 0 | A4988: 0 is correct |
-| `$5` | Limit pins invert | bool | **?** | **UNVERIFIED** — `$5=1`: pin HIGH = triggered; `$5=0`: LOW = triggered. Measure your optical modules. |
+| `$5` | Limit pins invert | bool | 1 | `$5=1`: pin HIGH = triggered; `$5=0`: LOW = triggered. From the seller's data, not measured yet. |
 | `$6` | Probe pin invert | bool | 0 | no probe |
 | `$10` | Status report mask | bitmask | 1 | 1 = machine position |
 | `$11` | Junction deviation | mm | 0.01 | |
@@ -90,7 +90,7 @@ set `$101` the same way. Re-check with the paper you actually plot on.
 
 ### X-axis length (`$130`)
 
-GRBL homes X against X_MIN only; X_MAX shares the pin. Measure the usable
+GRBL homes X against X_MIN only. Measure the usable
 length once and store it — full procedure in
 [testing.md → TC5b-G](../testing.md#tc5b-g--teach-the-x-axis-length):
 
@@ -101,6 +101,7 @@ $J=G91 X20 F500      ; repeat until ALARM:1 (X_MAX)
 ?                    ; read MPos:X → usable length
 $X
 $130=<that minus ~3 mm>
+$H                   ; drive away from X_MAX
 $20=1                ; soft limits on
 ```
 
