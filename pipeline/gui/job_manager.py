@@ -212,6 +212,8 @@ async def run_job(
             ctx = ImageContext()
             ctx.metadata["source_path"] = input_path
             ctx.metadata["output_path"] = output_path
+            # Lets long steps (send_gcode) stop in the middle, not only between steps
+            ctx.metadata["cancel_event"] = _cancel_event
 
             logger.info(
                 "Starting job: image='%s' pipeline='%s'",

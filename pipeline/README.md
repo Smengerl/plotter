@@ -481,6 +481,8 @@ backward compatibility.
 | `pen_up_cmd` | `"M3 S1000"` | GRBL command for pen up |
 | `pen_delay_ms` | `100` | Wait after pen down (ms) |
 
+The file always ends with `M5`, so the solenoid is off after the plot.
+
 ---
 
 ### GCode Output
@@ -505,6 +507,12 @@ The step **fails the pipeline** (raises, so the CLI exits non-zero and the
 GUI marks the job `error`) if GRBL reports an `error:` / `ALARM:` during
 streaming, if the device disconnects, or if GRBL is not back in `Idle`
 afterwards. `pygrbl_streamer` on its own only logs these.
+
+On an `ALARM:`, a lost connection or **Cancel** in the GUI it stops sending at
+once. At the end it always switches the pen-lift solenoid off: `M5` after a
+complete plot, a GRBL soft reset (`0x18`) after a problem. If the connection is
+gone it cannot do that. The log then tells you to check the plotter and to
+switch the 12 V supply off if the pen is still lifted.
 
 | Config key | Default | Description |
 | --- | --- | --- |

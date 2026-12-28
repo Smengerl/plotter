@@ -60,9 +60,11 @@ class GCodeGenStep(PipelineStep):
     keep_aspect             True            --keep-aspect
     feedrate_draw           1500            --feedrate-draw
     feedrate_travel         3000            --feedrate-travel
-    pen_down_cmd            "M3 S1000"      --pen-down-cmd
-    pen_up_cmd              "M5"            --pen-up-cmd
+    pen_down_cmd            "M5"            --pen-down-cmd
+    pen_up_cmd              "M3 S1000"      --pen-up-cmd
     pen_delay_ms            100             --pen-delay-ms
+
+    The file always ends with M5, so the solenoid is off after the plot.
     """
 
     name = "Generate G-code (legacy)"
@@ -98,8 +100,8 @@ class GCodeGenStep(PipelineStep):
         keep_aspect: bool = bool(c.get("keep_aspect", True))
         feedrate_draw: int = int(c.get("feedrate_draw", 1500))
         feedrate_travel: int = int(c.get("feedrate_travel", 3000))
-        pen_down_cmd: str = str(c.get("pen_down_cmd", "M3 S1000"))
-        pen_up_cmd: str = str(c.get("pen_up_cmd", "M5"))
+        pen_down_cmd: str = str(c.get("pen_down_cmd", "M5"))
+        pen_up_cmd: str = str(c.get("pen_up_cmd", "M3 S1000"))
         pen_delay_ms: int = int(c.get("pen_delay_ms", 100))
 
         # Scaling factor (px → mm)
@@ -157,7 +159,7 @@ class GCodeGenStep(PipelineStep):
 
             lines.append(pen_down_cmd)
             if pen_delay_ms > 0:
-                lines.append(f"G4 P{pen_delay_ms}  ; Wait for pen")
+                lines.append(f"G4 P{pen_delay_ms / 1000:g}  ; Wait for pen (seconds)")
             lines.append(f"G1 F{feedrate_draw}")
 
             for pt in path[1:]:
@@ -172,6 +174,7 @@ class GCodeGenStep(PipelineStep):
         lines.append("; Done - pen up and return to start position")
         lines.append(pen_up_cmd)
         lines.append(f"G1 X{origin_x:.3f} Y{origin_y + actual_h:.3f} F{feedrate_travel}  ; Paper advance")
+        lines.append("M5  ; Solenoid off")
         lines.append("")
 
         logger.debug("GCodeGenStep: %d lines, %d draw moves", len(lines), total_moves)
@@ -193,8 +196,8 @@ def generate_gcode(
     keep_aspect: bool = True,
     feedrate_draw: int = 1500,
     feedrate_travel: int = 3000,
-    pen_down_cmd: str = "M3 S1000",
-    pen_up_cmd: str = "M5",
+    pen_down_cmd: str = "M5",
+    pen_up_cmd: str = "M3 S1000",
     pen_delay_ms: int = 100,
 ) -> list[str]:
     """Generates GRBL GCode lines from a path list.
