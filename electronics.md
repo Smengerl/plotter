@@ -120,9 +120,9 @@ The recommended solution is a small **stripboard / perfboard distribution board*
 | Z Direction (unused) | Z.DIR | D7 | |
 | Stepper Enable | EN | D8 | active LOW |
 | X endstops **X_MIN + X_MAX** | X- | D9 | both switches in parallel on this one pin |
-| Y endstop *(none)* | Y- | D10 | GRBL `Y_LIMIT` — **leave unconnected** |
+| Y endstop *(none)* | Y- | D10 | GRBL `Y_LIMIT` — unused, connect to GND if `$5=1`, see [Endstops](#endstops) |
 | Pen-lift solenoid | *(see below)* | **D11** | GRBL `SPINDLE_PWM` (needs `VARIABLE_SPINDLE`). Not on the "SpnEn" header — that is **D12**. Tap D11 at the **Z-endstop header** (hard-wired to D11 on the shield) or solder to the D11 pin. |
-| *(Z_LIMIT — unused)* | Z- | D12 | relocated here by `VARIABLE_SPINDLE`; leave unconnected |
+| *(Z_LIMIT — unused)* | SpnEn | D12 | relocated here by `VARIABLE_SPINDLE`; connect to GND if `$5=1`, see [Endstops](#endstops) |
 | Abort / Reset | -- | A0 | optional |
 | Feed Hold | -- | A1 | optional |
 | Cycle Start | -- | A2 | optional |
@@ -153,7 +153,7 @@ This matches `$100`/`$101` = 5 steps/mm (see
 5. Build and mount the 5 V / GND distribution board (see section above); connect it to the Arduino's 5 V and GND pins.
 6. Route stepper motor and endstop cables through the frame openings into the enclosure.
 7. Connect stepper motors to the X and Y terminals on the shield.
-8. Connect **both X optical endstops** (X_MIN and X_MAX) to the **X-** endstop header (3-pin: GND / 5 V / Signal), signal lines combined onto the one pin; take GND and 5 V from the distribution board. Leave the **Y-** header unconnected.
+8. Connect **both X optical endstops** (X_MIN and X_MAX) to the **X-** endstop header (3-pin: GND / 5 V / Signal), signal lines combined onto the one pin; take GND and 5 V from the distribution board. **Read [Endstops](#endstops) first:** the listed modules probably cannot simply be connected in parallel.
 9. Connect the solenoid MOSFET gate circuit to **D11** (tap the Z-endstop header or solder the D11 pin — see [pin mapping](#pin-mapping-cnc-shield-v3--arduino-uno)); connect the gate pull-down GND to the distribution board (see solenoid section below).
 10. Connect the 12 V supply to the **screw terminals on the CNC Shield** (not the Arduino barrel jack).
 11. Secure all cables with cable ties and cable management clips to avoid interference with moving parts.
@@ -170,18 +170,27 @@ endstop.** See the [canonical table](#machine-configuration-canonical).
   (Arduino D9 = GRBL `X_LIMIT`). GRBL cannot distinguish the two; it only
   reports "X limit tripped". `$H` homes to X_MIN; the X_MAX position is
   taught into `$130` (see [testing.md → TC5b-G](testing.md#tc5b-g--teach-the-x-axis-length)).
-- The **Y-** header stays unconnected. If hard limits (`$21=1`) are enabled,
-  make sure the unused `Y_LIMIT` (D10) and `Z_LIMIT` (D12) pins are not
-  floating into a "triggered" state — GRBL's internal pull-ups plus the
-  correct `$5` value should leave them reading "clear".
+- The unused `Y_LIMIT` (D10) and `Z_LIMIT` (D12) pins are pulled HIGH by GRBL.
+  With `$5=0` that reads as "clear". With `$5=1` (needed for the listed
+  modules) it reads as **"triggered"**: connect D10 and D12 to GND then.
+  Otherwise GRBL starts in the alarm state when hard limits (`$21=1`) are on.
 - Optical endstops need the +5 V supply pin; mechanical microswitches only need GND and Signal.
 - Internal pull-ups are enabled by GRBL; no external resistors needed for the signal line.
 
-> **TODO** ([TODO.md](TODO.md)): the correct `$5` (invert limit pins) value is
-> **unverified**. In GRBL 1.1, `$5=1` means "pin HIGH = triggered", `$5=0`
-> means "pin LOW = triggered". Measure the real module output (beam clear vs.
-> blocked) and set `$5` accordingly. Also confirm the two parallel X switches
-> can share D9 without an output clash (open-collector / wired-OR).
+The seller of the [listed module](BOM.md#electronics-high-level) states: signal
+**LOW while the beam is clear, HIGH when it is blocked**. That fits `$5=1`
+("pin HIGH = triggered").
+
+> **Two of these modules directly in parallel on D9 will probably not work.**
+> The one that is clear holds the line LOW while the other one wants to signal
+> HIGH. Depending on the output stage the signal then never arrives, or the two
+> outputs work against each other. Measure the output before connecting them.
+> Possible solutions are in
+> [issue 41](https://github.com/Smengerl/plotter/issues/41).
+
+> **TODO** ([TODO.md](TODO.md)): `$5=1` is taken from the seller's data and not
+> measured. The test sketch `tc2_endstops` still expects LOW = blocked: set
+> `TRIGGERED_LEVEL` to `HIGH` for these modules.
 
 ## Solenoid pen lift
 
@@ -205,8 +214,11 @@ MOSFET source    -- GND
 gate --[10 kOhm]-- GND   (pull-down: MOSFET off at power-up)
 ```
 
-- Use a logic-level N-channel MOSFET (e.g. IRLZ44N, 2N7000).
+- Use a logic-level N-channel MOSFET (e.g. IRLZ44N). A 2N7000 is too small for the solenoid (0.5 to 1.5 A).
 - The flyback diode (e.g. 1N4007) is **mandatory** to protect the MOSFET from inductive kick.
+- With the [listed MOSFET module](BOM.md#electronics-high-level) the MOSFETs and the parts at the gate are already on the board: D11 to
+  `TRIG/PWM`, GND to `GND`, 12 V supply to `VIN+`/`VIN-`, solenoid to `OUT+`/`OUT-`. **No flyback diode is visible on the pictures of the
+  module:** connect the 1N4007 at the solenoid terminals, ring (cathode) to `OUT+`. An optocoupler is not visible either.
 - Test the solenoid switching with a bench supply and current-limited setup before connecting to the full system.
 - If you use an opto-isolated MOSFET *module* rather than a bare MOSFET, note
   that GRBL's spindle PWM carrier is ~1 kHz — fine at `S1000` (steady on), but
