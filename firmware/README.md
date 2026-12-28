@@ -117,7 +117,7 @@ $120=200     ; X acceleration (mm/s²)
 $121=200     ; Y acceleration (mm/s²)
 $130=220     ; X max travel (mm) — PLACEHOLDER, teach it (see below)
 $131=300     ; Y max travel (mm) — soft-limit bound only (Y has no endstop)
-$5=1         ; invert limit pins — UNVERIFIED, check module polarity (see ../TODO.md)
+$5=1         ; limit pins: HIGH = triggered — not measured yet (see ../TODO.md)
 $20=0        ; Soft limits OFF (enable to 1 only after $130 is taught)
 $21=0        ; Hard limits OFF (enable to 1 after wiring is verified)
 $22=1        ; Homing cycle ON
@@ -129,8 +129,8 @@ $30=1000     ; Max spindle "RPM" → maps S1000 to full solenoid drive
 $31=0        ; Min spindle "RPM"
 ```
 
-`$H` homes the **X axis only** — Y has no endstop, Z is disabled. GRBL cannot
-tell X_MIN from X_MAX (they share one limit pin), so after homing you must
+`$H` homes the **X axis only** — Y has no endstop, Z is disabled. X_MAX is
+connected to the free Y limit pin and is only a hard limit, so after homing you must
 **measure the X length and store it in `$130`** — see
 [testing.md → TC5b-G "Teach the X-axis length"](../testing.md#tc5b-g--teach-the-x-axis-length).
 

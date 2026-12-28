@@ -17,8 +17,8 @@
   Machine summary (canonical table: electronics.md "Machine configuration"):
     - Arduino Uno + CNC Shield v3, GRBL 1.1
     - X = carriage, Y = paper feed, Z disabled
-    - 2 optical endstops, BOTH on X (X_MIN + X_MAX), parallel on X_LIMIT (D9);
-      Y has no endstop
+    - 2 optical endstops, BOTH on X: X_MIN on X_LIMIT (D9), X_MAX on Y_LIMIT
+      (D10); Y has no endstop, Z_LIMIT (D12) is tied to GND
     - Homing: X only, toward X_MIN. X_MAX is a hard-limit backstop; the usable
       X length is taught into $130 (testing.md "TC5b-G")
     - Solenoid pen-lift on the spindle PWM output (D11); de-energized = pen
@@ -46,8 +46,9 @@
 #error "VARIABLE_SPINDLE must stay enabled: the pen-lift solenoid is on D11"
 #endif
 
-// Homing cycle: X axis only. Y has no endstop; Z is disabled. GRBL cannot
-// tell X_MIN from X_MAX (they share the X_LIMIT pin), so $H homes to X_MIN.
+// Homing cycle: X axis only, toward X_MIN on the X_LIMIT pin. Y has no
+// endstop; Z is disabled. X_MAX sits on the Y_LIMIT pin, homing does not look
+// at it. As a hard limit ($21=1) it stops the machine like any other.
 #undef  HOMING_CYCLE_0
 #define HOMING_CYCLE_0 (1 << X_AXIS)
 #ifdef  HOMING_CYCLE_1
@@ -61,7 +62,7 @@
 //   $110=3000 $111=3000       max rate (mm/min)
 //   $120=200  $121=200        acceleration (mm/s^2)
 //   $130=<taught> $131=300    max travel (X via TC5b-G)
-//   $5=?                      invert limit pins — UNVERIFIED, see TODO.md
+//   $5=1                      limit pins: HIGH = triggered (measure, see TODO.md)
 //   $20=0 $21=0 $22=1 $23=0 $24=50 $25=800 $27=5
 //   $30=1000 $31=0            spindle range -> S1000 = full solenoid drive
 

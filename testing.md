@@ -110,12 +110,12 @@ pio run -e tc1_x_axis -t upload
 ### TC2 — Endstops
 
 The machine has **two optical endstops, both on the X axis** (X_MIN + X_MAX),
-wired in parallel onto the single `X_LIMIT` pin (D9). None on Y. See
+X_MIN on D9 and X_MAX on D10. None on Y. See
 [electronics.md → Machine configuration](electronics.md#machine-configuration-canonical).
-The sketch cannot tell the two switches apart (neither can GRBL) — you
-confirm which physical end was reached.
+The sketch checks which switch fired; you confirm which physical end was
+reached.
 
-**Goal:** Both X switches trigger `X_LIMIT` at the correct ends and in the correct sense.
+**Goal:** Each X switch triggers its own pin at the correct end and in the correct sense.
 
 **Flash:**
 
@@ -127,14 +127,14 @@ pio run -e tc2_endstops -t upload
 
 | Step | Action | Expected |
 |------|--------|----------|
-| 1 | Prompts operator to centre the carriage; checks `X_LIMIT` (D9) | Reads HIGH (open) |
-| 2 | Drives slowly toward X_MIN until D9 goes active; stops; backs off | Stops at front/left end |
+| 1 | Prompts operator to centre the carriage; checks D9 and D10 | Both read LOW (clear) |
+| 2 | Drives slowly toward X_MIN until a switch fires; stops; backs off | D9 fires at the front/left end |
 | 3 | Asks: "stopped at the FRONT/LEFT end (X_MIN)?" | Operator confirms |
-| 4 | Drives slowly toward X_MAX until D9 goes active; stops; backs off | Stops at back/right end |
+| 4 | Drives slowly toward X_MAX until a switch fires; stops; backs off | D10 fires at the back/right end |
 | 5 | Asks: "stopped at the BACK/RIGHT end (X_MAX)?" | Operator confirms |
 | 6 | Prints PASS / FAIL | — |
 
-**Endstop logic:** the sketch reads the raw pin (LOW = beam blocked). Under
+**Endstop logic:** the sketch reads the raw pin (HIGH = beam blocked). Under
 GRBL this is governed by `$5` — see the TODO in
 [electronics.md → Endstops](electronics.md#endstops).
 
@@ -142,9 +142,9 @@ GRBL this is governed by `$5` — see the TODO in
 
 | Symptom | Likely cause | Fix |
 |---------|-------------|-----|
-| `X_LIMIT` reads active at idle | A switch is blocked, wiring shorted, or module polarity inverted | Check placement/wiring; if idle is genuinely LOW, invert `TRIGGERED_LEVEL` in the sketch and set `$5` the other way |
+| A pin reads active at idle | A switch is blocked or not connected, or module polarity inverted | Check placement/wiring; if idle is genuinely HIGH, invert `TRIGGERED_LEVEL` in the sketch and set `$5` the other way |
 | Limit never fires at an end | No 5 V on the header, signal wire missing, or that switch not in the beam path | Check the 3-pin connector (GND/5V/SIG); adjust the switch mount |
-| One end works, the other doesn't | Only one of the two switch signals reaches D9 | Check how the two outputs are combined onto the X- pin (diode-OR / wired-OR) |
+| The other endstop fired | X_MIN and X_MAX plugs swapped, or the motor runs the wrong way round | Swap the plugs, or see the next row |
 | Direction reversed (hits X_MAX when driving toward X_MIN) | X DIR sense inverted | Flip the DIR level in the sketch; under GRBL set `$3=1` |
 
 ---
@@ -274,8 +274,8 @@ After this, run **TC5b-G** to measure and store the X-axis length.
 
 ### TC5b-G — Teach the X-axis length
 
-GRBL homes X against X_MIN only. X_MAX shares the same limit pin, so its
-position must be measured once and stored in `$130`.
+GRBL homes X against X_MIN only. The position of X_MAX must be measured once
+and stored in `$130`.
 
 ```gcode
 $21=1                 ; enable hard limits so X_MAX stops the jog
@@ -292,6 +292,7 @@ $J=G91 X20 F500       ; repeat until ALARM:1 (X_MAX reached)
 ?                     ; note the last MPos:X before the alarm = usable X length
 $X                    ; clear the alarm
 $130=<that value minus ~3 mm>   ; store X max travel
+$H                    ; drive away from X_MAX (hard limits are off while homing)
 $20=1                 ; enable soft limits — moves are now bounded
 ```
 
@@ -301,8 +302,8 @@ direction, acceleration and squaring, see
 
 | Symptom | Likely cause | Fix |
 |---------|-------------|-----|
-| No `ALARM:1` at the far end | X_MAX not wired to `X_LIMIT` (D9), or `$21=0` | Check both X switches share D9; set `$21=1` |
-| `ALARM:1` immediately on `$H` | X_MAX (or X_MIN) stuck triggered, or `$5` inverted | Check optical alignment; verify `$5` (see TODO.md) |
+| No `ALARM:1` at the far end | X_MAX not wired to `Y_LIMIT` (D10), or `$21=0` | Check that `Pn:Y` appears when X_MAX is blocked (TC6-G); set `$21=1` |
+| Alarm as soon as `$21=1` is set or at power-up | A switch stuck triggered or not connected, D12 not on GND, or `$5` inverted | Check `Pn:` in the status (TC6-G): `X` = X_MIN, `Y` = X_MAX, `Z` = D12; verify `$5` (see TODO.md) |
 
 ---
 
@@ -310,8 +311,8 @@ direction, acceleration and squaring, see
 
 **Goal:** Confirm both X endstops read as open when the carriage is clear, and that each one is seen by GRBL.
 
-Both X switches sit on the `X_LIMIT` pin, so GRBL reports **`Pn:X` for either
-one** — it cannot tell them apart. There is no `Pn:Y` (Y has no endstop).
+GRBL reports **X_MIN as `Pn:X`** and **X_MAX as `Pn:Y`**, because X_MAX is
+connected to the free `Y_LIMIT` pin. `Pn:Z` must never appear (D12 on GND).
 
 **Step 1 — Status check with carriage in the middle:**
 
@@ -331,14 +332,16 @@ Block the X_MIN optical sensor with a finger, then send `?`.
 Expected: status contains `Pn:X`. Unblock — confirm `Pn:X` disappears.
 
 **Step 3 — Trigger X_MAX by hand:**  
-Block the X_MAX optical sensor — confirm `Pn:X` appears again (same flag as
-X_MIN), then disappears when released.
+Block the X_MAX optical sensor — confirm `Pn:Y` appears, then disappears when
+released.
 
 | Observation | Meaning |
 |-------------|---------|
-| `Pn:X` only when expected | Endstop wiring correct |
-| `Pn:X` always present | Sensor permanently triggered or signal wire shorted |
-| `Pn:X` never appears | No 5 V on header, broken signal wire, or sensor faulty |
+| `Pn:X` / `Pn:Y` only when expected | Endstop wiring correct |
+| `Pn:X` or `Pn:Y` always present | Sensor permanently triggered, no 5 V, broken signal wire, or `$5` inverted |
+| `Pn:X` or `Pn:Y` never appears | Signal wire shorted to GND or sensor faulty |
+| `Pn:Z` present | D12 is not connected to GND |
+| `Pn:X` when X_MAX is blocked | The two plugs are swapped |
 
 ---
 
@@ -459,6 +462,10 @@ M5
 G4 P1
 M3 S1000
 ```
+
+**Time limit:** send `M3 S350` and wait. The firmware must switch the solenoid
+off by itself after about 15 seconds (see
+[electronics.md](electronics.md#time-limit-in-the-firmware)). Then send `M5`.
 
 **Failure hints:**
 

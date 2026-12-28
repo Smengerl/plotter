@@ -13,7 +13,7 @@ Inline `TODO:` markers throughout the docs point back here.
 
 The machine layout is now settled and captured in
 [electronics.md → Machine configuration](electronics.md#machine-configuration-canonical):
-**2 optical endstops both on X (X_MIN + X_MAX) on D9, no Y endstop, X-only
+**2 optical endstops both on X (X_MIN on D9, X_MAX on D10), no Y endstop, X-only
 homing, solenoid on D11 via `VARIABLE_SPINDLE`.** `config.h`, `electronics.md`,
 `testing.md` and `firmware/README.md` were updated to match, and
 `firmware/src/config.h` is now actually wired into the build (`-include`;
@@ -21,11 +21,8 @@ it overrides `HOMING_CYCLE_0` and asserts `VARIABLE_SPINDLE`, machine
 params via `$`). Remaining:
 
 - [ ] **Optical-endstop polarity / `$5` is not measured.** The seller states
-  LOW = clear, HIGH = blocked, that means `$5=1`. Measure it, then set `$5`
-  and `TRIGGERED_LEVEL` in `tc2_endstops`. With `$5=1` the unused pins D10 and
-  D12 have to be connected to GND.
-- [ ] **Two endstop modules in parallel on D9 will probably not work** with
-  this polarity, see [issue 41](https://github.com/Smengerl/plotter/issues/41).
+  LOW = clear, HIGH = blocked, that means `$5=1` and `TRIGGERED_LEVEL = HIGH`
+  in `tc2_endstops`. Measure it and change both if it is the other way round.
 - [ ] **Tune the solenoid holding current.** `grbl_a4_pen.toml` now pulls the
   pen up at `S1000` then holds at `S350` (~35 % PWM). Find the lowest hold
   value that reliably keeps the pen up during travel, and check the coil is
@@ -46,5 +43,4 @@ params via `$`). Remaining:
 - [ ] **No schematic / wiring diagram.** `electronics.md` describes the 5 V/GND
   distribution board and the solenoid MOSFET circuit in text + ASCII only.
   Add a proper schematic (or at least annotated photos) for: the MOSFET
-  gate/flyback/pull-down circuit, and how the two X optical endstops are
-  combined onto D9.
+  gate/flyback/pull-down circuit and the two X optical endstops.

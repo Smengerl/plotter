@@ -17,7 +17,7 @@
   Pen lift      : Solenoid on Spindle PWM output (D11 on CNC Shield)
                   → driven via N-channel MOSFET with flyback diode
                   → controlled via G-code M3 Sxxx / M5
-  Endstops      : 2× optical, wired to X_MIN (D9) and Y_MIN (D10)
+  Endstops      : 2× optical, both on X: X_MIN (D9) and X_MAX (D10)
 
   GRBL pin mapping (CNC Shield v3 → Arduino Uno)
   ──────────────────────────────────────────────
@@ -30,8 +30,8 @@
   Z Step            Z.STEP         D4  (unused)
   Z Direction       Z.DIR          D7  (unused)
   Stepper Enable    EN             D8  (active LOW → A4988 enabled)
-  X min endstop     X-             D9
-  Y min endstop     Y-             D10
+  X_MIN endstop     X-             D9   (GRBL: X_LIMIT)
+  X_MAX endstop     Y-             D10  (GRBL: Y_LIMIT, Y has no endstop)
   Spindle PWM       SpnEn/D11      D11 → pen-lift solenoid MOSFET gate
   Abort / Reset     A0
   Feed Hold         A1
@@ -68,12 +68,15 @@ extern "C"
 {
     // GRBL is written in C; we declare its main() so C++ can call it.
     int grbl_main(void);
+    // Switches the solenoid off when it stays on too long (solenoid_guard.c)
+    void solenoid_guard_init(void);
 }
 
 // The Arduino framework calls setup() once and then loop() forever.
 // We never return from grbl_main(), so setup() is the whole program.
 extern "C" void setup()
 {
+    solenoid_guard_init();
     grbl_main(); // never returns
 }
 
