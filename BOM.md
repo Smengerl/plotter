@@ -86,13 +86,14 @@ The STL files are already turned into print orientation: load them as they are (
 
 | Quantity | Part | Notes |
 | ------- | ---- | ----- |
-| 1 | Pull Solenoid 12V TAU-0530 | 10 mm stroke, 30 x 16.5 x 13 mm (seller's data). The pen lift uses 8.5 mm of it. [AliExpress](https://de.aliexpress.com/item/32748229525.html) |
+| 1 | Pull Solenoid 12V TAU-0530 | 10 mm stroke, body 30 x 15 x 13 mm, 2 x M3 thread, plunger 6 mm (seller's drawing). The pen lift uses 8.5 mm of the stroke. For the force see [below](#solenoid-force). [AliExpress](https://de.aliexpress.com/item/32748229525.html). Alternative with the same body and stroke: [JF-0530B](https://www.otronic.nl/en/solenoid-12v-push-and-pull-300ma-jf-0530b), check the mounting holes, they are M2.5 or M3 depending on the seller |
 | 2 | Stepper Motor NEMA 17 | Square body recommended, e.g. McMaster Carr Part No: 6627T64 |
 | 2 | 10 mm square rod aluminium/steel | Frame rods, 380 mm long in the model (with housing). The pockets in the printed parts are 10.3 mm wide. One rod runs through the place of the Arduino power jack, see [issue 11](https://github.com/Smengerl/plotter/issues/11) |
 | 1 | 10 mm square rod aluminium/steel | Paper bail, 282 mm long in the model |
 | 3 | Flat steel 15 x 2 mm | 242 mm long: one for the pen lift, two as paper support |
 | 2 | 6 mm round rod aluminium/steel | Guides of the carriage, 290 mm long in the model |
 | 1 | 12 mm steel shaft | Paper drive, 270 mm long in the model |
+| 1 | Non-slip heat-shrink tube 18 mm, black, 210 mm long | Grip for the paper on the drive shaft. Shrinks to 11 mm or less, so it sits tight on 12 mm. About 13.5 mm outside after shrinking (calculated). Cut it longer, shrink it (60 to 105 °C), then trim it to 210 mm: it must not run into the frames. [AliExpress](https://de.aliexpress.com/item/1005008548313778.html), choose 18 mm. Alternative: [Quadrios 23CA218](https://www.rapidonline.com/quadrios-23ca218-heatshrink-1m-black-18mm-non-slip-2-1-shrinkage-06-3447), 18 mm, 2:1, non-slip |
 | 2 | Linear ball Bearing (6mm ID, 12mm OD, 19mm length) | example McMaster Carr Part No: 3766n13 |
 | optional: 1 | 5mm/12mm shaft diameter couplings | Alternatively use printed version |
 | 7 | F624ZZ flanged bearings (4mm ID, 13mm OD) | example McMaster Carr Part No: 57155K563 |
@@ -105,6 +106,23 @@ The STL files are already turned into print orientation: load them as they are (
 | 1 | 2GT timing belt idler pulley, 20 teeth, for 6 mm belt | Example for the dimensions: McMaster Carr Part No: 3693N11 (HTD as well) |
 | 1 | Pen, up to 11 mm in diameter | The model shows a simple pen with 10 mm |
 
+
+### Solenoid force
+
+Read from the curves of the [seller](https://de.aliexpress.com/item/32748229525.html) of the TAU-0530, not measured. 0 mm is fully pulled in, 100 gf are about 1 N.
+
+| Way still to go | 18 W (10 % duty) | 7.2 W (25 %) | 3.6 W (50 %) |
+| --------------- | ---------------- | ------------ | ------------ |
+| 0 mm | 600 gf | 530 gf | 480 gf |
+| 1 mm | 300 gf | 190 gf | - |
+| 2 mm | 235 gf | 130 gf | 70 gf |
+| 4 mm | 152 gf | 62 gf | 28 gf |
+| 6 mm | 93 gf | 28 gf | - |
+| 8 mm | 47 gf | - | - |
+
+- The seller states both 25 ohm (5.8 W at 12 V) and about 18 W. Measure the resistance of the coil: 8 ohm means 18 W, 25 ohm means 5.8 W.
+- At the start of the 8.5 mm stroke there is **hardly any force**. This is worked on in [issue 31](https://github.com/Smengerl/plotter/issues/31).
+- Same size, other makers: [Transmotec F0530L](https://transmotec.com/product/F0530L-12V/) has 205 gf at 4 mm and 72 gf at 8 mm with 17 W, but a body of 10 x 15 x 30 mm.
 
 ### Fasteners and small hardware
 
@@ -132,6 +150,7 @@ The STL files are already turned into print orientation: load them as they are (
 | 1 | Arduino Uno |  |
 | 1 | Arduino Uno CNC Shield incl. 2 Stepper Drivers (DRV8825, A4988, or similar) |  |
 | 1 | 12V Power supply, 5.5 x 2.1mm | e.g. aliexpress.com/item/32874871456.html |
-| 1 | TZT1 MOSFET Driver | drives solenoid, e.g. aliexpress.com/item/32803005422.html |
+| 1 | MOSFET switch module "XY-MOS", 2 x AOD4184 (D4184) in parallel, 5-36 V, 15 A | Switches the solenoid. Trigger 3.3-20 V, PWM up to 20 kHz, 34 x 17 x 12 mm, two 2 mm holes. [AliExpress](https://de.aliexpress.com/item/32803005422.html). The same type is sold by many shops as "D4184 dual MOSFET module 15 A 400 W", e.g. [Bastelgarage](https://www.bastelgarage.ch/15a-400w-mosfet-driver-5-36v-dc) or [ProtoSupplies](https://protosupplies.com/product/high-power-dual-mosfet-switch-module/) |
+| 1 | Diode 1N4007 | Flyback diode across the solenoid, mandatory. None is visible on the MOSFET module, see [electronics.md](electronics.md#solenoid-pen-lift) |
 | 1 | 4 pushbutton module | aliexpress.com/item/1005007272677522.html |
-| 2 | Optical endstop | e.g. aliexpress.com/item/1005006173344380.html |
+| 2 | Optical endstop, 35 x 11 mm board, holes 28 mm apart, 6 mm slot, 3-pin XH plug, 1 m cable | 2.7-5 V, output HIGH when the beam is blocked (seller's data). [AliExpress](https://de.aliexpress.com/item/1005006173344380.html), shown as no longer available in December 2026. Alternatives must have the same board: the pocket in the frame is 36 x 12 mm. The [PiBot endstop Rev2.3](https://www.pibot.com/laser-engraver/pibot-optical-endstop-rev2-3.html) has the same holes, but is 15 mm wide and **does not fit**. The fork itself looks like the standard type [ITR9606](https://datasheet.chipsmall.com/ITR9606-F/131535.pdf) (14 x 6 x 10 mm, 5 mm slot) |

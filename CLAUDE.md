@@ -35,8 +35,14 @@ are rendered too, but not used (see `.gitignore`).
 - The square of `flat_steel_flange` fits through the 4 mm bearing and is solid (`Vierkant_voll`). It used to have a 2 mm hole
   that left walls of 0.34 mm.
 - Shaft stepper: M3x20 through a 16 mm flange, 4 mm in the motor. If the flange changes, keep below 4.5 mm.
-- Optical endstops, button module and MOSFET module are simplified. From the printed parts: holes, window, button positions, slot
-  of the button board. Assumed: heights, small components and the whole MOSFET module including its place.
+- Optical endstops, button module and MOSFET module are simplified. Button module: holes, button positions and slot come from the
+  printed parts, heights are assumed.
+- `_Optical endstop` follows the seller's drawing: board 35 x 11 mm, slot 6 mm wide and 3.2 mm off the middle, plug on the side of the
+  fork. Height (10 mm), slot depth and slits come from the data sheet of the ITR9606, which has the same footprint. Its beam is 7.5 mm
+  above the board. Without that data assume 2 mm in the middle of the fork, to be covered completely.
+- `_MOSFET module` (34 x 17 x 12 mm): size from the seller, details measured in photos. Its place is still assumed, there is no fixing.
+- `_shaft_heat_shrink_tube` is 210 mm long and 13.5 mm thick (wall 0.75 mm, calculated from the seller's table).
+- `_Solenoid_TAU0530` is still 16.5 mm deep, the seller's drawing says 15 mm. The plunger and `solenoid_slider` depend on it.
 - `shaft_connector_flange` is the alternative to the bought coupling and sits in the same place: it is hidden in all views.
 - The frame rod collides with the power jack ([issue 11](https://github.com/Smengerl/plotter/issues/11)).
 - The three extension springs are drawn hooked in and stretched: rollers 25 mm, lever 50 mm (inside the loops). They do not stretch

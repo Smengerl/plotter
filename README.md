@@ -73,7 +73,7 @@ Refer to the `print/stl/` and `print/png/` folders for all printable parts and p
 - 10 mm square rods
 - 15 x 2 mm flat steel
 - 6 mm round rods
-- 12 mm steel shaft
+- 12 mm steel shaft with a non-slip heat-shrink tube
 - 2x 6mm linear ball bearings
 - 2x NEMA 17 stepper motors
 - 2GT timing belt (6 mm wide, 650 mm long), timing pulley and idler pulley (20 teeth)

@@ -20,11 +20,12 @@ homing, solenoid on D11 via `VARIABLE_SPINDLE`.** `config.h`, `electronics.md`,
 it overrides `HOMING_CYCLE_0` and asserts `VARIABLE_SPINDLE`, machine
 params via `$`). Remaining:
 
-- [ ] **Optical-endstop polarity / `$5` is unverified.** In GRBL 1.1,
-  `$5=1` → "pin HIGH = triggered", `$5=0` → "pin LOW = triggered". Measure
-  the real module output (beam clear vs. blocked) and set `$5` on the board.
-  Also confirm the two parallel X switches can share D9 without an output
-  clash (open-collector / wired-OR).
+- [ ] **Optical-endstop polarity / `$5` is not measured.** The seller states
+  LOW = clear, HIGH = blocked, that means `$5=1`. Measure it, then set `$5`
+  and `TRIGGERED_LEVEL` in `tc2_endstops`. With `$5=1` the unused pins D10 and
+  D12 have to be connected to GND.
+- [ ] **Two endstop modules in parallel on D9 will probably not work** with
+  this polarity, see [issue 41](https://github.com/Smengerl/plotter/issues/41).
 - [ ] **Tune the solenoid holding current.** `grbl_a4_pen.toml` now pulls the
   pen up at `S1000` then holds at `S350` (~35 % PWM). Find the lowest hold
   value that reliably keeps the pen up during travel, and check the coil is
