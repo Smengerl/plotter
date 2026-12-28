@@ -76,7 +76,7 @@ Refer to the `print/stl/` and `print/png/` folders for all printable parts and p
 - 12 mm steel shaft with a non-slip heat-shrink tube
 - 2x 6mm linear ball bearings
 - 2x NEMA 17 stepper motors
-- 2GT timing belt (6 mm wide, 650 mm long), timing pulley and idler pulley (20 teeth)
+- 2GT timing belt (closed loop, 6 mm wide, 640 mm long), timing pulley and idler pulley (20 teeth)
 - Assorted M2/M3/M4 screws and nuts (quantities in the BOM)
 - Bearings: F624ZZ bearings used in the rollers
 - Springs: compression and extension springs as needed for pen lift and paper drive
@@ -104,7 +104,7 @@ Fully assembled lever mechanism:
 Fully assembled drive shaft:
 <img src="./print/rendering/drive_assembly.png">
 
-4. Slide the carriage onto the guide rods and secure the timing belt to the carriage. Fit the belt around the drive and idler pulleys and tension appropriately.
+4. Slide the carriage onto the guide rods. Remove the belt clamp from the underside of the carriage, put the closed belt around the drive and idler pulleys and into the open pocket of the carriage, then fit the clamp again. Tension the belt by pulling the frame halves apart on the square rods, about 258 mm clear distance, and tighten the screws of the frame.
 
 Fully assembled carriage and timing belt mechanism:
 <img src="./print/rendering/carriage_assembly.png">
@@ -142,7 +142,7 @@ Assembly steps:
 2. Secure cables with cable ties and cable management clips to avoid interference with moving parts.
 3. Prepare the PCB holder by pressing in the M3 nuts. Screw the Arduino to it. Add the CNC Shield and the stepper drivers. Finally slide the PCB holder over the rods.
 4. Assemble all wires according to [electronics.md](electronics.md).
-5. Attach the housing and fix it to the PCB holder and rods with M3 screws. Make sure the USB port and power jack are accessible. The frame rod on that side is in the way of the power jack, see [issue 11](https://github.com/Smengerl/plotter/issues/11).
+5. Attach the housing and fix it to the PCB holder and rods with M3 screws. Make sure the USB port and power jack are accessible. The frame rod on that side is the shorter one, it ends before the power jack.
 
 ## Firmware
 

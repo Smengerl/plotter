@@ -29,7 +29,7 @@ are rendered too, but not used (see `.gitignore`).
 
 - The 23 printed parts have a print bed face. All bought and mirrored parts (names start with `_`) are excluded from print.
 - Materials: `PETG`, housing feet `TPU`, metal parts steel. A new material also resets the colour.
-- Colours: moving and small printed parts red (`Kunststoff - matt (Rot)`), frame, housing, paper guides and PCB holder grey, feet black.
+- Colours: all printed parts red (`Kunststoff - matt (Rot)`), only `housing_front` and `housing_back` white (`Kunststoff - matt (Weiß)`), feet black.
 - Stepper motors: laminated core (`Körper11`) matt black, end caps, shaft and screws metal, connector white. The cables are hidden.
 - Holes: 2.53 mm where an M3 screw cuts into the plastic, 3.3 mm and more where it goes through.
 - The square of `flat_steel_flange` fits through the 4 mm bearing and is solid (`Vierkant_voll`). It used to have a 2 mm hole
@@ -44,19 +44,23 @@ are rendered too, but not used (see `.gitignore`).
 - `_shaft_heat_shrink_tube` is 210 mm long and 13.5 mm thick (wall 0.75 mm, calculated from the seller's table).
 - `_Solenoid_TAU0530` is still 16.5 mm deep, the seller's drawing says 15 mm. The plunger and `solenoid_slider` depend on it.
 - `shaft_connector_flange` is the alternative to the bought coupling and sits in the same place: it is hidden in all views.
-- The frame rod collides with the power jack ([issue 11](https://github.com/Smengerl/plotter/issues/11)).
+- The frame rod on the side of the Arduino power jack is 348 mm long and ends in `pcb_holder`, 3 mm before the jack. The other one is 388 mm long.
+- `_Paper A4` lies upright between the guides, bent over the shaft and under the rollers. It is only visible in `full`: hide it in every other view.
+- The pen line needs the notch in the paper guides (`Aussparung Stiftlinie`, 14 mm). It is made in `paper_guide_front` before the mirror feature, so
+  both guides get it.
+- The numbers behind frame, belt and guides are in [docs/design/calculation.md](docs/design/calculation.md).
 - The three extension springs are drawn hooked in and stretched: rollers 25 mm, lever 50 mm (inside the loops). They do not stretch
   when parts move. If a screw moves, build the spring again.
 - `_Pen` and `_Timing belt` are simplified bought parts. The pen is 10 mm thick, its tip is on the paper (z 35 mm) and it is
   fixed to `carriage_penholder_base`. For another pen diameter change `d2598` and `d2594` (clamping screw) by the same amount in
   opposite directions, together in one `design.modifyParameters` call: `d2598` alone moves the whole carriage.
 - The belt has no teeth and is straight. The clamp presses it 0.6 mm to the side, so it overlaps the clamp by 43 mm³ in the model.
-- Paper bail: `Umdrehung 44` turns it, from 31° (lower stop) to -1° (open). It is drawn at 25°. The stops are where the lever hits its window in
+- Paper bail: `Umdrehung 44` turns it, from 31° (lower stop) to -1° (open). It is drawn at 25.4°, where the rollers touch the paper on the shaft. The stops are where the lever hits its window in
   `frame_back`. The forks turn by 15° to both sides (`Umdrehung 109`, `Gabel links dreht`), the rollers turn on their bearings.
 - Pen lift: drive `Solenoid hebt Schieber`, 0 (off, pen on the paper) to 8.5 mm (pulled in, pen tip 5.5 mm up). Two motion links turn
   the lever with the flat steel (`Umdrehung 50`, 0 to 23°) and the pen holder (`Stifthalter wippt`, 0 to -8.6°). The TAU-0530 has a stroke
   of 10 mm, but the ribs of `solenoid_slider` hit its frame after 8.5 mm. If one of these parts changes, calculate the link values again.
-- Carriage: `Wagen faehrt`, -92.5 to 122.5 mm, up to the optical endstops. The compression spring and the belt do not change their shape.
+- Carriage: `Wagen faehrt`, -89.5 to 127.9 mm, where the light beams are covered. The flag touches the bottom of the fork at -94.5 and 132.7 mm. The compression spring and the belt do not change their shape.
 - `Wagen in Ausgangslage` in the timeline cancels 5 mm from the older `Position5`. Do not delete it: the pen would no longer sit in its holder.
 - Never set `Umdrehung 109` or another joint without readable `occurrenceOne`/`occurrenceTwo` from a script: Fusion crashes. Move it with
   the mouse.
