@@ -30,6 +30,7 @@ are rendered too, but not used (see `.gitignore`).
 - The 23 printed parts have a print bed face. All bought and mirrored parts (names start with `_`) are excluded from print.
 - Materials: `PETG`, housing feet `TPU`, metal parts steel. A new material also resets the colour.
 - Colours: moving and small printed parts red (`Kunststoff - matt (Rot)`), frame, housing, paper guides and PCB holder grey, feet black.
+- Stepper motors: laminated core (`Körper11`) matt black, end caps, shaft and screws metal, connector white. The cables are hidden.
 - Holes: 2.53 mm where an M3 screw cuts into the plastic, 3.3 mm and more where it goes through.
 - The square of `flat_steel_flange` fits through the 4 mm bearing and is solid (`Vierkant_voll`). It used to have a 2 mm hole
   that left walls of 0.34 mm.
