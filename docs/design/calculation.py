@@ -1,0 +1,244 @@
+"""Design calculation for the mechanics of the plotter.
+
+Run it to write calculation.md next to this file:
+
+    python docs/design/calculation.py
+
+"Measured" means measured in the Fusion design Plotter_V2, version 95, not on
+the real plotter. All lengths in mm, forces in N.
+"""
+
+from math import pi
+from pathlib import Path
+
+G = 9.81
+
+# ── Frame and belt ───────────────────────────────────────────────────────────
+AXES_NOW = 291.85          # measured, distance between the pulley axes
+CLEAR_NOW = 250.0          # measured, between frame_front and frame_back
+PULLEY = 20 * 2            # 20 teeth, 2 mm pitch
+belts = {b: (b - PULLEY) / 2 for b in (640, 650, 660)}
+WIDER = belts[640] - AXES_NOW
+HALF = WIDER / 2           # each frame half moves by this
+
+# ── Way of the carriage from its drawn position (pen at y = 140) ─────────────
+PEN_Y, CENTRE = 140.0, CLEAR_NOW / 2
+way = {                    # measured, front / back
+    "beam": (119.7, 89.5),     # middle of the beam covered, ITR9606 light barrier
+    "beam2": (122.0, 91.8),    # sensor of 2 mm in the middle of the fork, covered
+    "fork": (124.5, 94.5),     # carriage touches the fork
+    "frame": (125.0, 95.0),    # carriage touches the frame
+}
+WALL = 211.0               # wanted between the side walls of the guides
+LID = 9.5                  # measured, the lid of the guide covers this much paper
+SHEET_W, SHEET_L = 210.0, 297.0
+NECK = 2.4                 # neck of the pen in the model
+
+
+def reach(event):
+    """Pen position from the middle of the sheet, frame halves moved apart."""
+    f, b = way[event]
+    return CENTRE - (PEN_Y - f) + HALF, (PEN_Y + b) - CENTRE + HALF
+
+
+old_guides = WALL - 2 * LID - NECK
+beam, fork = reach("beam"), reach("fork")
+travel = sum(beam)
+PULL_OFF = 5.0
+home_inside = SHEET_W / 2 - (beam[0] - PULL_OFF)   # home position inside the sheet edge
+
+# ── Y: paper feed ────────────────────────────────────────────────────────────
+PEN_TO_CLAMP = 13.6        # measured, pen beside the line shaft / rollers
+HOLD = 5.0                 # assumed, paper the rollers need to hold the sheet
+FREE_END = 5.0             # chosen, distance to the edge at the other end
+y_first = PEN_TO_CLAMP + HOLD
+y_len = SHEET_L - y_first - FREE_END
+
+# ── Pen lift ─────────────────────────────────────────────────────────────────
+ARM_SPRING, ARM_STEEL, ARM_PEN = 9.77, 19.53, 35.03   # measured from the pivot of the pen holder
+WEIGHT = 0.030 * G         # assumed: pen and holder 30 g
+FLAT = 260.0               # longest flat steel of the pen lift, taken as the span
+PLAY = 0.3                 # estimate, all joints together
+CLEARANCE = 3.0            # wanted between tip and paper, worst case
+MODULUS = {"steel": 210e3, "aluminium": 70e3}
+INERTIA = 15 * 2**3 / 12
+SOLENOID = {               # gf over the way still to go, from the seller's curves
+    "8 ohm (18 W)": {0: 600, 1: 300, 2: 235, 3: 190, 4: 152, 5: 120, 6: 93, 7: 69, 8: 47},
+    "25 ohm (5.8 W)*": {0: 530, 1: 190, 2: 130, 3: 90, 4: 62, 5: 42, 6: 28},
+    "Takaha CA0630 (8.3 W)": {4: 2.7 / G * 1000},
+}
+
+
+def pen_lift(spring, material):
+    """Force at the tip, bending loss at the tip, lift the mechanism has to make."""
+    tip = (spring * ARM_SPRING + WEIGHT * ARM_PEN) / ARM_PEN
+    steel = tip * ARM_PEN / ARM_STEEL
+    bend = steel * FLAT**3 / (48 * MODULUS[material] * INERTIA)
+    lost = bend * ARM_PEN / ARM_STEEL
+    return tip, lost, CLEARANCE + PLAY + lost
+
+
+def safety(spring, material, solenoid, stroke):
+    """Force of the solenoid divided by the force needed, at the start of the load."""
+    tip, _, lift = pen_lift(spring, material)
+    return SOLENOID[solenoid][stroke] / 1000 * G / (tip * lift / stroke)
+
+
+GAP = 1.0                  # wanted between flat steel and pen holder, solenoid off
+LOAD_STROKE = 4
+tip1, lost1, lift1 = pen_lift(1.0, "aluminium")
+free_stroke = GAP / (lift1 * ARM_STEEL / ARM_PEN / LOAD_STROKE)
+
+# ── Spring at the pen holder ─────────────────────────────────────────────────
+INSTALLED = 10.5           # measured, length with the pen down
+WIRE, OUTER, COILS, FREE = 0.4, 7.1, 8, 21.0
+mean = OUTER - WIRE
+rate = 71500 * WIRE**4 / (8 * mean**3 * COILS)
+force_down = rate * (FREE - INSTALLED)
+squeeze = lift1 / ARM_PEN * ARM_SPRING
+force_up = rate * (FREE - INSTALLED + squeeze)
+stress = 8 * force_up * mean / (pi * WIRE**3)
+solid = (COILS + 2) * WIRE
+
+# ── Lengths: now, and how far the ends may move ──────────────────────────────
+rods = [
+    ("Square rod 10 mm, frame", 380, 0, "ends as today"),
+    ("Square rod 10 mm, frame, at the power jack", 380, -60, "ends in `pcb_holder`"),
+    ("Square rod 10 mm, paper bail", 282, 0, "ends as today"),
+    ("Round rod 6 mm, carriage (2)", 290, 0, "ends as today"),
+    ("Shaft 12 mm", 270, 0, "ends as today"),
+    ("Flat steel 15 x 2 mm, paper support (2)", 242, 0, "at most 254 mm"),
+    ("Flat steel 15 x 2 mm, pen lift", 242, 4, "held by 5 mm instead of 3 mm on each side, at most 260 mm"),
+]
+
+
+def table(head, rows):
+    out = ["| " + " | ".join(head) + " |", "|" + " --- |" * len(head)]
+    return "\n".join(out + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows])
+
+
+doc = f"""# Design calculation
+
+Written by [`calculation.py`](calculation.py). Do not edit this file: change the
+numbers there and run it again.
+
+"Measured" means measured in the Fusion design `Plotter_V2`, version 95.
+**Nothing here is measured on the real plotter.** Those checks are collected in
+[issue 45](https://github.com/Smengerl/plotter/issues/45). The changes proposed
+here are not built into the design yet.
+
+## 1. Frame and belt
+
+A4 upright, closed 2GT belt, pulleys with 20 teeth.
+
+{table(["Belt", "Distance of the axes", "Frame wider by", "Clear distance"],
+       [(f"{b} mm", f"{a:.0f} mm", f"{a - AXES_NOW:.2f} mm", f"{CLEAR_NOW + a - AXES_NOW:.2f} mm") for b, a in belts.items()])}
+
+**Proposal: 640 mm.** Each frame half moves {HALF:.3f} mm outwards.
+
+## 2. Paper guides and light barriers (X)
+
+The side walls of the guides come {WALL:.0f} mm apart, 0.5 mm play on each side of the
+sheet. Their lids cover {LID} mm of the paper on both sides. The pen hits the lids:
+only **{old_guides:.1f} mm** are left between them, less than the drawing width of 190 mm
+plus a safety distance.
+
+**Proposal: a notch in the pen line**, 14 mm wide, through lid and side wall. The rest
+of the guide (114 of 128 mm) still guides the sheet. Then the carriage is free until it
+reaches the light barrier. Pen position, measured from the middle of the sheet:
+
+{table(["Event", "Front", "Back"],
+       [("Edge of the sheet", "105.0 mm", "105.0 mm")] +
+       [(n, *(f"{v:.1f} mm" for v in reach(k))) for n, k in
+        (("Beam covered (ITR9606)", "beam"), ("Beam covered (2 mm sensor)", "beam2"),
+         ("**First contact:** carriage and fork", "fork"), ("Carriage and frame", "frame"))])}
+
+- Distance from the trigger to the first contact: **{fork[0] - beam[0]:.1f} mm** (ITR9606) or
+  {fork[0] - reach('beam2')[0]:.1f} mm (2 mm sensor). The second case is tight: make the flag 2 mm
+  longer if the fork is deep enough.
+- The flag is too low for the front light barrier: its top edge is only 0.8 mm above the
+  beam and rounded. Make it about 2 mm higher.
+- Way between the trigger points: {travel:.1f} mm. With {PULL_OFF:.0f} mm pull-off after homing and
+  3 mm reserve that gives `$130` = {travel - PULL_OFF - 3:.0f}.
+- The home position is {home_inside:.1f} mm inside the edge of the sheet.
+- The drawing width of 190 mm fits with 10 mm margin on both sides.
+
+Home with the pen up: in the notch the pen is beside the sheet.
+
+## 3. Limits along the sheet (Y)
+
+The pen draws {PEN_TO_CLAMP} mm beside the line where shaft and rollers hold the sheet. The
+rollers need about {HOLD:.0f} mm of paper (assumed).
+
+- Strip without drawing: {y_first:.1f} mm on the roller side, {FREE_END:.0f} mm on the other side
+- **Drawing length: {y_len:.0f} mm.** The software uses 277 mm today. Proposal: 270 mm
+
+## 4. Pens
+
+Wanted: deep-hole marker, fineliner, ballpoint and gel pen.
+
+Today the pen stands in a cone with a hole of 3 mm, 14 mm above the paper. The first
+15 mm of a pen must therefore not be thicker than 3 mm. The long metal tip of a
+deep-hole marker fits. Ballpoint, gel pen and most fineliners get thicker earlier: they
+**do not reach the paper**. (No data sheet with these dimensions was found. Measure your
+own pens.)
+
+**Proposal:** a sleeve that is open at the bottom, with a V-shaped groove opposite the
+clamping screw. The screw pushes every pen from 5 to 11 mm into the groove, so it stands
+upright without the cone. The height of the tip is set with a gauge.
+
+## 5. Pen lift
+
+At the tip: force = ({ARM_SPRING} x spring + {ARM_PEN} x weight) / {ARM_PEN}, with 30 g for pen and
+holder. Wanted: {CLEARANCE:.0f} mm between tip and paper in the worst case. Added to that are the
+bending of the flat steel (15 x 2 mm, {FLAT:.0f} mm, carriage in the middle) and {PLAY} mm play.
+
+{table(["Spring, pen down", "Flat steel", "Force on the paper", "Lost by bending", "Lift needed"],
+       [(f"{s} N", m, "{:.2f} N".format(pen_lift(s, m)[0]), "{:.1f} mm".format(pen_lift(s, m)[1]), "{:.1f} mm".format(pen_lift(s, m)[2]))
+        for s in (1, 2, 4) for m in MODULUS])}
+
+Force of the solenoid divided by the force needed, when the load starts {LOAD_STROKE} mm before
+the end of the stroke. Goal: at least 2, that also covers friction.
+
+{table(["Solenoid", *(f"{s} N, {m}" for s in (1, 2, 4) for m in MODULUS)],
+       [(k, *(f"{safety(s, m, k, LOAD_STROKE):.1f}" for s in (1, 2, 4) for m in MODULUS)) for k in SOLENOID])}
+
+\\* calculated with the curve for 7.2 W, so the real value is lower.
+
+- **With 8 ohm the present solenoid is strong enough**, if the spring has 1 N and the load
+  starts only {LOAD_STROKE} mm before the end.
+- **With 25 ohm it is not.** Then a stronger one is needed, for example the
+  [Takaha CA0630](https://takaha-japan.com/products/ca0630) (other dimensions).
+- {GAP:.0f} mm gap between flat steel and pen holder costs {free_stroke:.1f} mm of the stroke. In all the
+  plunger moves {free_stroke + LOAD_STROKE:.1f} mm. **Using the full 10 mm would be worse:** the solenoid has
+  hardly any force there.
+- Per millimetre of the plunger the tip has to rise {lift1 / LOAD_STROKE:.2f} mm, today it is {5.52 / 8.5:.2f} mm. The
+  lever ratio has to change.
+
+## 6. Spring at the pen holder
+
+{table(["", "Value"],
+       [("Space with the pen down (measured)", f"{INSTALLED} mm"), ("Wire, outer diameter", f"{WIRE} mm, {OUTER} mm"),
+        ("Active coils, free length", f"{COILS}, {FREE:.0f} mm"), ("Rate", f"{rate:.2f} N/mm"),
+        ("Force pen down / up", f"{force_down:.2f} N / {force_up:.2f} N"),
+        ("Length pen up, length fully compressed", f"{INSTALLED - squeeze:.1f} mm, {solid:.1f} mm"),
+        ("Stress in the wire", f"{stress:.0f} N/mm²")])}
+
+A soft, long spring is better than a short, stiff one: the force then hardly changes when
+the pen is lifted or not exactly at the right height.
+
+No shop part with exactly these values was found yet. [Febrotec](https://www.febrotec.de/de-DE/druckfedern)
+lets you filter by diameter, wire, length and rate. Similar values are fine: 0.8 to 1.2 N at
+{INSTALLED} mm, at most 0.2 N/mm, outer diameter 7 to 7.5 mm.
+
+## 7. Lengths to cut
+
+For the 640 mm belt, before the design is changed. Final minimum and maximum lengths
+come with [issue 27](https://github.com/Smengerl/plotter/issues/27). **Do not cut yet.**
+
+{table(["Part", "Now", "Then", "Note"],
+       [(n, f"{l} mm", f"about {round(l + WIDER + d)} mm", t) for n, l, d, t in rods])}
+"""
+
+if __name__ == "__main__":
+    Path(__file__).with_name("calculation.md").write_text(doc, encoding="utf-8")
