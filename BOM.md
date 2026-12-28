@@ -86,7 +86,7 @@ The STL files are already turned into print orientation: load them as they are (
 
 | Quantity | Part | Notes |
 | ------- | ---- | ----- |
-| 1 | Pull Solenoid 12V TAU-0530 | [AliExpress](https://de.aliexpress.com/item/32748229525.html) |
+| 1 | Pull Solenoid 12V TAU-0530 | 10 mm stroke, 30 x 16.5 x 13 mm (seller's data). The pen lift uses 8.5 mm of it. [AliExpress](https://de.aliexpress.com/item/32748229525.html) |
 | 2 | Stepper Motor NEMA 17 | Square body recommended, e.g. McMaster Carr Part No: 6627T64 |
 | 2 | 10 mm square rod aluminium/steel | Frame rods, 380 mm long in the model (with housing). The pockets in the printed parts are 10.3 mm wide. One rod runs through the place of the Arduino power jack, see [issue 11](https://github.com/Smengerl/plotter/issues/11) |
 | 1 | 10 mm square rod aluminium/steel | Paper bail, 282 mm long in the model |

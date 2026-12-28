@@ -46,9 +46,13 @@ are rendered too, but not used (see `.gitignore`).
 - The belt has no teeth and is straight. The clamp presses it 0.6 mm to the side, so it overlaps the clamp by 43 mm³ in the model.
 - Paper bail: `Umdrehung 44` turns it, from 31° (lower stop) to -1° (open). It is drawn at 25°. The stops are where the lever hits its window in
   `frame_back`. The forks turn by 15° to both sides (`Umdrehung 109`, `Gabel links dreht`), the rollers turn on their bearings.
-- Never set `Umdrehung 109`, `Schieberegler 76` or another joint without readable `occurrenceOne`/`occurrenceTwo` from a script: Fusion crashes.
-  Move them with the mouse.
-- The joints do not show the real movement of the pen lift ([issue 17](https://github.com/Smengerl/plotter/issues/17)).
+- Pen lift: drive `Solenoid hebt Schieber`, 0 (off, pen on the paper) to 8.5 mm (pulled in, pen tip 5.5 mm up). Two motion links turn
+  the lever with the flat steel (`Umdrehung 50`, 0 to 23°) and the pen holder (`Stifthalter wippt`, 0 to -8.6°). The TAU-0530 has a stroke
+  of 10 mm, but the ribs of `solenoid_slider` hit its frame after 8.5 mm. If one of these parts changes, calculate the link values again.
+- Carriage: `Wagen faehrt`, -92.5 to 122.5 mm, up to the optical endstops. The compression spring and the belt do not change their shape.
+- `Wagen in Ausgangslage` in the timeline cancels 5 mm from the older `Position5`. Do not delete it: the pen would no longer sit in its holder.
+- Never set `Umdrehung 109` or another joint without readable `occurrenceOne`/`occurrenceTwo` from a script: Fusion crashes. Move it with
+  the mouse.
 - Known warnings in the timeline: `Abrundung6`, `Starre Gruppe 71`, and "Die Schraube passt nicht mehr" on screws whose hole was
   changed to 2.53 mm. Parts and positions are correct.
 - `frame_back` and the lever shaft can jump when joints or positions change: compare the positions afterwards.
