@@ -284,3 +284,16 @@ class TestGCodeFromSvgCoordinates:
         result = step.process(ctx)
         joined = "\n".join(result.intermediates["gcode_lines"])
         assert "M5" in joined
+
+    @pytest.mark.parametrize("paths", [None, []])
+    def test_paper_advance_with_pen_up_then_solenoid_off(self, paths):
+        """The last move runs with the pen up, M5 follows as the last command."""
+        ctx = _make_ctx() if paths is None else _make_ctx(paths=paths)
+        result = GCodeFromSvgStep(config={"quiet": True}).process(ctx)
+        text = "\n".join(result.intermediates["gcode_lines"])
+        cmds = [c for c in (ln.split(";")[0].strip() for ln in text.splitlines()) if c]
+
+        assert cmds[-1] == "M5"
+        assert cmds[-2].startswith("G1 X")
+        pen = [c for c in cmds[:-2] if c.startswith(("M3", "M5"))]
+        assert pen[-1].startswith("M3")

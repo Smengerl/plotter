@@ -87,11 +87,13 @@ segment_last = "G1 X{x:.3f} Y{y:.3f}\n"
 # the pen-up travel move that follows in the next segment_first.
 line_end = "M3 S1000\nG4 P0.05\nM3 S350\n"
 
-# Plotter footer: de-energize the solenoid (pen down = safe, no coil heat),
-# then advance the paper to the end of the sheet.
+# Plotter footer: advance the paper to the end of the sheet with the pen still
+# up (line_end holds it), so no line is drawn across the sheet. Then
+# de-energize the solenoid at once: GRBL runs M5 as soon as the move is
+# finished. M5 must stay the last command, the coil must not stay energized.
 document_end = """; Done
-M5
 G1 X5.000 Y292.000 F3000
+M5        ; Pen down — solenoid off
 """
 
 # Info message after output (printed to stderr)

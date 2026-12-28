@@ -699,7 +699,7 @@ close the G-code sender (only one process may hold the serial port).
 | First draw move | `M5` — pen lowers (de-energized), carriage starts drawing |
 | Travel moves | Pen raises (`M3`) between strokes, no dragging marks on paper |
 | Paper feed | Y-axis advances paper smoothly |
-| Plot completion | Final `M5` (pen down / solenoid off), paper advances to the sheet end; console prints `✓ Pipeline OK` (exit 0) |
+| Plot completion | Paper advances to the sheet end with the pen up, then the final `M5` switches the solenoid off at once and the pen rests on the sheet. No line across the drawing; console prints `✓ Pipeline OK` (exit 0) |
 
 **Expected result:** A recognisable line drawing of the test image on the
 paper, with no skipped lines, no crash alarms, and no solenoid misfires.
