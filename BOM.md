@@ -23,8 +23,8 @@ Material and colour are as in the pictures. Other colours work as well.
 | 1 | `./print/stl/carriage.stl`</BR><img src="./print/png/carriage.png"/> | PETG, red | The file contains two pieces: the carriage and the belt clamp |
 | 2 | `./print/stl/flat_steel_flange.stl`</BR><img src="./print/png/flat_steel_flange.png"/> | PETG, red |  |
 | 1 | `./print/stl/flat_steel_lever.stl`</BR><img src="./print/png/flat_steel_lever.png"/> | PETG, red |  |
-| 1 | `./print/stl/frame_back.stl`</BR><img src="./print/png/frame_back.png"/> | PETG, red |  |
-| 1 | `./print/stl/frame_front.stl`</BR><img src="./print/png/frame_front.png"/> | PETG, red |  |
+| 1 | `./print/stl/frame_back.stl`</BR><img src="./print/png/frame_back.png"/> | PETG, white |  |
+| 1 | `./print/stl/frame_front.stl`</BR><img src="./print/png/frame_front.png"/> | PETG, white |  |
 | optional | `./print/stl/housing_back.stl`</BR><img src="./print/png/housing_back.png"/> | PETG, white | In case a housing is required. |
 | optional | `./print/stl/housing_front.stl`</BR><img src="./print/png/housing_front.png"/> | PETG, white | In case a housing is required |
 | optional: 4 | `./print/stl/housing_feet.stl`</BR><img src="./print/png/housing_feet.png"/> | TPU, black | Only required if housing is required and no standard rubber dampers are used instead, e.g. [AliExpress](https://de.aliexpress.com/item/1005008240903321.html) |
@@ -58,9 +58,9 @@ The STL files are already turned into print orientation: load them as they are (
 | `flat_steel_flange.stl` | <img src="print/png/flat_steel_flange.png" width="200"/> | 2 | as loaded | 12 min | 0.6 g |
 | `flat_steel_lever.stl` | <img src="print/png/flat_steel_lever.png" width="200"/> | 1 | as loaded | 15 min | 1.0 g |
 | `frame_back.stl` | <img src="print/png/frame_back.png" width="200"/> | 1 | as loaded | 1 h 05 min | 26 g |
-| `frame_front.stl` | <img src="print/png/frame_front.png" width="200"/> | 1 | as loaded | 2 h 10 min | 45 g |
-| `paper_guide_back.stl` | <img src="print/png/paper_guide_back.png" width="200"/> | 1 | as loaded | 58 min | 14 g |
-| `paper_guide_front.stl` | <img src="print/png/paper_guide_front.png" width="200"/> | 1 | as loaded | 58 min | 14 g |
+| `frame_front.stl` | <img src="print/png/frame_front.png" width="200"/> | 1 | as loaded | 2 h 10 min | 46 g |
+| `paper_guide_back.stl` | <img src="print/png/paper_guide_back.png" width="200"/> | 1 | as loaded | 48 min | 10 g |
+| `paper_guide_front.stl` | <img src="print/png/paper_guide_front.png" width="200"/> | 1 | as loaded | 48 min | 10 g |
 | `paper_bail_lever.stl` | <img src="print/png/paper_bail_lever.png" width="200"/> | 1 | as loaded | 20 min | 3.0 g |
 | `paper_bail_pusher_front.stl` | <img src="print/png/paper_bail_pusher_front.png" width="200"/> | 1 | as loaded | 18 min | 2.0 g |
 | `paper_bail_pusher_back.stl` | <img src="print/png/paper_bail_pusher_back.png" width="200"/> | 1 | as loaded | 18 min | 2.0 g |
@@ -69,7 +69,7 @@ The STL files are already turned into print orientation: load them as they are (
 | `paper_bail_roll_holder.stl` | <img src="print/png/paper_bail_roll_holder.png" width="200"/> | 2 | as loaded | 29 min | 4.3 g |
 | `shaft_end_flange.stl` | <img src="print/png/shaft_end_flange.png" width="200"/> | 1 | as loaded | 12 min | 0.8 g |
 | `solenoid_slider.stl` | <img src="print/png/solenoid_slider.png" width="200"/> | 1 | as loaded | 14 min | 1.5 g |
-| **Total** | | | | **10 h 47 min** | **144 g** |
+| **Total** | | | | **10 h 27 min** | **137 g** |
 
 **Tip:** print the small parts on one plate. Two `flat_steel_flange`, two `paper_bail_roll`, `flat_steel_lever`, `shaft_end_flange`, `solenoid_slider` and `carriage_penholder_connector_screw` take 39 min together instead of about 2 h one by one.
 
@@ -90,14 +90,14 @@ The STL files are already turned into print orientation: load them as they are (
 | ------- | ---- | ----- |
 | 1 | Pull Solenoid 12V TAU-0530 | 10 mm stroke, body 30 x 15 x 13 mm, 2 x M3 thread, plunger 6 mm (seller's drawing). The pen lift uses 8.5 mm of the stroke. For the force see [below](#solenoid-force). [AliExpress](https://de.aliexpress.com/item/32748229525.html). Alternative with the same body and stroke: [JF-0530B](https://www.otronic.nl/en/solenoid-12v-push-and-pull-300ma-jf-0530b), check the mounting holes, they are M2.5 or M3 depending on the seller |
 | 2 | Stepper Motor NEMA 17 | Square body recommended, e.g. McMaster Carr Part No: 6627T64 |
-| 1 | 10 mm square rod aluminium/steel | Frame rod, 388 mm long in the model (with housing). The pockets in the printed parts are 10.3 mm wide |
-| 1 | 10 mm square rod aluminium/steel | Frame rod on the side of the Arduino power jack, 348 mm long in the model. It ends in `pcb_holder`, 3 mm before the jack |
-| 1 | 10 mm square rod aluminium/steel | Paper bail, 290 mm long in the model |
-| 1 | Flat steel 15 x 2 mm | Pen lift, 251 mm long in the model, at most 252 mm |
-| 2 | Flat steel 15 x 2 mm | Paper support, 250 mm long in the model, at most 254 mm |
-| 2 | 6 mm round rod aluminium/steel | Guides of the carriage, 298 mm long in the model |
-| 1 | 12 mm steel shaft | Paper drive, 278 mm long in the model |
-| 1 | Non-slip heat-shrink tube 18 mm, black, 210 mm long | Grip for the paper on the drive shaft. Shrinks to 11 mm or less, so it sits tight on 12 mm. About 13.5 mm outside after shrinking (calculated). Cut it longer, shrink it (60 to 105 °C), then trim it to 210 mm: it must not run into the frames. [AliExpress](https://de.aliexpress.com/item/1005008548313778.html), choose 18 mm. Alternative: [Quadrios 23CA218](https://www.rapidonline.com/quadrios-23ca218-heatshrink-1m-black-18mm-non-slip-2-1-shrinkage-06-3447), 18 mm, 2:1, non-slip |
+| 1 | 10 mm square rod aluminium/steel | Frame rod, 368 mm long in the model (with housing). The pockets in the printed parts are 10.3 mm wide |
+| 1 | 10 mm square rod aluminium/steel | Frame rod on the side of the Arduino power jack, 328 mm long in the model. It ends in `pcb_holder`, 3 mm before the jack |
+| 1 | 10 mm square rod aluminium/steel | Paper bail, 270 mm long in the model |
+| 1 | Flat steel 15 x 2 mm | Pen lift, 231 mm long in the model, at most 232 mm |
+| 2 | Flat steel 15 x 2 mm | Paper support, 230 mm long in the model, at most 234 mm. File a bevel of 1 mm along both edges of the long side that faces the shaft, otherwise the paper can catch there |
+| 2 | 6 mm round rod aluminium/steel | Guides of the carriage, 278 mm long in the model |
+| 1 | 12 mm steel shaft | Paper drive, 258 mm long in the model |
+| 1 | Non-slip heat-shrink tube 18 mm, black, 210 mm long | Grip for the paper on the drive shaft. Shrinks to 11 mm or less, so it sits tight on 12 mm. About 13.5 mm outside after shrinking (calculated): measure it before you print the frame plates, see [calculation](docs/design/calculation.md#shaft-and-flat-steels). Cut it longer, shrink it (60 to 105 °C), then trim it to 210 mm: it must not run into the frames. [AliExpress](https://de.aliexpress.com/item/1005008548313778.html), choose 18 mm. Alternative: [Quadrios 23CA218](https://www.rapidonline.com/quadrios-23ca218-heatshrink-1m-black-18mm-non-slip-2-1-shrinkage-06-3447), 18 mm, 2:1, non-slip |
 | 2 | Linear ball Bearing (6mm ID, 12mm OD, 19mm length) | example McMaster Carr Part No: 3766n13 |
 | optional: 1 | 5mm/12mm shaft diameter couplings | Alternatively use printed version |
 | 7 | F624ZZ flanged bearings (4mm ID, 13mm OD) | example McMaster Carr Part No: 57155K563 |
@@ -106,7 +106,7 @@ The STL files are already turned into print orientation: load them as they are (
 | 2 | Extension Spring with Loop Ends 17mm idle / >=25mm extended, loops for M3 screws | Paper bail rollers. Hooked in it is 25 mm long (inside the loops). Example McMaster Carr Part No: 5108N951. In its CAD model the loops are only 2.5 mm wide: bend them open for the M3 screws |
 | optional: 4 | Rubber foam dampers | Optional; can also be 3D-printed. [AliExpress](https://de.aliexpress.com/item/1005008240903321.html) |
 | 1 | 2GT timing belt pulley, 20 teeth, 5 mm bore, for 6 mm belt | Example for the dimensions: McMaster Carr Part No: 3684N12. That part has the HTD tooth shape: buy pulley, idler and belt with the same one (2GT) |
-| 1 | 2GT timing belt, closed loop, 640 mm (320 teeth), 2 mm pitch, 6 mm wide | Standard length, fits an axis distance of 300 mm. Tension it by pulling the frame halves apart on the rods. Example: [3D Printing USA](https://3dprintingusa.com/products/gt2-6mm-timing-belt-loop-640mm). An open belt of at least 650 mm works as well, if both ends are held in the clamp of the carriage |
+| 1 | 2GT timing belt, closed loop, 600 mm (300 teeth), 2 mm pitch, 6 mm wide | Standard length, fits an axis distance of 280 mm. Tension it by pulling the frame halves apart on the rods. Example: [3D Printing USA](https://3dprintingusa.com/products/gt2-6mm-timing-belt-loop-600mm). An open belt of at least 610 mm works as well, if both ends are held in the clamp of the carriage |
 | 1 | 2GT timing belt idler pulley, 20 teeth, for 6 mm belt | Example for the dimensions: McMaster Carr Part No: 3693N11 (HTD as well) |
 | 1 | Pen, up to 11 mm in diameter | The model shows a simple pen with 10 mm |
 

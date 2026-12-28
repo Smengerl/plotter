@@ -76,7 +76,7 @@ Refer to the `print/stl/` and `print/png/` folders for all printable parts and p
 - 12 mm steel shaft with a non-slip heat-shrink tube
 - 2x 6mm linear ball bearings
 - 2x NEMA 17 stepper motors
-- 2GT timing belt (closed loop, 6 mm wide, 640 mm long), timing pulley and idler pulley (20 teeth)
+- 2GT timing belt (closed loop, 6 mm wide, 600 mm long), timing pulley and idler pulley (20 teeth)
 - Assorted M2/M3/M4 screws and nuts (quantities in the BOM)
 - Bearings: F624ZZ bearings used in the rollers
 - Springs: compression and extension springs as needed for pen lift and paper drive
@@ -96,7 +96,7 @@ The high-level assembly steps are:
 
 2. Prepare the front frame: press in M3 nuts, install bearings, attach stepper motor and shaft coupler, and mount the drive pulley and endstop.
 
-3. Join both frame halves: insert the paper guide rods, shaft, and the movable flat-steel strip used for pen lifting.
+3. Join both frame halves: insert the paper guide rods, the shaft, the two flat steels that support the paper and the movable flat-steel strip used for pen lifting. The bevelled edges of the two paper steels face the shaft.
 
 Fully assembled lever mechanism:
 <img src="./print/rendering/lever_assembly.png">
@@ -104,7 +104,7 @@ Fully assembled lever mechanism:
 Fully assembled drive shaft:
 <img src="./print/rendering/drive_assembly.png">
 
-4. Slide the carriage onto the guide rods. Remove the belt clamp from the underside of the carriage, put the closed belt around the drive and idler pulleys and into the open pocket of the carriage, then fit the clamp again. Tension the belt by pulling the frame halves apart on the square rods, about 258 mm clear distance, and tighten the screws of the frame.
+4. Slide the carriage onto the guide rods. Remove the belt clamp from the underside of the carriage, put the closed belt around the drive and idler pulleys and into the open pocket of the carriage, then fit the clamp again. Tension the belt by pulling the frame halves apart on the square rods, about 238 mm clear distance, and tighten the screws of the frame.
 
 Fully assembled carriage and timing belt mechanism:
 <img src="./print/rendering/carriage_assembly.png">
