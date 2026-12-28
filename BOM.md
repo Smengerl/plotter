@@ -100,9 +100,10 @@ The STL files are already turned into print orientation: load them as they are (
 | 1 | Extension Spring with Loop Ends 30mm idle / >=50mm extended, loops for M3 screws | Paper bail lever. Hooked in it is 50, 45, 41 or 36 mm long (inside the loops), depending on which of the four holes in `frame_back` is used. Example McMaster Carr Part No: 8464n179 |
 | 2 | Extension Spring with Loop Ends 17mm idle / >=25mm extended, loops for M3 screws | Paper bail rollers. Hooked in it is 25 mm long (inside the loops). Example McMaster Carr Part No: 5108N951. In its CAD model the loops are only 2.5 mm wide: bend them open for the M3 screws |
 | optional: 4 | Rubber foam dampers | Optional; can also be 3D-printed. [AliExpress](https://de.aliexpress.com/item/1005008240903321.html) |
-| 1 | 5mm 2GT Timing Belt Pulley | example McMaster Carr Part No: 3684N12 |
-| 1 | 5mm 2GT Timing Belt | e.g. aliexpress.com/item/1005006322039198.html |
-| 1 | 5mm 2GT Timing Belt Idler Pulley | example McMaster Carr Part No: 3693N11 | 
+| 1 | 2GT timing belt pulley, 20 teeth, 5 mm bore, for 6 mm belt | Example for the dimensions: McMaster Carr Part No: 3684N12. That part has the HTD tooth shape: buy pulley, idler and belt with the same one (2GT) |
+| 1 | 2GT timing belt, open, 2 mm pitch, 6 mm wide, 650 mm long | The way around both pulleys is 624 mm, calculated from the model. The rest is for clamping and tensioning: cut it off after tensioning. E.g. aliexpress.com/item/1005006322039198.html |
+| 1 | 2GT timing belt idler pulley, 20 teeth, for 6 mm belt | Example for the dimensions: McMaster Carr Part No: 3693N11 (HTD as well) |
+| 1 | Pen, up to 11 mm in diameter | The model shows a simple pen with 10 mm |
 
 
 ### Fasteners and small hardware

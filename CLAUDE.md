@@ -37,9 +37,13 @@ are rendered too, but not used (see `.gitignore`).
 - Optical endstops, button module and MOSFET module are simplified. From the printed parts: holes, window, button positions, slot
   of the button board. Assumed: heights, small components and the whole MOSFET module including its place.
 - `shaft_connector_flange` is the alternative to the bought coupling and sits in the same place: it is hidden in all views.
-- The frame rod collides with the power jack ([issue 11](https://github.com/Smengerl/plotter/issues/11)). The timing belt is not modelled ([issue 19](https://github.com/Smengerl/plotter/issues/19)).
+- The frame rod collides with the power jack ([issue 11](https://github.com/Smengerl/plotter/issues/11)).
 - The three extension springs are drawn hooked in and stretched: rollers 25 mm, lever 50 mm (inside the loops). They do not stretch
   when parts move. If a screw moves, build the spring again.
+- `_Pen` and `_Timing belt` are simplified bought parts. The pen is 10 mm thick, its tip is on the paper (z 35 mm) and it is
+  fixed to `carriage_penholder_base`. For another pen diameter change `d2598` and `d2594` (clamping screw) by the same amount in
+  opposite directions, together in one `design.modifyParameters` call: `d2598` alone moves the whole carriage.
+- The belt has no teeth and is straight. The clamp presses it 0.6 mm to the side, so it overlaps the clamp by 43 mm³ in the model.
 - The joints do not show the real movement of the paper bail and the pen lift ([16](https://github.com/Smengerl/plotter/issues/16), [17](https://github.com/Smengerl/plotter/issues/17)).
 - Known warnings in the timeline: `Abrundung6`, `Starre Gruppe 71`, and "Die Schraube passt nicht mehr" on screws whose hole was
   changed to 2.53 mm. Parts and positions are correct.
