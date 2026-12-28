@@ -126,6 +126,14 @@ Important: some assembly steps (press-fitting nuts and bearings, re-threading pr
 The electronics are intentionally simple: an Arduino Uno with a CNC Shield v3 and two A4988 stepper drivers.
 A solenoid controlled via a MOSFET handles pen lift.
 
+> [!IMPORTANT]
+> **Safety: the firmware protects the solenoid.** Its coil overheats when it stays energized. The firmware therefore
+>
+> - reduces the current to 35 % after 0.5 seconds, enough to hold the pen up, and
+> - switches the solenoid off after 8 seconds at the latest, also when the USB connection is lost, the computer hangs or the G-code is wrong.
+>
+> The host software also switches it off when a plot ends, fails or is cancelled. The limits only work with the firmware from this repository, not with a standard GRBL. They are not tested on the real plotter yet, see [issue 45](https://github.com/Smengerl/plotter/issues/45). Details: [electronics.md](electronics.md#current-and-time-limit-in-the-firmware).
+
 For full details on wiring, pin mapping, microstepping, endstops and the solenoid circuit see **[electronics.md](electronics.md)**.
 
 Assembly steps:

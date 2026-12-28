@@ -427,11 +427,12 @@ G90
 
 ---
 
-### TC9-G — Pen Lift via GRBL (1 s down, then up)
+### TC9-G — Pen Lift via GRBL (1 s up, then down)
 
 **Goal:** Verify GRBL controls the solenoid via M3/M5 spindle commands with correct timing.
 
-> ⚠️ Same solenoid safety rules apply: do not energise continuously for more than ~2 s.
+> ⚠️ Same solenoid safety rules apply: do not energise continuously for more than ~2 s,
+> except for the time limit test at the end.
 
 > **TODO** ([TODO.md](TODO.md)): confirm the M3/M5 mapping against the
 > assembled hardware and `pipeline/configs/grbl_a4_pen.toml` — this guide
@@ -439,33 +440,35 @@ G90
 > **DOWN** via spring).
 
 ```gcode
-M5                  ; solenoid OFF → pen DOWN (spring return)
-G4 P1               ; dwell 1 second
 M3 S1000            ; solenoid ON  → pen UP (lift)
+G4 P1               ; dwell 1 second
+M5                  ; solenoid OFF → pen DOWN (spring return)
 ```
 
-> Confirm: solenoid clicks and pen moves DOWN on `M5`, pen returns UP after `G4 P1` + `M3`.
+> Confirm: solenoid clicks and pen moves UP on `M3`, pen returns DOWN after `G4 P1` + `M5`.
 
 Repeat three more times with cool-down pauses:
 
 ```gcode
-G4 P3
-M5
-G4 P1
+G4 P3               ; cool down, solenoid OFF
 M3 S1000
-G4 P3
-M5
 G4 P1
-M3 S1000
-G4 P3
 M5
-G4 P1
+G4 P3
 M3 S1000
+G4 P1
+M5
+G4 P3
+M3 S1000
+G4 P1
+M5
 ```
 
 **Time limit:** send `M3 S350` and wait. The firmware must switch the solenoid
-off by itself after about 15 seconds (see
-[electronics.md](electronics.md#time-limit-in-the-firmware)). Then send `M5`.
+off by itself after 8 seconds. Let it cool down, then send `M5` and `M3 S1000`:
+the pen must stay up when the firmware reduces the current after 0.5 seconds
+(see [electronics.md](electronics.md#current-and-time-limit-in-the-firmware)).
+Then send `M5`.
 
 **Failure hints:**
 

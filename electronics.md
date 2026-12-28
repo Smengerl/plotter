@@ -240,21 +240,36 @@ each pen-up pulls in at `M3 S1000`, dwells 50 ms, then drops to `M3 S350`
 (~35 % duty), and every file ends on `M5`. This keeps the coil at roughly a
 third of full power during travel.
 
-- Firmware / settings: nothing to change (`VARIABLE_SPINDLE` gives PWM,
-  `$30=1000` maps `S1000` → 100 %).
+- Settings: nothing to change (`VARIABLE_SPINDLE` gives PWM, `$30=1000` maps
+  `S1000` → 100 %).
 - **Tune `S350` on the real machine** (`S_HOLD` in the toml, used in both
   `document_start` and `line_end`): the lowest value that still holds the pen
   fully up during a travel move. Raise it if the pen drifts down; lower it if
   the coil still gets more than warm after a long plot.
+  Above `S350`, `SOLENOID_HOLD_PERCENT` in the firmware has to be raised as well.
 
-### Time limit in the firmware
+### Current and time limit in the firmware
 
-If the USB connection is lost while the pen is up, no `M5` arrives any more.
-`firmware/src/solenoid_guard.c` therefore switches the solenoid off by itself
-after **15 seconds** without a break. The longest move with the pen up (a whole
-A4 sheet at 3000 mm/min) takes about 6 seconds. The pen is down afterwards; if
-that happens while the plot is on hold, the first move after it draws a line.
-Change the time with `-DSOLENOID_MAX_ON_SECONDS=…` in `platformio.ini`.
+The coil must not overheat, even if the G-code is wrong or no `M5` arrives any
+more, for example because the USB connection is lost with the pen up.
+`firmware/src/solenoid_guard.c` therefore limits every pen-up phase by itself:
+
+| Time after `M3` | Solenoid |
+|-----------------|----------|
+| 0 to 0.5 s | full current at `M3 S1000`, pulls the plunger in |
+| 0.5 to 8 s | at most 35 % PWM, holds the pen up |
+| after 8 s | off, the pen is down |
+
+- **Why 35 %:** the seller of the TAU-0530 states that the coil gets 65 K warmer
+  after about 12 s at 18 W, but only after 55 s at 7.2 W. 35 % PWM are at most
+  about 6 W with a coil of 8 ohm. Calculated, not measured.
+- **Why 8 s:** a move along the whole A4 sheet at 3000 mm/min takes about 6 s.
+- The holding current is only enough if the plunger is pulled in **completely**.
+- If a move with the pen up takes longer than 8 s (slower speed, feed hold), the
+  pen comes down and the rest of the move draws a line.
+- To change the values, set `SOLENOID_FULL_MS`, `SOLENOID_HOLD_PERCENT` or
+  `SOLENOID_MAX_ON_SECONDS` in `platformio.ini`. More than 3 s with full current
+  or 8 s in all is refused when the firmware is built.
 
 ## Hardware verification before flashing GRBL
 
