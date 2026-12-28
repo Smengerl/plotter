@@ -97,8 +97,8 @@ The STL files are already turned into print orientation: load them as they are (
 | optional: 1 | 5mm/12mm shaft diameter couplings | Alternatively use printed version |
 | 7 | F624ZZ flanged bearings (4mm ID, 13mm OD) | example McMaster Carr Part No: 57155K563 |
 | 1 | Compression spring, >=10 mm Long, 7-9 mm OD | McMaster Carr Part No: 94125K203 |
-| 1 | Extension Spring with Loop Ends 30mm idle / >=50mm extended | example McMaster Carr Part No: 8464n179 |
-| 2 | Extension Spring with Loop Ends 17mm idle / >=25mm extended | example McMaster Carr Part No: 5108N951 |
+| 1 | Extension Spring with Loop Ends 30mm idle / >=50mm extended, loops for M3 screws | Paper bail lever. Hooked in it is 50, 45, 41 or 36 mm long (inside the loops), depending on which of the four holes in `frame_back` is used. Example McMaster Carr Part No: 8464n179 |
+| 2 | Extension Spring with Loop Ends 17mm idle / >=25mm extended, loops for M3 screws | Paper bail rollers. Hooked in it is 25 mm long (inside the loops). Example McMaster Carr Part No: 5108N951. In its CAD model the loops are only 2.5 mm wide: bend them open for the M3 screws |
 | optional: 4 | Rubber foam dampers | Optional; can also be 3D-printed. [AliExpress](https://de.aliexpress.com/item/1005008240903321.html) |
 | 1 | 5mm 2GT Timing Belt Pulley | example McMaster Carr Part No: 3684N12 |
 | 1 | 5mm 2GT Timing Belt | e.g. aliexpress.com/item/1005006322039198.html |
@@ -113,7 +113,7 @@ The STL files are already turned into print orientation: load them as they are (
 | 1 | M2 x 12 hex socket screw (DIN EN ISO 4762) | For solenoid pin |
 | 1 | M2 x 0.4 hex nut (DIN 439-2) | For solenoid pin |
 | 4 | M3 x 4 hex socket screws (DIN EN ISO 4762) | Optical endstops |
-| 1 | M3 x 5 hex socket screw (DIN EN ISO 4762) | Holds the spring of the paper bail lever at `frame_back` |
+| 1 | M3 x 5 hex socket screw (DIN EN ISO 4762) | Holds the spring of the paper bail lever at `frame_back`. Leave 2 mm between head and frame for the loop, also at the M3 x 6 in `paper_bail_lever` |
 | 42 | M3 x 6 hex socket screws (DIN EN ISO 4762) | General assembly, including solenoid and carriage stepper |
 | optional: 8 | M3 x 6 hex socket screws (DIN EN ISO 4762) | Housing and PCB holder (4), Arduino (4) |
 | 5 | M3 x 16 hex socket screws (DIN EN ISO 4762) | Tension springs in the rollers (4), pen holder (1) |
