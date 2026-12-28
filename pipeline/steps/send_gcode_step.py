@@ -6,7 +6,6 @@ communication with GRBL firmware.
 
 Advantages over manual pyserial implementation:
   - Intelligent buffer management (127-byte GRBL limit)
-  - Automatic alarm recovery ($X)
   - Progress callbacks
   - Disconnect detection
 
@@ -32,6 +31,8 @@ from pipeline.steps.gcode_gen_step import filter_gcode as _filter_gcode  # noqa:
 
 logger = logging.getLogger(__name__)
 
+_SETTLE_S = 0.2  # time for GRBL to act on the last command before the port closes
+
 _INSTALL_HINT = (
     "pygrbl_streamer is not installed.\n"
     "Install it with:\n"
@@ -53,12 +54,20 @@ class SendGcodeStep(PipelineStep):
 
     Success / failure
     -----------------
-    ``pygrbl_streamer`` never raises on a GRBL ``error:``/``ALARM:`` — it
-    logs them and (for ALARM) auto-sends ``$X`` and continues. This step
-    watches those callbacks and **raises ``RuntimeError`` after streaming**
-    if any alarm / error / disconnect occurred, or if GRBL is not back in
-    ``Idle`` afterwards. The runner then aborts and the failure propagates
-    to the CLI / GUI like any other step error.
+    ``pygrbl_streamer`` never raises on a GRBL ``error:``/``ALARM:``. After
+    an alarm it sends ``$X`` and goes on, after a disconnect it waits forever.
+    This step stops streaming at once on an alarm, a disconnect or a cancel
+    (``ctx.metadata["cancel_event"]``, set by the GUI). It **raises
+    ``RuntimeError``** then, and also if GRBL reported an error or is not back
+    in ``Idle`` afterwards. The runner aborts and the failure propagates to
+    the CLI / GUI like any other step error.
+
+    Solenoid
+    --------
+    The coil of the pen lift must not stay energized. Whatever happens, the
+    step switches it off before it closes the port: ``M5`` after a complete
+    plot, a GRBL soft reset otherwise. Without a connection the
+    step can only log a warning.
 
     config keys                 Default                   Corresponds to CLI flag
     ---------------------------------------------------------------------------
@@ -104,19 +113,52 @@ class SendGcodeStep(PipelineStep):
 
         logger.info("Opening serial port %s @ %d baud …", port, baud)
 
+        cancel_event = ctx.metadata.get("cancel_event")
         alarms: list[str] = []
         errors: list[str] = []
         disconnects: list[str] = []
 
         class _LoggingStreamer(GrblStreamer):
-            """GrblStreamer subclass: log callbacks and record problems."""
+            """GrblStreamer subclass: log callbacks, record problems, stop on alarm."""
+
+            streaming = False
+            alarmed = False
+
+            def _stop_reason(self) -> str | None:
+                if self.alarmed or alarms:
+                    return "GRBL alarm"
+                if disconnects or not getattr(self, "running", True):
+                    return "connection to the device lost"
+                if cancel_event is not None and cancel_event.is_set():
+                    return "cancelled by user"
+                return None
+
+            def _check_stop(self) -> None:
+                reason = self._stop_reason() if self.streaming else None
+                if reason:
+                    raise _StreamStopped(reason)
+
+            def write_line(self, text: str) -> None:
+                # The library unlocks GRBL from its read thread after an alarm
+                # and would go on with the file. Keep GRBL locked instead.
+                if self.streaming and text.strip() == "$X":
+                    self.alarmed = True
+                    return
+                self._check_stop()
+                super().write_line(text)
+
+            def read_line_blocking(self) -> str | None:
+                self._check_stop()
+                line = super().read_line_blocking()
+                self._check_stop()
+                return line
 
             def progress_callback(self, percent: int, command: str) -> None:
                 logger.info("[GRBL] Progress: %d%%  — %s", percent, command)
 
             def alarm_callback(self, line: str) -> None:
                 alarms.append(line)
-                logger.error("[GRBL] ALARM (streamer auto-sent $X): %s", line)
+                logger.error("[GRBL] ALARM, streaming stops: %s", line)
 
             def error_callback(self, line: str) -> None:
                 if "DEVICE_DISCONNECTED" in line:
@@ -127,14 +169,21 @@ class SendGcodeStep(PipelineStep):
                     logger.error("[GRBL] Error: %s", line)
 
         streamer = _LoggingStreamer(port=port, baudrate=baud)
+        completed = False
         try:
             streamer.open()
             logger.info("Connection opened - sending %d GCode lines …", len(gcode_lines))
             t0 = time.monotonic()
-            streamer.send_file(str(tmp_path), completion_timeout=completion_timeout)
+            problems: list[str] = []
+            streamer.streaming = True
+            try:
+                streamer.send_file(str(tmp_path), completion_timeout=completion_timeout)
+            except _StreamStopped as exc:
+                problems.append(f"stopped: {exc}")
+            finally:
+                streamer.streaming = False
             elapsed = time.monotonic() - t0
 
-            problems: list[str] = []
             if alarms:
                 problems.append(f"{len(alarms)} GRBL alarm(s), last: {alarms[-1]!r}")
             if errors:
@@ -150,13 +199,44 @@ class SendGcodeStep(PipelineStep):
             if problems:
                 raise RuntimeError("send_gcode failed: " + "; ".join(problems))
 
+            completed = True
             logger.info("GCode sent successfully (%d lines, %.0fs).",
                         len(gcode_lines), elapsed)
         finally:
-            streamer.close()
-            tmp_path.unlink(missing_ok=True)
+            try:
+                _solenoid_off(streamer, reset=not completed)
+            finally:
+                streamer.close()
+                tmp_path.unlink(missing_ok=True)
 
         return ctx
+
+
+class _StreamStopped(Exception):
+    """Streaming was stopped on purpose (alarm, disconnect, cancel)."""
+
+
+def _solenoid_off(streamer: "object", *, reset: bool) -> None:
+    """Switch the pen-lift solenoid off. Never raises.
+
+    ``reset`` sends a GRBL soft reset (0x18). It works in every state, also
+    in an alarm or with moves left in the buffer, and stops the motors too.
+    Otherwise ``M5`` is enough. ``close()`` of the library throws away unsent
+    bytes, so wait until they have left the computer.
+    """
+    try:
+        streamer.write(b"\x18" if reset else b"M5\n")  # type: ignore[attr-defined]
+        port = getattr(streamer, "serial", None)
+        if port is None:
+            raise ConnectionError("serial port is not open")
+        port.flush()
+        time.sleep(_SETTLE_S)
+        logger.info("Solenoid switched off (%s).", "soft reset" if reset else "M5")
+    except Exception as exc:  # noqa: BLE001
+        logger.error(
+            "Could NOT switch the solenoid off (%s). Check the plotter: if the pen "
+            "is still lifted, switch the 12 V supply off, the coil overheats.", exc
+        )
 
 
 def _grbl_reached_idle(streamer: "object", tries: int = 3) -> bool:
