@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222">
+<rect width="720" height="430" fill="#fff"/>
+<rect x="174" y="120.0" width="112" height="168.0" fill="#e57373"/>
+<rect x="182" y="120.0" width="96" height="168.0" fill="#fff"/>
+<path d="M186.0 40V352H206V368H214V400H246V368H254V352H274.0V40z" fill="#dcebfa" stroke="#1565c0" stroke-dasharray="5 3"/>
+<path d="M186.0 40V240L220.4 360V392L230 400L239.6 392V360L274.0 240V40z" fill="#444"/>
+<rect x="110" y="140.0" width="76.0" height="24" fill="#9e9e9e"/><text x="102" y="156.0" text-anchor="end">clamping screw</text>
+<text x="166" y="240" text-anchor="end">sleeve</text>
+<path d="M40 400H400" stroke="#a08c4a" stroke-width="3"/><text x="40" y="418">paper</text>
+<path d="M186.0 30H274.0" stroke="#222"/><text x="230" y="22" text-anchor="middle">shaft 8 to 11 mm</text>
+<path d="M300 120.0H395" stroke="#888" stroke-dasharray="3 3"/><text x="400" y="124.0">35 mm</text><path d="M300 184.0H395" stroke="#888" stroke-dasharray="3 3"/><text x="400" y="188.0">27 mm: from here up the shaft has its full thickness</text>
+<path d="M300 288.0H395" stroke="#888" stroke-dasharray="3 3"/><text x="400" y="292.0">14 mm: lower edge of the sleeve</text><path d="M300 352H395" stroke="#888" stroke-dasharray="3 3"/><text x="400" y="356">up to 6 mm: at most 6 mm thick</text><path d="M300 368H395" stroke="#888" stroke-dasharray="3 3"/><text x="400" y="372">up to 4 mm: at most 4 mm thick</text>
+<text x="400" y="418" fill="#1565c0">blue: free space for the pen</text>
+</svg>

@@ -53,7 +53,7 @@ The STL files are already turned into print orientation: load them as they are (
 | Part | On the print bed | Qty | Orientation | Time each | Weight each |
 | ---- | ---------------- | --- | ----------- | --------- | ----------- |
 | `carriage_penholder_base.stl` | <img src="print/png/carriage_penholder_base.png" width="200"/> | 1 | as loaded | 21 min | 4.0 g |
-| `carriage_penholder_connector_screw.stl` | <img src="print/png/carriage_penholder_connector_screw.png" width="200"/> | 1 | as loaded | 20 min | 1.4 g |
+| `carriage_penholder_connector_screw.stl` | <img src="print/png/carriage_penholder_connector_screw.png" width="200"/> | 1 | as loaded | 21 min | 1.2 g |
 | `carriage.stl` | <img src="print/png/carriage.png" width="200"/> | 1 | as loaded, enable supports | 54 min | 12 g |
 | `flat_steel_flange.stl` | <img src="print/png/flat_steel_flange.png" width="200"/> | 2 | as loaded | 12 min | 0.6 g |
 | `flat_steel_lever.stl` | <img src="print/png/flat_steel_lever.png" width="200"/> | 1 | as loaded | 15 min | 1.0 g |
@@ -117,7 +117,7 @@ What limits the lengths is in the [calculation](docs/design/calculation.md#7-len
 | 1 | 2GT timing belt pulley, 20 teeth, 5 mm bore, for 6 mm belt | Example for the dimensions: McMaster Carr Part No: 3684N12. That part has the HTD tooth shape: buy pulley, idler and belt with the same one (2GT) |
 | 1 | 2GT timing belt, closed loop, 600 mm (300 teeth), 2 mm pitch, 6 mm wide | Standard length, fits an axis distance of 280 mm. Tension it by pulling the frame halves apart on the rods. Example: [3D Printing USA](https://3dprintingusa.com/products/gt2-6mm-timing-belt-loop-600mm). An open belt of at least 610 mm works as well, if both ends are held in the clamp of the carriage |
 | 1 | 2GT timing belt idler pulley, 20 teeth, for 6 mm belt | Example for the dimensions: McMaster Carr Part No: 3693N11 (HTD as well) |
-| 1 | Pen, up to 11 mm in diameter | The model shows a simple pen with 10 mm |
+| 1 | Pen, shaft 8 to 11 mm in diameter | Fineliner, ballpoint or gel pen, up to about 20 g. [Which pens fit](README.md#choosing-and-inserting-a-pen). The model shows a simple pen with 10 mm |
 
 How the extension springs were chosen, and what to change if the paper slips: [calculation](docs/design/calculation.md#8-springs-of-the-paper-bail).
 

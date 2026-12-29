@@ -6,7 +6,7 @@
 [![Pipeline](https://img.shields.io/badge/pipeline-MIT-blue)](pipeline/LICENSE)
 [![Hardware & docs](https://img.shields.io/badge/hardware%20%26%20docs-CC%20BY--SA%204.0-blue)](LICENSE.txt)
 
-This plotter draws vector graphics in G-code format using a pen. It is compatible with pens up to 11 mm in diameter, relies on inexpensive and widely available components, and uses a mostly 3D-printed frame with a few off-the-shelf mechanical parts. A set of test cases guides the user to verify the functionality of each hardware component before running GRBL.
+This plotter draws vector graphics in G-code format using a pen. It is compatible with pens from 8 to 11 mm in diameter, relies on inexpensive and widely available components, and uses a mostly 3D-printed frame with a few off-the-shelf mechanical parts. A set of test cases guides the user to verify the functionality of each hardware component before running GRBL.
 
 The plotter's firmware is based on GRBL v1.1, which is a widely used open-source CNC controller firmware.
 It comes with a GUI toolset to transform images provided by the user to drawings in different styles via AI (technical drawing, pencil drawing, oil painting etc.) to send them to the plotter for drawing.
@@ -44,7 +44,7 @@ This pen plotter is meant for hobbyists and makers who want a low-cost machine t
 
 ## Features
 
-- Compatible with pens up to 11 mm diameter
+- Compatible with [pens from 8 to 11 mm diameter](#choosing-and-inserting-a-pen): fineliner, ballpoint, gel pen
 - Mostly 3D-printed components for easy reproduction
 - Designed for A4-sized paper by default (adjustable)
 - Open-source firmware based on GRBL v1.1
@@ -146,6 +146,24 @@ Fully assembled paper bail:
 6. Optionally assemble and attach the housing halves for a finished enclosure.
 
 Important: some assembly steps (press-fitting nuts and bearings, re-threading printed holes) may require light machining or careful rework for reliable operation.
+
+## Choosing and inserting a pen
+
+<img src="./docs/design/pen_size.svg" alt="Dimensions of a pen that fits" width="720">
+
+- **Shaft:** 8 to 11 mm, with the same thickness from 27 to 35 mm above the tip. Wrap thinner pens with tape.
+- **Tip:** at most 4 mm thick in the lowest 4 mm, at most 6 mm up to 6 mm above the paper. Otherwise the pen hits the rollers when it is lifted.
+- **Weight:** up to about 20 g. A long pen shakes more.
+- Deep-hole markers only fit if metal tip and cone together are not longer than 27 mm.
+
+Insert the pen while the solenoid is off:
+
+1. Load a sheet, see below, and move the carriage over it by hand.
+2. Hold the pen holder so that the lower edge of its sleeve is 14 mm above the paper.
+3. Push the pen in from above until the tip touches the paper.
+4. Tighten the clamping screw by hand. It pushes the pen into the groove on the other side, so the pen stands upright.
+
+For a drawing with several colours use pens with the same shaft: a pen that is 1 mm thicker draws about 0.6 mm further back. The limits are calculated, no pen has been tried with this sleeve yet, see [calculation.md](docs/design/calculation.md#4-pens).
 
 ## Loading paper
 

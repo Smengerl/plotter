@@ -1,6 +1,6 @@
 """Design calculation for the mechanics of the plotter.
 
-Run it to write calculation.md and drawing_area.svg next to this file:
+Run it to write calculation.md, drawing_area.svg and pen_size.svg next to this file:
 
     python docs/design/calculation.py
 
@@ -9,7 +9,7 @@ the real plotter. All lengths in mm, forces in N.
 """
 
 from cmath import exp
-from math import pi, radians
+from math import cos, pi, radians
 from pathlib import Path
 
 G = 9.81
@@ -35,6 +35,17 @@ WALL = 211.0               # wanted between the side walls of the guides
 LID, LID_PEN = 12.0, 2.0   # the lid of the guide covers this much paper: along the sheet, beside the pen
 SHEET_W, SHEET_L = 210.0, 297.0
 NECK = 2.4                 # neck of the pen in the model
+
+
+# ── Pens: sleeve in version 112, heights above the paper ─────────────────────
+BORE, GROOVE = 12.0, 5.2   # bore, distance from its middle to both sides of the groove (120 degrees)
+PEN_MIN, PEN_MAX = 8.0, 11.0
+SLEEVE_BOTTOM, SCREW_H, SHAFT_FROM, SHAFT_TO = 14.0, 31.0, 27.0, 35.0
+
+
+def pen_shift(d):
+    """How far a pen stands beside the middle of the sleeve, towards the rollers."""
+    return (GROOVE - d / 2) / cos(radians(30))
 
 
 def reach(event):
@@ -337,17 +348,34 @@ flat steel under the pen.
 
 ## 4. Pens
 
-Wanted: deep-hole marker, fineliner, ballpoint and gel pen.
+![Which pens fit](pen_size.svg)
 
-Today the pen stands in a cone with a hole of 3 mm, 14 mm above the paper. The first
-15 mm of a pen must therefore not be thicker than 3 mm. The long metal tip of a
-deep-hole marker fits. Ballpoint, gel pen and most fineliners get thicker earlier: they
-**do not reach the paper**. (No data sheet with these dimensions was found. Measure your
-own pens.)
+The sleeve is open at the bottom since version 112. The clamping screw pushes the pen into a V-groove
+of 120° on the other side. It touches the pen along two lines, so the pen stands upright. Before, a cone with a
+hole of 3 mm held the pen, and only pens with a thin neck of 15 mm reached the paper.
 
-**Proposal:** a sleeve that is open at the bottom, with a V-shaped groove opposite the
-clamping screw. The screw pushes every pen from 5 to 11 mm into the groove, so it stands
-upright without the cone. The height of the tip is set with a gauge.
+| | Limit | Why |
+| --- | --- | --- |
+| Shaft, largest | {PEN_MAX:.0f} mm | Bore of the sleeve {BORE:.0f} mm |
+| Shaft, smallest | {PEN_MIN:.0f} mm | Thinner pens stand closer to the rollers and hit them when the pen is lifted. Wrap them with tape to {PEN_MIN:.0f} mm or more |
+| Shaft, same thickness | from {SHAFT_FROM:.0f} to {SHAFT_TO:.0f} mm above the tip | Groove up to {SHAFT_TO:.0f} mm, screw at {SCREW_H:.0f} mm |
+| Tip | at most 4 mm thick up to 4 mm above the paper, 6 mm up to 6 mm | Free space to the rollers with the pen up. Above that the full diameter fits |
+| Weight | about 20 g | Pen and holder are calculated with 30 g. 10 g more press with 0.1 N more on the paper and take the same from the lift |
+| Length | no limit | A long pen shakes more |
+
+Checked in version 111 with cylinders of 5, 8 and 11 mm at the sleeve, pen down and up, at both ends of the travel and beside the
+rollers. With 5 mm the tip touches the roller when it is lifted, with 8 mm there is room.
+
+**Changing pens during a drawing:** the groove holds a pen at a place that depends on its thickness.
+
+{table(["Shaft", "Pen beside the middle of the sleeve, towards the rollers"],
+       [(f"{d} mm", f"{pen_shift(d):+.1f} mm") for d in (8, 9, 10, 11)])}
+
+A pen that is 1 mm thicker draws {pen_shift(8) - pen_shift(9):.1f} mm further away from the rollers. Pens with the same shaft draw at the same place.
+
+- Deep-hole markers only fit if the shaft has its full thickness {SHAFT_FROM:.0f} mm above the tip. Metal tip and cone together must not be longer than that.
+- Measure your own pens. The shops rarely state these dimensions: only for the [STABILO point 88](https://www.digitec.ch/en/s1/product/stabilo-point-88-fineliner-1x-pens-5609860)
+  there was a thickness (about 8 mm, hexagonal) and a weight (about 6 g).
 
 ## 5. Pen lift
 
@@ -504,6 +532,30 @@ def sketch():
 """
 
 
+def pen_sketch():
+    """Side view of a pen with its limits. 1 mm = 8 units, paper at y = 400."""
+    k, x, y = 8, 230, 400
+    h = lambda mm: y - mm * k
+    dim = lambda mm, text: f'<path d="M{x + 70} {h(mm)}H{x + 165}" stroke="#888" stroke-dasharray="3 3"/><text x="{x + 170}" y="{h(mm) + 4}">{text}</text>'
+    r, w = PEN_MAX / 2 * k, 7 * k
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222">
+<rect width="720" height="430" fill="#fff"/>
+<rect x="{x - w}" y="{h(SHAFT_TO)}" width="{2 * w}" height="{(SHAFT_TO - SLEEVE_BOTTOM) * k}" fill="#e57373"/>
+<rect x="{x - 6 * k}" y="{h(SHAFT_TO)}" width="{12 * k}" height="{(SHAFT_TO - SLEEVE_BOTTOM) * k}" fill="#fff"/>
+<path d="M{x - r} 40V{h(6)}H{x - 3 * k}V{h(4)}H{x - 2 * k}V{h(0)}H{x + 2 * k}V{h(4)}H{x + 3 * k}V{h(6)}H{x + r}V40z" fill="#dcebfa" stroke="#1565c0" stroke-dasharray="5 3"/>
+<path d="M{x - r} 40V{h(20)}L{x - 1.2 * k} {h(5)}V{h(1)}L{x} {h(0)}L{x + 1.2 * k} {h(1)}V{h(5)}L{x + r} {h(20)}V40z" fill="#444"/>
+<rect x="{x - 15 * k}" y="{h(SCREW_H) - 12}" width="{15 * k - r}" height="24" fill="#9e9e9e"/><text x="{x - 15 * k - 8}" y="{h(SCREW_H) + 4}" text-anchor="end">clamping screw</text>
+<text x="{x - w - 8}" y="{h(20)}" text-anchor="end">sleeve</text>
+<path d="M40 {y}H400" stroke="#a08c4a" stroke-width="3"/><text x="40" y="{y + 18}">paper</text>
+<path d="M{x - r} 30H{x + r}" stroke="#222"/><text x="{x}" y="22" text-anchor="middle">shaft {PEN_MIN:.0f} to {PEN_MAX:.0f} mm</text>
+{dim(SHAFT_TO, f"{SHAFT_TO:.0f} mm")}{dim(SHAFT_FROM, f"{SHAFT_FROM:.0f} mm: from here up the shaft has its full thickness")}
+{dim(SLEEVE_BOTTOM, f"{SLEEVE_BOTTOM:.0f} mm: lower edge of the sleeve")}{dim(6, "up to 6 mm: at most 6 mm thick")}{dim(4, "up to 4 mm: at most 4 mm thick")}
+<text x="{x + 170}" y="{y + 18}" fill="#1565c0">blue: free space for the pen</text>
+</svg>
+"""
+
+
 if __name__ == "__main__":
+    Path(__file__).with_name("pen_size.svg").write_text(pen_sketch(), encoding="utf-8")
     Path(__file__).with_name("drawing_area.svg").write_text(sketch(), encoding="utf-8")
     Path(__file__).with_name("calculation.md").write_text(doc, encoding="utf-8")
