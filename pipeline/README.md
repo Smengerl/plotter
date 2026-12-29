@@ -252,7 +252,7 @@ default_profile = "my_profile"
 unit          = "mm"
 vertical_flip = true       # SVG origin top-left → GCode origin bottom-left
 offset_x      = 3.0        # from the home position, in mm
-offset_y      = -5.0       # applied before the flip: negative = up
+offset_y      = 0.0        # applied before the flip: negative = up
 
 document_start = """..."""  # GCode header (initialization, homing, pen up)
 segment_first  = """..."""  # emitted before first point of each path

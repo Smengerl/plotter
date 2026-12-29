@@ -82,8 +82,31 @@ height. The flat steels are only 0.15 mm lower, so they support the paper where 
 The pen draws 13.6 mm beside the line where shaft and rollers hold the sheet. The
 rollers need about 5 mm of paper (assumed).
 
-- Strip without drawing: 18.6 mm on the roller side, 5 mm on the other side
-- **Drawing length: 273 mm.** The software uses 270 mm
+![Loading and drawing area](drawing_area.svg)
+
+**Direction.** X_MIN is at the front frame, the one with the motors. Seen from the side of the
+rollers that is on the left. So that the drawing is not mirrored, Y has to grow away from the rollers. The sheet
+therefore moves **from the pen to the rollers** while Y grows: it is loaded from the pen side,
+its lower edge first. Growing Y pulls the sheet under the pen, only moving back pushes it.
+
+**Y = 0.** The lower edge of the sheet lies about 1 mm on the flat steel behind the shaft. That edge is
+8.5 mm from the shaft axis, it is straight and parallel to the carriage, so the sheet can be aligned with it.
+
+| Position | Pen above the lower edge | Paper behind the clamping line |
+| --- | --- | --- |
+| Y = 0, start | 23.1 mm | 9.5 mm |
+| Y = 270, end | 293.1 mm | 17.5 mm on the pen side |
+
+- **Drawing length: 270 mm.** 273 mm would be possible with 5 mm of clamped paper and 5 mm
+  margin, but there is no edge to align the sheet with
+- Strip without drawing: 23 mm at the lower edge (roller side), 4 mm at the upper edge
+- `$131` = 272: with soft limits on the pen stays at least 2 mm inside the upper edge. At Y = 274 it
+  would drop off the sheet, onto the flat steel
+- The sheet needs 200 mm of free space on the pen side and 241 mm on the roller side, measured from the housing
+- The distance of 13.6 mm between pen and clamping line cannot get smaller: a pen of 10 mm has only
+  1.3 mm of air to the rollers
+- **Not calculated:** how much paper can be pushed back without buckling. That depends on friction and on how curled the paper is, so it
+  needs the test on the real plotter
 - Paper feed: the shaft with its tube moves 42.4 mm of paper per turn. With 200 full steps
   that gives `$101` = 4.72 steps/mm (`$100` = 5 for the belt). Calibrate it, the rollers
   press into the tube

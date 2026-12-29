@@ -30,6 +30,7 @@ The pipeline turns any image into pen-ready line art. All of these were generate
 - [Features](#features)
 - [Bill of Materials](#bill-of-materials)
 - [Assembly](#assembly)
+- [Loading paper](#loading-paper)
 - [Electronics](#electronics) — see [electronics.md](electronics.md) for full details
 - [Firmware](#firmware) — see [firmware/README.md](firmware/README.md) for full details
 - [Testing & commissioning](#testing) — see [testing.md](testing.md) for the full procedure
@@ -120,6 +121,24 @@ Fully assembled paper bail:
 6. Optionally assemble and attach the housing halves for a finished enclosure.
 
 Important: some assembly steps (press-fitting nuts and bearings, re-threading printed holes) may require light machining or careful rework for reliable operation.
+
+## Loading paper
+
+<img src="./docs/design/drawing_area.svg" alt="Loading direction and drawing area" width="800">
+
+Sit on the side of the rollers, with the motors on your left. The sheet comes from the other side, the pen side.
+
+1. Leave about 20 cm free behind the plotter and 25 cm in front of it: the sheet moves through towards you.
+2. Home the X axis with `$H`, before the sheet is in: without power the pen is down and would draw a line. After a complete plot the carriage already stands there.
+3. Open the paper bail with its lever.
+4. Lift the pen holder by hand and push an A4 sheet from the pen side into both paper guides, the lower edge of the drawing first.
+5. Push it until its edge lies about 1 mm on the flat steel behind the shaft. Align it with that steel, it is parallel to the carriage.
+6. Close the paper bail. The rollers now hold the sheet.
+7. Press the reset button of the Arduino or plug in USB again. The carriage and the sheet now stand at X = 0 and Y = 0.
+
+The plotter draws on 190 x 270 mm. The strip of 23 mm at the lower edge stays empty, the rollers need it. At the end the sheet stays clamped with the pen on its upper edge: open the paper bail and take it out.
+
+Loaded from the wrong side, the sheet runs out of the rollers. If it moves away from you while Y grows, the motor turns the wrong way and drawings are mirrored: see [TC8-G](testing.md#tc8-g--y-axis-movement-via-grbl). The numbers are calculated and not tested on the real plotter yet, see [calculation.md](docs/design/calculation.md#3-limits-along-the-sheet-y).
 
 ## Electronics
 

@@ -21,6 +21,7 @@ Writes  nothing - pure side effect (serial port / dry-run log)
 from __future__ import annotations
 
 import logging
+import re
 import tempfile
 import time
 from pathlib import Path
@@ -31,6 +32,7 @@ from pipeline.steps.gcode_gen_step import filter_gcode as _filter_gcode  # noqa:
 
 logger = logging.getLogger(__name__)
 
+_START_Y_TOLERANCE_MM = 0.5
 _SETTLE_S = 0.2  # time for GRBL to act on the last command before the port closes
 
 _INSTALL_HINT = (
@@ -173,6 +175,7 @@ class SendGcodeStep(PipelineStep):
         try:
             streamer.open()
             logger.info("Connection opened - sending %d GCode lines …", len(gcode_lines))
+            _check_start_y(streamer)
             t0 = time.monotonic()
             problems: list[str] = []
             streamer.streaming = True
@@ -239,6 +242,35 @@ def _solenoid_off(streamer: "object", *, reset: bool) -> None:
         )
 
 
+def _status(streamer: "object") -> str | None:
+    """Ask GRBL for a status report (``?``) and return it, None without an answer."""
+    streamer.write_line("?")  # type: ignore[attr-defined]
+    for _ in range(6):
+        line = streamer.read_line_blocking()  # type: ignore[attr-defined]
+        if line is None:
+            return None
+        if line.startswith("<"):
+            return line
+    return None
+
+
+def _check_start_y(streamer: "object") -> None:
+    """Refuse to plot if Y is not 0, the position in which a sheet is loaded.
+
+    Y has no endstop and only a reset of the Arduino clears it. Opening the port
+    normally causes one. Without it Y still has the value of the last plot, and
+    the first move would push the new sheet out of the rollers.
+    """
+    match = re.search(r"MPos:[-\d.]+,([-\d.]+)", _status(streamer) or "")
+    if match is None:
+        logger.warning("GRBL did not report its position, Y = 0 is not checked.")
+    elif abs(y := float(match[1])) > _START_Y_TOLERANCE_MM:
+        raise RuntimeError(
+            f"send_gcode failed: Y is at {y:.1f} mm instead of 0. Home X, load "
+            f"a sheet and press the reset button of the Arduino, then start again."
+        )
+
+
 def _grbl_reached_idle(streamer: "object", tries: int = 3) -> bool:
     """Return True if a ``?`` status query shows GRBL back in ``Idle``.
 
@@ -248,14 +280,10 @@ def _grbl_reached_idle(streamer: "object", tries: int = 3) -> bool:
     """
     for _ in range(tries):
         try:
-            streamer.write_line("?")  # type: ignore[attr-defined]
+            line = _status(streamer)
         except Exception:  # noqa: BLE001
             return False
-        for _ in range(6):
-            line = streamer.read_line_blocking()  # type: ignore[attr-defined]
-            if line is None:
-                break
-            if line.startswith("<"):
-                return "Idle" in line
+        if line is not None:
+            return "Idle" in line
     return False
 

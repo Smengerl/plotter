@@ -67,7 +67,7 @@
 //   $100=5   $101=4.72        steps/mm  (2GT 20T pulley, 13.5 mm shaft, full-step)
 //   $110=3000 $111=3000       max rate (mm/min)
 //   $120=200  $121=200        acceleration (mm/s^2)
-//   $130=196  $131=300        max travel (X calculated, teach it via TC5b-G)
+//   $130=196  $131=272        max travel (calculated, teach X via TC5b-G)
 //   $5=1                      limit pins: HIGH = triggered (measure, see TODO.md)
 //   $20=0 $21=0 $22=1 $23=3 $24=50 $25=800 $27=3
 //   $30=1000 $31=0            spindle range -> S1000 = full solenoid drive

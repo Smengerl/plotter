@@ -54,9 +54,10 @@ vertical_flip = true    # SVG: Origin top-left → GCode: Origin bottom-left
 # X = 0 is the home position, about 7 mm inside the edge of the sheet. 3 mm more
 # puts a drawing of 190 mm in the middle of the sheet (10 mm margin).
 offset_x = 3.0
-# Applied BEFORE vertical_flip, so a negative value moves the drawing up:
-# -5 starts it at Y = 5. A positive value gives negative Y positions.
-offset_y = -5.0
+# The drawing starts at Y = 0, the pen is then 23 mm above the lower edge of the
+# sheet (README, Loading paper). Applied BEFORE vertical_flip: a negative value
+# moves the drawing up, a positive one gives negative Y positions.
+offset_y = 0.0
 
 # Plotter header.
 # Pen up = solenoid energized (inverted mount). Pull in at full drive, dwell
@@ -71,7 +72,7 @@ G1 F3000  ; Standard travel speed
 M3 S1000  ; Pen up — pull in
 G4 P0.05
 M3 S350   ; Pen up — hold (~35 %); tune this value
-G1 X3.000 Y5.000 F3000
+G1 X3.000 Y0.000 F3000
 """
 
 # Per path: Move (pen up), lower pen, set feedrate
@@ -92,14 +93,15 @@ segment_last = "G1 X{x:.3f} Y{y:.3f}\n"
 # the pen-up travel move that follows in the next segment_first.
 line_end = "M3 S1000\nG4 P0.05\nM3 S350\n"
 
-# Plotter footer: advance the paper to the end of the sheet with the pen still
-# up (line_end holds it), so no line is drawn across the sheet. Then
+# Plotter footer: advance the paper to the end of the drawing area with the pen
+# still up (line_end holds it), so no line is drawn across the sheet. Not further:
+# above Y = 274 the pen would come down beside the sheet. Then
 # de-energize the solenoid at once: GRBL runs M5 as soon as the move is
 # finished. M5 must stay the last command, the coil must not stay energized.
 # X0 is the home position: opening the serial port normally resets the Arduino,
 # then the place where the carriage stands becomes X = 0 for the next plot.
 document_end = """; Done
-G1 X0.000 Y292.000 F3000
+G1 X0.000 Y270.000 F3000
 M5        ; Pen down — solenoid off
 """
 

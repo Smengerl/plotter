@@ -134,17 +134,17 @@ class TestLinesort:
 
 class TestGCodeFromSvgStep:
     def test_full_size_drawing_stays_in_travel(self):
-        """The largest drawing fits into $130 = 196 and $131 = 300, soft limits refuse the rest."""
+        """The largest drawing fits into $130 = 196 and $131 = 272, soft limits refuse the rest."""
         h, w = 2700, 1900   # same ratio as the default drawing area
         frame = np.array([[0, 0], [w, 0], [w, h], [0, h], [0, 0]], dtype=np.float32)
         ctx = GCodeFromSvgStep(config={"quiet": True}).process(_make_ctx([frame], img_h=h, img_w=w))
         coords = _extract_coords(ctx.intermediates["gcode_lines"])
-        assert all(0 <= x <= 196 and 0 <= y <= 300 for x, y in coords)
+        assert all(0 <= x <= 196 and 0 <= y <= 272 for x, y in coords)
         corners = coords[1:-1]   # without header and footer
         assert min(x for x, _ in corners) == pytest.approx(3, abs=0.1)
         assert max(x for x, _ in corners) == pytest.approx(193, abs=0.1)
-        assert min(y for _, y in corners) == pytest.approx(5, abs=0.1)
-        assert max(y for _, y in corners) == pytest.approx(275, abs=0.1)
+        assert min(y for _, y in corners) == pytest.approx(0, abs=0.1)
+        assert max(y for _, y in corners) == pytest.approx(270, abs=0.1)
         assert coords[-1][0] == 0   # parked at the zero point
 
     def test_returns_gcode_lines(self):
