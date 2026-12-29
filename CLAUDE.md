@@ -66,6 +66,8 @@ are rendered too, but not used (see `.gitignore`).
   when parts move. If a screw moves, build the spring again and swap the body in the base feature `Feder gespannt ...` (`updateBody`). The mirrored roller spring follows.
 - The lever spring hangs on two M3x16. `d548` (5 mm, `frame_back`) and `d1930` (6.5 mm, lever) are the gaps under the screw heads. The head at `frame_back` has only
   1 mm to `pcb_holder`. Section 8 of the calculation has the forces.
+- Named views store hidden parts by name. After renaming or replacing a component, hide it again in `paper_bail_roller_assembly` and the other views
+  (`fusion_export.py view NAME --keep --hide PART --save`).
 - `_Pen` and `_Timing belt` are simplified bought parts. The pen is 10 mm thick, its tip is on the paper (z 35 mm) and it is
   fixed to `carriage_penholder_base`. For another pen diameter change `d2598` and `d2594` (clamping screw) by the same amount in
   opposite directions, together in one `design.modifyParameters` call: `d2598` alone moves the whole carriage.
