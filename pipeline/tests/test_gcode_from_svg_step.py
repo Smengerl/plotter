@@ -20,6 +20,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from pipeline.core.base import ImageContext
+from pipeline.steps.gcode_gen_step import GCodeGenStep
 from pipeline.steps.gcode_from_svg_step import (
     GCodeFromSvgStep,
     _linesort,
@@ -82,7 +83,7 @@ class TestLoadToml:
         assert "unit" in profile
         assert profile["unit"] == "mm"
         assert "vertical_flip" in profile
-        assert profile["vertical_flip"] is True
+        assert profile["vertical_flip"] is False
 
     def test_default_profile_key(self):
         data = _load_toml(_DEFAULT_TOML)
@@ -134,18 +135,18 @@ class TestLinesort:
 
 class TestGCodeFromSvgStep:
     def test_full_size_drawing_stays_in_travel(self):
-        """The largest drawing fits into $130 = 196 and $131 = 272, soft limits refuse the rest."""
-        h, w = 2700, 1900   # same ratio as the default drawing area
+        """The largest drawing fits into $130 = 196 and $131 = 266, soft limits refuse the rest."""
+        h, w = 2640, 1900   # same ratio as the default drawing area
         frame = np.array([[0, 0], [w, 0], [w, h], [0, h], [0, 0]], dtype=np.float32)
         ctx = GCodeFromSvgStep(config={"quiet": True}).process(_make_ctx([frame], img_h=h, img_w=w))
         coords = _extract_coords(ctx.intermediates["gcode_lines"])
-        assert all(0 <= x <= 196 and 0 <= y <= 272 for x, y in coords)
+        assert all(0 <= x <= 196 and 0 <= y <= 266 for x, y in coords)
         corners = coords[1:-1]   # without header and footer
         assert min(x for x, _ in corners) == pytest.approx(3, abs=0.1)
         assert max(x for x, _ in corners) == pytest.approx(193, abs=0.1)
         assert min(y for _, y in corners) == pytest.approx(0, abs=0.1)
-        assert max(y for _, y in corners) == pytest.approx(270, abs=0.1)
-        assert coords[-1][0] == 0   # parked at the zero point
+        assert max(y for _, y in corners) == pytest.approx(264, abs=0.1)
+        assert coords[-1] == (0, 0)   # ready for the next sheet
 
     def test_returns_gcode_lines(self):
         step = GCodeFromSvgStep()
@@ -270,18 +271,15 @@ segment = "G1 X{x:.3f} Y{y:.3f}\\n"
 class TestGCodeFromSvgCoordinates:
     """Tests geometric correctness of coordinate transformation."""
 
-    def test_vertical_flip_origin(self):
-        """Pen-down position should be in GCode coordinate system (Y > 0)."""
-        step = GCodeFromSvgStep(config={"quiet": True})
-        ctx = _make_ctx(
-            paths=[np.array([[0, 0], [50, 0]], dtype=np.float32)],
-            img_h=200, img_w=200,
-        )
-        result = step.process(ctx)
-        coords = _extract_coords(result.intermediates["gcode_lines"])
-        y_values = [y for _, y in coords if y != 0]
-        # With vertical_flip=true: Y coordinates should be positive
-        assert all(y >= 0 for y in y_values), f"Negative Y values: {y_values}"
+    @pytest.mark.parametrize("step_class", [GCodeFromSvgStep, GCodeGenStep])
+    def test_drawing_is_not_mirrored(self, step_class):
+        """Loaded upper edge first, the top of the image has the small Y, the left side the small X."""
+        lines = step_class(config={"quiet": True}).process(_make_ctx(
+            paths=[np.array([[10, 20], [150, 180]], dtype=np.float32)], img_h=200, img_w=200,
+        )).intermediates["gcode_lines"]
+        coords = _extract_coords(lines)
+        top_left, bottom_right = sorted(coords[1:-1])[0], sorted(coords[1:-1])[-1]
+        assert top_left[0] < bottom_right[0] and top_left[1] < bottom_right[1]
 
     def test_pen_down_command_present(self):
         """M3 S1000 (pen UP) must be in GCode lines."""

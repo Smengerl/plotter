@@ -29,7 +29,7 @@ steps:
       target_width_mm: 180.0 # Drawing width in mm (X-axis)
       target_height_mm: 250.0 # Drawing height in mm (Y-axis)
       origin_x: 5.0 # Left margin in mm
-      origin_y: 5.0 # Bottom margin in mm
+      origin_y: 5.0 # Start of the drawing in mm, from Y = 0 downwards
       keep_aspect: true # Maintain aspect ratio
       feedrate_draw: 1500 # Feedrate drawing (mm/min)
       feedrate_travel: 3000 # Feedrate travel (mm/min)
@@ -47,7 +47,7 @@ steps:
     config:
       profile: "grbl_a4_pen" # built-in profile (pipeline/configs/grbl_a4_pen.toml)
       target_width_mm: 180.0 # Drawing width in mm (default: 190.0 = A4 - 2x10mm margins)
-      target_height_mm: 250.0 # Drawing height in mm (default: 270.0, see docs/design/calculation.md)
+      target_height_mm: 250.0 # Drawing height in mm (default: 264.0, see docs/design/calculation.md)
       keep_aspect: true # Maintain aspect ratio (default: True)
       linesort: true # Optimize path order by travel distance (default: True)
 

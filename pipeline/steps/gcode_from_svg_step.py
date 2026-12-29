@@ -29,7 +29,7 @@ profile         str     Profile name from TOML file  (default: "grbl_a4_pen")
 toml_path       str     Path to TOML profile file.
                         If None -> internal default profile is used.
 target_width_mm float   Drawing width in mm  (default: 190.0 = A4 - 2x10mm margins)
-target_height_mm float  Drawing height in mm    (default: 270.0, limit of the paper feed)
+target_height_mm float  Drawing height in mm    (default: 264.0, limit of the paper feed)
 keep_aspect     bool    Maintain aspect ratio  (default: True)
 linesort        bool    Optimize path order by travel distance  (default: True)
 """
@@ -199,7 +199,7 @@ class GCodeFromSvgStep(PipelineStep):
     toml_path      str     None -> internal    Path to TOML profile file
                            default profile
     target_width_mm float  190.0               Drawing width in mm
-    target_height_mm float 270.0               Drawing height in mm
+    target_height_mm float 264.0               Drawing height in mm
     keep_aspect    bool    True                Maintain aspect ratio
     linesort       bool    True                Optimize path order
     """
@@ -213,7 +213,7 @@ class GCodeFromSvgStep(PipelineStep):
         c = self.config
         logger.info("GCodeFromSvgStep — target=%.0fx%.0f mm, profile=%s, linesort=%s",
                      float(c.get("target_width_mm", 190.0)),
-                     float(c.get("target_height_mm", 270.0)),
+                     float(c.get("target_height_mm", 264.0)),
                      c.get("profile", "grbl_a4_pen"),
                      c.get("linesort", True))
 
@@ -260,7 +260,7 @@ class GCodeFromSvgStep(PipelineStep):
 
         # --- Calculate target size and scaling ---
         target_width_mm: float = float(c.get("target_width_mm", 190.0))
-        target_height_mm: float = float(c.get("target_height_mm", 270.0))
+        target_height_mm: float = float(c.get("target_height_mm", 264.0))
         keep_aspect: bool = bool(c.get("keep_aspect", True))
 
         if keep_aspect:

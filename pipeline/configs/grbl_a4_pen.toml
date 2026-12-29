@@ -2,7 +2,7 @@
 #
 # Standard GCode profile for GRBL pen plotter, A4 format
 # -------------------------------------------------------
-# Coordinate system:  Origin bottom-left, Y pointing up (GRBL standard)
+# Coordinate system:  Origin top-left, Y pointing down the sheet, like in SVG
 # Pen control:        Servo via M3/M5 (GRBL spindle mode) or laser mode
 # Units:              mm
 # Page dimensions:    A4 = 210 × 297 mm (vpype-gcode-compatible TOML)
@@ -48,15 +48,16 @@ default_profile = "grbl_a4_pen"
 # Adjust these templates carefully; M3/M5 control the solenoid state.
 # Coordinate transformation
 unit          = "mm"
-vertical_flip = true    # SVG: Origin top-left → GCode: Origin bottom-left
+# No flip: the sheet is loaded from the front, upper edge first, and moves away
+# from you while Y grows. The drawing starts at the top. With a flip it would be mirrored.
+vertical_flip = false
 
 # Position of the drawing
 # X = 0 is the home position, about 7 mm inside the edge of the sheet. 3 mm more
 # puts a drawing of 190 mm in the middle of the sheet (10 mm margin).
 offset_x = 3.0
-# The drawing starts at Y = 0, the pen is then 23 mm above the lower edge of the
-# sheet (README, Loading paper). Applied BEFORE vertical_flip: a negative value
-# moves the drawing up, a positive one gives negative Y positions.
+# The drawing starts at Y = 0, the pen is then 10 mm below the upper edge of the
+# sheet (README, Loading paper). A larger value moves the drawing down.
 offset_y = 0.0
 
 # Plotter header.
@@ -93,15 +94,16 @@ segment_last = "G1 X{x:.3f} Y{y:.3f}\n"
 # the pen-up travel move that follows in the next segment_first.
 line_end = "M3 S1000\nG4 P0.05\nM3 S350\n"
 
-# Plotter footer: advance the paper to the end of the drawing area with the pen
-# still up (line_end holds it), so no line is drawn across the sheet. Not further:
-# above Y = 274 the pen would come down beside the sheet. Then
+# Plotter footer: move the sheet out to the front, back to Y = 0, with the pen still
+# up (line_end holds it), so no line is drawn across the sheet. The longest way takes
+# about 7 s, the firmware switches the solenoid off after 8 s. Not further than Y = 0:
+# 10 mm later the pen would come down beside the sheet. Then
 # de-energize the solenoid at once: GRBL runs M5 as soon as the move is
 # finished. M5 must stay the last command, the coil must not stay energized.
-# X0 is the home position: opening the serial port normally resets the Arduino,
-# then the place where the carriage stands becomes X = 0 for the next plot.
+# X0 is the home position. The next sheet starts at X0 Y0 again, with or without a
+# reset of the Arduino.
 document_end = """; Done
-G1 X0.000 Y270.000 F3000
+G1 X0.000 Y0.000 F3000
 M5        ; Pen down — solenoid off
 """
 

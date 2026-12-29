@@ -114,10 +114,10 @@ def test_raises_on_grbl_problem(fake_streamer, scenario):
 
 
 def test_refuses_to_plot_when_y_is_not_zero(fake_streamer):
-    """Y keeps the end position of the last plot if the Arduino was not reset."""
+    """Y keeps its position after a cancelled plot if the Arduino was not reset."""
     fake_streamer.scenario = "stream"
-    fake_streamer.idle_response = "<Idle|MPos:0.000,270.000,0.000|FS:0,0>"
-    with pytest.raises(RuntimeError, match="Y is at 270.0 mm"):
+    fake_streamer.idle_response = "<Idle|MPos:0.000,120.000,0.000|FS:0,0>"
+    with pytest.raises(RuntimeError, match="Y is at 120.0 mm"):
         SendGcodeStep({"port": "x"}).process(_ctx(["G1 X10", "M5"]))
     assert "G1 X10" not in fake_streamer.written
 

@@ -258,8 +258,8 @@ def _check_start_y(streamer: "object") -> None:
     """Refuse to plot if Y is not 0, the position in which a sheet is loaded.
 
     Y has no endstop and only a reset of the Arduino clears it. Opening the port
-    normally causes one. Without it Y still has the value of the last plot, and
-    the first move would push the new sheet out of the rollers.
+    normally causes one. Without it Y still has the value of a plot that was
+    stopped, and the first move would push the new sheet out of the rollers.
     """
     match = re.search(r"MPos:[-\d.]+,([-\d.]+)", _status(streamer) or "")
     if match is None:

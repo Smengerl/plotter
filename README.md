@@ -126,19 +126,19 @@ Important: some assembly steps (press-fitting nuts and bearings, re-threading pr
 
 <img src="./docs/design/drawing_area.svg" alt="Loading direction and drawing area" width="800">
 
-Sit on the side of the rollers, with the motors on your left. The sheet comes from the other side, the pen side.
+Sit in front of the plotter, on the side of the rollers, with the motors on your left. The sheet is loaded from your side and comes out there again. An arrow on both paper guides shows the direction, a line next to it shows how far the sheet goes in.
 
-1. Leave about 20 cm free behind the plotter and 25 cm in front of it: the sheet moves through towards you.
+1. Leave about 25 cm free in front of the plotter and 20 cm behind it: the sheet moves through while drawing.
 2. Home the X axis with `$H`, before the sheet is in: without power the pen is down and would draw a line. After a complete plot the carriage already stands there.
 3. Open the paper bail with its lever.
-4. Lift the pen holder by hand and push an A4 sheet from the pen side into both paper guides, the lower edge of the drawing first.
-5. Push it until its edge lies about 1 mm on the flat steel behind the shaft. Align it with that steel, it is parallel to the carriage.
+4. Lift the pen holder by hand and push an A4 sheet into both paper guides, the upper edge of the drawing first.
+5. Push it until its edge lies at the lines on both guides. If both sides match, the sheet is straight.
 6. Close the paper bail. The rollers now hold the sheet.
-7. Press the reset button of the Arduino or plug in USB again. The carriage and the sheet now stand at X = 0 and Y = 0.
+7. Press the reset button of the Arduino or plug in USB again. The carriage and the sheet now stand at X = 0 and Y = 0. After a complete plot this is not needed.
 
-The plotter draws on 190 x 270 mm. The strip of 23 mm at the lower edge stays empty, the rollers need it. At the end the sheet stays clamped with the pen on its upper edge: open the paper bail and take it out.
+The plotter draws on 190 x 264 mm, from top to bottom. The strip of 23 mm at the lower edge stays empty, the rollers need it. At the end the sheet comes back to the front: open the paper bail and take it out.
 
-Loaded from the wrong side, the sheet runs out of the rollers. If it moves away from you while Y grows, the motor turns the wrong way and drawings are mirrored: see [TC8-G](testing.md#tc8-g--y-axis-movement-via-grbl). The numbers are calculated and not tested on the real plotter yet, see [calculation.md](docs/design/calculation.md#3-limits-along-the-sheet-y).
+If the sheet moves towards you while Y grows, the motor turns the wrong way: see [TC8-G](testing.md#tc8-g--y-axis-movement-via-grbl). The numbers are calculated and not tested on the real plotter yet, see [calculation.md](docs/design/calculation.md#3-limits-along-the-sheet-y).
 
 ## Electronics
 

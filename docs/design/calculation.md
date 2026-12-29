@@ -84,28 +84,35 @@ rollers need about 5 mm of paper (assumed).
 
 ![Loading and drawing area](drawing_area.svg)
 
-**Direction.** X_MIN is at the front frame, the one with the motors. Seen from the side of the
-rollers that is on the left. So that the drawing is not mirrored, Y has to grow away from the rollers. The sheet
-therefore moves **from the pen to the rollers** while Y grows: it is loaded from the pen side,
-its lower edge first. Growing Y pulls the sheet under the pen, only moving back pushes it.
+**Direction.** The sheet is loaded from the front, the side of the rollers and the bail, upper edge first.
+It moves away from you while Y grows and comes back to the front at the end. X_MIN is on your left, so X runs to the
+right and Y down the sheet, like in the image. Loading from the pen side would work too, with the image flipped.
+Reasons for the front:
 
-**Y = 0.** The lower edge of the sheet lies about 1 mm on the flat steel behind the shaft. That edge is
-8.5 mm from the shaft axis, it is straight and parallel to the carriage, so the sheet can be aligned with it.
+- You load and take out the sheet on the same side
+- Growing Y moves fresh ink away from the rollers, from the other side it would pass under them after 13.6 mm
+- The plot ends where it began, at X = 0 and Y = 0, ready for the next sheet
 
-| Position | Pen above the lower edge | Paper behind the clamping line |
+The disadvantage: growing Y pushes the sheet under the pen instead of pulling it. The other direction would have the same
+problem when drawing back.
+
+**Y = 0.** The upper edge of the sheet lies at the stop line on both paper guides. That is flush with the rear edge of the
+flat steel under the pen.
+
+| Position | Pen below the upper edge | Paper in front of the clamping line |
 | --- | --- | --- |
-| Y = 0, start | 23.1 mm | 9.5 mm |
-| Y = 270, end | 293.1 mm | 17.5 mm on the pen side |
+| Y = 0, start and end | 9.9 mm | 273.5 mm |
+| Y = 264, last line | 273.9 mm | 9.5 mm |
+| Y = 266, `$131` | 275.9 mm | 7.5 mm |
 
-- **Drawing length: 270 mm.** 273 mm would be possible with 5 mm of clamped paper and 5 mm
-  margin, but there is no edge to align the sheet with
-- Strip without drawing: 23 mm at the lower edge (roller side), 4 mm at the upper edge
-- `$131` = 272: with soft limits on the pen stays at least 2 mm inside the upper edge. At Y = 274 it
-  would drop off the sheet, onto the flat steel
-- The sheet needs 200 mm of free space on the pen side and 241 mm on the roller side, measured from the housing
+- **Drawing length: 264 mm.** Up to 268 mm would keep the assumed 5 mm in the rollers. With 264 mm the
+  lower edge also stays 1 mm on the front flat steel, so it does not have to climb onto it on the way back
+- Strip without drawing: 10 mm at the upper edge, 23 mm at the lower edge (rollers)
+- The sheet needs 235 mm of free space in front and 200 mm behind, measured from the housing
 - The distance of 13.6 mm between pen and clamping line cannot get smaller: a pen of 10 mm has only
   1.3 mm of air to the rollers
-- **Not calculated:** how much paper can be pushed back without buckling. That depends on friction and on how curled the paper is, so it
+- The way back at the end takes up to 6.8 s at 3000 mm/min. The firmware switches the solenoid off after 8 s
+- **Not calculated:** how much paper can be pushed without buckling. That depends on friction and on how curled the paper is, so it
   needs the test on the real plotter
 - Paper feed: the shaft with its tube moves 42.4 mm of paper per turn. With 200 full steps
   that gives `$101` = 4.72 steps/mm (`$100` = 5 for the belt). Calibrate it, the rollers
