@@ -54,8 +54,9 @@ Pen position, measured from the middle of the sheet:
   tip of 2.4 mm reaches the lid 0.7 mm after the trigger.
 - Way between the trigger points: 202.1 mm. With 3 mm pull-off after homing and
   3 mm reserve that gives `$130` = 196.
-- The home position is 6.9 mm inside the edge of the sheet.
-- The drawing width of 190 mm fits with 10 mm margin on both sides.
+- The home position (X = 0) is 6.9 mm inside the edge of the sheet.
+- The drawing width of 190 mm fits with 10 mm margin on both sides: offset 3 mm, so X goes
+  from 3 to 193 mm. `$130` must not be smaller than that.
 
 Home with the pen up: then the pen passes above the lids.
 
@@ -82,7 +83,10 @@ The pen draws 13.6 mm beside the line where shaft and rollers hold the sheet. Th
 rollers need about 5 mm of paper (assumed).
 
 - Strip without drawing: 18.6 mm on the roller side, 5 mm on the other side
-- **Drawing length: 273 mm.** The software uses 277 mm today. Proposal: 270 mm
+- **Drawing length: 273 mm.** The software uses 270 mm
+- Paper feed: the shaft with its tube moves 42.4 mm of paper per turn. With 200 full steps
+  that gives `$101` = 4.72 steps/mm (`$100` = 5 for the belt). Calibrate it, the rollers
+  press into the tube
 
 ## 4. Pens
 

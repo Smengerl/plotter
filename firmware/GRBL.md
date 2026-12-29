@@ -7,7 +7,7 @@ firmware; a fresh chip starts from GRBL's generic defaults, so run the
 
 Back up your tuned values by saving the `$$` output somewhere.
 
-Compile-time options (`HOMING_CYCLE_0`, `VARIABLE_SPINDLE`, CPU map) are **not**
+Compile-time options (`HOMING_CYCLE_0`, `HOMING_FORCE_SET_ORIGIN`, `VARIABLE_SPINDLE`, CPU map) are **not**
 `$` settings — they live in [`src/config.h`](src/config.h).
 
 ---
@@ -33,16 +33,16 @@ GRBL default.
 | `$20` | Soft limits | bool | 0 → 1 | enable **only after `$130` is taught** |
 | `$21` | Hard limits | bool | 0 → 1 | enable after the endstop wiring is verified (TC6-G/TC7-G) |
 | `$22` | Homing cycle | bool | 1 | |
-| `$23` | Homing dir invert mask | bitmask | 0 | X homes toward MIN |
+| `$23` | Homing dir invert mask | bitmask | 3 | bit X: home toward X_MIN. Bits X and Y: positions from 0 to `$130` / `$131`, see [Zero point](#zero-point-23) |
 | `$24` | Homing feed rate | mm/min | 50 | slow locate pass |
 | `$25` | Homing seek rate | mm/min | 800 | fast search pass |
 | `$26` | Homing debounce | ms | 250 | |
-| `$27` | Homing pull-off | mm | 5 | must clear the switch |
+| `$27` | Homing pull-off | mm | 3 | must bring the flag out of the light barrier (it goes in up to 5 mm, the sensor starts at about 3 mm, estimated). With 5 mm the way gets too short for the drawing width |
 | `$30` | Max spindle speed | "RPM" | 1000 | maps `S1000` → 100 % solenoid PWM |
 | `$31` | Min spindle speed | "RPM" | 0 | |
 | `$32` | Laser mode | bool | 0 | solenoid is not a laser |
 | `$100` | X steps/mm | steps/mm | 5 | 2GT 20T pulley, A4988 full-step (see calibration) |
-| `$101` | Y steps/mm | steps/mm | 5 | paper feed roller — measure and adjust |
+| `$101` | Y steps/mm | steps/mm | 4.72 | shaft of 13.5 mm, calculated — measure and adjust |
 | `$102` | Z steps/mm | steps/mm | — | Z disabled |
 | `$110` | X max rate | mm/min | 3000 | |
 | `$111` | Y max rate | mm/min | 3000 | |
@@ -50,13 +50,28 @@ GRBL default.
 | `$120` | X acceleration | mm/s² | 200 | raise cautiously (see calibration) |
 | `$121` | Y acceleration | mm/s² | 200 | |
 | `$122` | Z acceleration | mm/s² | — | |
-| `$130` | X max travel | mm | **taught** | measure it — see below / testing.md TC5b-G |
+| `$130` | X max travel | mm | 196, **teach it** | calculated, measure it — see below / testing.md TC5b-G |
 | `$131` | Y max travel | mm | 300 | no endstop; only bounds soft limits |
 | `$132` | Z max travel | mm | — | |
 
 ---
 
 ## Calibration
+
+### Zero point (`$23`)
+
+After `$H` the carriage stands `$27` behind X_MIN and that position is X = 0.
+All positions of a plot are positive. Two things are needed for that:
+
+- `HOMING_FORCE_SET_ORIGIN` in `src/config.h`. `$I` then shows a `Z` in the
+  `[OPT:…]` line. Without it (firmware flashed before this change) all positions
+  are negative, and with `$20=1` every plot ends in `ALARM:2`.
+- `$23=3`. With `$23=0` the carriage homes toward X_MAX.
+
+Y is never homed: Y = 0 is the position at power-up. Opening the serial port
+normally resets the Arduino, that sets **X and Y** to 0 where they stand. The
+plot therefore ends at X = 0, and after moving the carriage by hand or an
+aborted plot you have to home again.
 
 ### Direction (`$3`)
 
@@ -87,6 +102,11 @@ Measure the actual carriage travel `d`. Corrected value:
 The **Y (paper feed) axis is not deterministic** — it depends on the roller
 diameter and paper grip. Command `G1 Y100`, measure the paper advance, and
 set `$101` the same way. Re-check with the paper you actually plot on.
+Start value: `200 / (π × 13.5)` = **4.72**.
+
+With microstepping both values grow by the same factor, for example 1/16:
+`$100=80`, `$101=75.5`. The jumpers are listed in
+[electronics.md](../electronics.md#microstepping-jumpers).
 
 ### X-axis length (`$130`)
 
@@ -100,7 +120,7 @@ $H                   ; home X_MIN → X = 0
 $J=G91 X20 F500      ; repeat until ALARM:1 (X_MAX)
 ?                    ; read MPos:X → usable length
 $X
-$130=<that minus ~3 mm>
+$130=<that minus ~3 mm>  ; about 196 expected, 193 needed
 $H                   ; drive away from X_MAX
 $20=1                ; soft limits on
 ```

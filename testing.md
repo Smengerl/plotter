@@ -258,15 +258,17 @@ homed; Z is disabled.
 
 1. Carriage accelerates toward X_MIN.
 2. Slows down and touches X_MIN.
-3. Backs off by `$27` (5 mm pull-off).
+3. Backs off by `$27` (3 mm pull-off).
 4. GRBL responds with `ok`; machine position X is set to 0. (Y stays at its
    power-up value — Y is not homed.)
 
 | Response | Meaning |
 |----------|---------|
 | `ok` | Homing successful |
-| `ALARM:8` | Endstop not reached within travel limit — check endstop wiring |
-| `ALARM:9` | Endstop still triggered after pull-off — check sensor alignment |
+| `ALARM:8` | Endstop still triggered after pull-off — check sensor alignment, raise `$27` |
+| `ALARM:9` | Endstop not reached within travel limit — check endstop wiring and `$130` |
+| Carriage drives toward X_MAX | `$23` is not 3, or the motor turns the wrong way (`$3`, see TC7-G) |
+| X is not `0` afterwards | Old firmware, flash it again: [Zero point](firmware/GRBL.md#zero-point-23) |
 
 After this, run **TC5b-G** to measure and store the X-axis length.
 
@@ -291,10 +293,13 @@ $J=G91 X20 F500       ; repeat until ALARM:1 (X_MAX reached)
 ```gcode
 ?                     ; note the last MPos:X before the alarm = usable X length
 $X                    ; clear the alarm
-$130=<that value minus ~3 mm>   ; store X max travel
+$130=<that value minus ~3 mm>   ; store X max travel, about 196 expected
 $H                    ; drive away from X_MAX (hard limits are off while homing)
 $20=1                 ; enable soft limits — moves are now bounded
 ```
+
+The drawing needs at least 193 mm (190 mm plus the offset of 3 mm). If you
+measure clearly less, check belt, `$100` and the light barriers first.
 
 Re-run whenever the belt, pulleys or switch positions change. For steps/mm,
 direction, acceleration and squaring, see
@@ -369,19 +374,23 @@ G90                 ; back to absolute positioning
 **Step — Drive to X_MIN with hard limits:**
 
 ```gcode
+$20=0               ; soft limits off, otherwise ALARM:2 comes first
 $21=1
 G91
 G1 X-200 F800
 ```
 
 > Expected: GRBL stops when X_MIN triggers and raises `ALARM:1`.  
-> The carriage must **not** crash into the mechanical stop.
+> The flag must **not** hit the bottom of the light barrier. There is no other
+> mechanical stop, the way behind the trigger point is only 2.5 mm.
 
 ```gcode
 $21=0
 $X
 G90
 ```
+
+If you had soft limits on, switch them on again: `$20=1` after `$H`.
 
 **Failure hints:**
 
@@ -773,7 +782,7 @@ also mean more solenoid-energized time.
 | Too many fine lines / long plot time | `min_path_px` (vectorise) | Increase (e.g. 15–30) |
 | Lines too jagged | `simplify_eps` (vectorise) | Increase (e.g. 2.0–3.0) |
 | Drawing too small on paper | `target_width_mm` / `target_height_mm` (gcode_from_svg) | Increase toward A4 limits |
-| Drawing clipped / off the paper | `offset_x` / `offset_y` in `grbl_a4_pen.toml` | Increase the margins |
+| Drawing clipped / off the paper | `offset_x` / `offset_y` in `grbl_a4_pen.toml` | `offset_x`: larger = right. `offset_y`: more negative = up |
 | Pen marks too faint | drawing feedrate in `grbl_a4_pen.toml` `segment_first` (`G1 F1500`) | Decrease (slower = more ink) |
 
 ---

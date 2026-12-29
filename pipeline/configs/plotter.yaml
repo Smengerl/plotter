@@ -33,7 +33,7 @@ steps:
     config:
       profile: grbl_a4_pen
       target_width_mm: 190.0
-      target_height_mm: 277.0
+      target_height_mm: 270.0
       keep_aspect: true
       linesort: true
 
