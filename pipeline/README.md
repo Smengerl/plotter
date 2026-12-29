@@ -508,6 +508,12 @@ GUI marks the job `error`) if GRBL reports an `error:` / `ALARM:` during
 streaming, if the device disconnects, or if GRBL is not back in `Idle`
 afterwards. `pygrbl_streamer` on its own only logs these.
 
+It also refuses a drawing that leaves the travel of the plotter, before it opens
+the port. The limits are `$130` (X) and `$131` (Y) in
+[grbl_settings.txt](../firmware/grbl_settings.txt). G-code with relative moves, arcs
+or inches is not checked, the log says so. If you send a saved file with another
+program, only the soft limits of GRBL (`$20=1`) protect the plotter.
+
 On an `ALARM:`, a lost connection or **Cancel** in the GUI it stops sending at
 once. At the end it always switches the pen-lift solenoid off: `M5` after a
 complete plot, a GRBL soft reset (`0x18`) after a problem. If the connection is
@@ -518,7 +524,7 @@ switch the 12 V supply off if the pen is still lifted.
 | --- | --- | --- |
 | `port` | `"/dev/tty.usbmodem1101"` | Serial port |
 | `baud` | `115200` | Baud rate |
-| `dry_run` | `false` | Open the port and validate, but do not send / move |
+| `dry_run` | `false` | Check the drawing size and log the lines, without opening the port |
 | `completion_timeout` | `300` | Seconds to wait for GRBL to return to `Idle` after the last line |
 
 ---

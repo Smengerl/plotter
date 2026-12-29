@@ -42,5 +42,5 @@ steps:
     config:
       port: /dev/tty.usbmodem1101   # <-- set your port
       baud: 115200
-      dry_run: false                # true = open the port and validate, but do not move
+      dry_run: false                # true = check the size and log the lines, without opening the port
       completion_timeout: 300

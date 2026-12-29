@@ -33,6 +33,10 @@ from pipeline.steps.gcode_gen_step import filter_gcode as _filter_gcode  # noqa:
 logger = logging.getLogger(__name__)
 
 _START_Y_TOLERANCE_MM = 0.5
+# $130 and $131 of the plotter. The board can have other values, but this file is their reference.
+_SETTINGS_FILE = Path(__file__).parents[2] / "firmware" / "grbl_settings.txt"
+# G-codes that do not change what X and Y mean (absolute, mm, straight lines)
+_CHECKABLE_G = {0, 1, 4, 17, 21, 40, 49, 54, 80, 90, 94}
 _SETTLE_S = 0.2  # time for GRBL to act on the last command before the port closes
 
 _INSTALL_HINT = (
@@ -64,6 +68,9 @@ class SendGcodeStep(PipelineStep):
     in ``Idle`` afterwards. The runner aborts and the failure propagates to
     the CLI / GUI like any other step error.
 
+    A drawing that leaves the travel of the plotter is refused before the port
+    is opened, also with ``dry_run``.
+
     Solenoid
     --------
     The coil of the pen lift must not stay energized. Whatever happens, the
@@ -94,6 +101,7 @@ class SendGcodeStep(PipelineStep):
 
         gcode_lines: list[str] = ctx.intermediates["gcode_lines"]
         logger.info("GCode lines to send: %d", len(gcode_lines))
+        _check_size(gcode_lines)
 
         if dry_run:
             logger.info("[DRY-RUN] No port opened. Following lines would be sent:")
@@ -239,6 +247,49 @@ def _solenoid_off(streamer: "object", *, reset: bool) -> None:
         logger.error(
             "Could NOT switch the solenoid off (%s). Check the plotter: if the pen "
             "is still lifted, switch the 12 V supply off, the coil overheats.", exc
+        )
+
+
+def _travel() -> tuple[float, float] | None:
+    """Return the travel in X and Y (``$130``, ``$131``) of grbl_settings.txt, None without the file."""
+    try:
+        text = _SETTINGS_FILE.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    found = dict(re.findall(r"^\$(130|131)=([\d.]+)", text, re.M))
+    return (float(found["130"]), float(found["131"])) if len(found) == 2 else None
+
+
+def _check_size(gcode_lines: list[str]) -> None:
+    """Raise ``RuntimeError`` if a move leaves the travel of the plotter.
+
+    GRBL itself only checks this with soft limits on (``$20=1``), and Y has no
+    endstop: the sheet would leave the rollers.
+    """
+    travel = _travel()
+    if travel is None:
+        logger.warning("%s not found or incomplete, the drawing size is not checked.", _SETTINGS_FILE)
+        return
+    used: dict[str, list[float]] = {"X": [], "Y": []}
+    for line in _filter_gcode(gcode_lines):
+        code = re.sub(r"\(.*?\)", "", line).upper()
+        if code.startswith("$"):
+            continue
+        for letter, number in re.findall(r"([A-Z])\s*([-+]?(?:\d+\.?\d*|\.\d+))", code):
+            if letter in used:
+                used[letter].append(float(number))
+            elif letter == "G" and float(number) not in _CHECKABLE_G:
+                logger.warning("G%s in the G-code, the drawing size is not checked.", number)
+                return
+    problems = [
+        f"{axis} goes from {min(values):.1f} to {max(values):.1f} mm, allowed is 0 to {limit:g}"
+        for (axis, values), limit in zip(used.items(), travel)
+        if values and (min(values) < 0 or max(values) > limit)
+    ]
+    if problems:
+        raise RuntimeError(
+            f"send_gcode failed: the drawing is too large. {'; '.join(problems)}. "
+            "Reduce target_width_mm or target_height_mm, or check offset_x and offset_y in the G-code profile."
         )
 
 

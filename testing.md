@@ -743,6 +743,7 @@ job `error`).
 | Pen too faint / not touching | Solenoid stuck energized, or spring too strong | Check `M5` de-energizes; check the return spring |
 | Solenoid hot after the plot | Long travels keep it energized | Confirm the file ends on `M5`; consider the holding-current change (see electronics.md) |
 | Paper slips or jams | Roller tension too low | Adjust paper bail spring; check paper is straight |
+| `the drawing is too large` | A move leaves `$130` / `$131` of `firmware/grbl_settings.txt` | Reduce `target_width_mm` / `target_height_mm`, or check `offset_x` / `offset_y` in `grbl_a4_pen.toml` |
 | `Y is at … mm instead of 0` | Y still has the value of a plot that was stopped | Follow [Loading paper](README.md#loading-paper): home, load a sheet, press the reset button of the Arduino |
 | Sheet runs out to the front, or the drawing is mirrored | Paper moves the wrong way for `Y+` | TC8-G, invert Y with `$3` |
 | Serial timeout | GRBL not responding within `completion_timeout` | Raise `completion_timeout`; check USB cable / baud |
