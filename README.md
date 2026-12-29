@@ -93,8 +93,8 @@ The pictures show how the parts fit together.
 
 ### Cut the rods first
 
-| Part | Quantity | Length |
-| ---- | -------- | ------ |
+| Part | Quantity | Recommended length |
+| ---- | -------- | ------------------ |
 | 10 mm square rod, frame | 1 | 368 mm |
 | 10 mm square rod, frame, on the side of the power jack | 1 | 328 mm |
 | 10 mm square rod, paper bail | 1 | 260 mm |
@@ -108,7 +108,7 @@ The pictures show how the parts fit together.
 - The flat steel of the pen lift sits only 4 mm deep. Check its length again when the belt is tight (step 4): clear distance
   between the frame plates minus 7 mm.
 
-Minimum and maximum lengths are in the [BOM](BOM.md#mechanical-hardware).
+Minimum and maximum lengths are in the [BOM](BOM.md#rods-to-cut).
 
 ### Steps
 
@@ -182,7 +182,7 @@ Assembly steps:
 2. Secure cables with cable ties and cable management clips to avoid interference with moving parts.
 3. Prepare the PCB holder by pressing in the M3 nuts. Screw the Arduino to it. Add the CNC Shield and the stepper drivers. Finally slide the PCB holder over the rods.
 4. Assemble all wires according to [electronics.md](electronics.md).
-5. Attach the housing and fix it to the PCB holder and rods with M3 screws. Make sure the USB port and power jack are accessible. The frame rod on that side is the shorter one, it ends before the power jack.
+5. Attach the housing and fix it to the PCB holder and rods with M3 screws. Make sure the USB port and power jack are accessible. The frame rod on that side is the shorter one, it ends before the power jack. The longer one goes into the sleeve at the end of the back housing.
 
 ## Firmware
 

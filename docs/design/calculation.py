@@ -122,25 +122,23 @@ solid = (COILS + 2) * WIRE
 # Measured in version 105 along the carriage, front to back, in mm.
 FRONT, BACK = 11.85, 250.0    # inner faces of the frame plates
 CLEAR = BACK - FRONT
-# part, quantity, cut, model, min, max, what limits it
+# part, quantity, min, recommended, max, what limits it
 cuts = [
-    ("Square rod 10 mm, frame", 1, 368, 368, 306, 374,
-     "Min: 10 mm in `housing_front`, through `pcb_holder`. Max: 1 mm free to both housing walls"),
-    ("Square rod 10 mm, frame, at the power jack", 1, 328, 328, 306, 334,
-     "Min: as above. Max: the Arduino board, 6 mm behind the end"),
-    ("Square rod 10 mm, paper bail", 1, 260, 270, 250, 264,
+    ("Square rod 10 mm, frame", 1, 366, 368, 374,
+     "Min: 10 mm in the sleeves of both housings, wherever it is clamped. Max: 1 mm free to both housing walls"),
+    ("Square rod 10 mm, frame, at the power jack", 1, 306, 328, 334,
+     "Min: 10 mm in the sleeve of `housing_front`, through `pcb_holder`. Max: the Arduino board, 6 mm behind the end"),
+    ("Square rod 10 mm, paper bail", 1, 250, 260, 264,
      "Min: 10 mm in `paper_bail_pusher_front` and `paper_bail_lever`. Max: `pcb_holder`, 9 mm behind the lever"),
-    ("Round rod 6 mm, carriage", 2, 278, 278, 259, 284,
+    ("Round rod 6 mm, carriage", 2, 259, 278, 284,
      "Min: 10 mm in both frame plates. Max: sticks out 10 mm on both sides, `pcb_holder` is 11 mm behind the frame plate"),
-    ("Tube 12 x 1 mm, paper drive", 1, 255, 258, 250, 256,
+    ("Tube 12 x 1 mm, paper drive", 1, 250, 255, 256,
      "Min: 10 mm in the bought coupling. Max: bottom of the grooves in `shaft_end_flange` and `shaft_connector_flange`"),
-    ("Flat steel 15 x 2 mm, paper support", 2, 231, 230, 229, 235,
+    ("Flat steel 15 x 2 mm, paper support", 2, 229, 231, 235,
      f"Min: 5 mm under the lid of the pocket. Max: pockets are {249 - 12.85:.1f} mm apart"),
-    ("Flat steel 15 x 2 mm, pen lift", 1, 231, 231, 230.5, 232,
+    ("Flat steel 15 x 2 mm, pen lift", 1, 230.5, 231, 232,
      f"Pockets only 4 mm deep, {247 - 14.85:.1f} mm from bottom to bottom"),
 ]
-old = [f"{n} {m} mm" for n, q, c, m, lo, hi, t in cuts if m != c]
-model_note = "- Not yet changed in the Fusion design: " + ", ".join(old) + ".\n" if old else ""
 
 
 def table(head, rows):
@@ -324,10 +322,10 @@ lets you filter by diameter, wire, length and rate. Similar values are fine: 0.8
 
 ## 7. Lengths to cut
 
-For the {BELT} mm belt, measured in version 105. The minimum also holds when the piece slides fully to one side.
+For the {BELT} mm belt, measured in version 106. The Fusion design has the recommended lengths.
 
-{table(["Part", "Quantity", "Cut to", "Min", "Max", "Limits"],
-       [(n, q, f"**{c} mm**", f"{lo:g} mm", f"{hi:g} mm", t) for n, q, c, m, lo, hi, t in cuts])}
+{table(["Part", "Quantity", "Min", "Recommended", "Max", "Limits"],
+       [(n, q, f"{lo:g} mm", f"**{c} mm**", f"{hi:g} mm", t) for n, q, lo, c, hi, t in cuts])}
 
 - **All three flat steels have the same length.** Saw them a little longer and file them to 231 mm, within 0.5 mm.
   All other parts may be 1 mm off.
@@ -337,9 +335,12 @@ For the {BELT} mm belt, measured in version 105. The minimum also holds when the
   clear distance plus 17 mm.
 - The paper drive is a **tube with 10 mm inside diameter**, not a solid shaft: the printed flanges
   reach into it and around it. Aluminium is fine. The motor shaft reaches into it as well.
-- Without the housing the two frame rods can be shorter: 276 mm, from the front frame plate through `pcb_holder`.
-  Both frame rods can also be 328 mm long, nothing holds the longer one behind `pcb_holder`.
-{model_note}"""
+- The two frame rods can not have the same length. The longer one reaches 16 mm into the sleeve of
+  `housing_back`, so it is held in both housings. On the other side the power jack of the Arduino is in the way,
+  that rod ends in `pcb_holder`.
+- Without the housing, or with a `housing_back` printed before version 106 (no sleeve), 328 mm is enough for both frame rods.
+  Without the housing 276 mm still reaches from the front frame plate through `pcb_holder`.
+"""
 
 
 def sketch():

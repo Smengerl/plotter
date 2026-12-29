@@ -193,17 +193,17 @@ lets you filter by diameter, wire, length and rate. Similar values are fine: 0.8
 
 ## 7. Lengths to cut
 
-For the 600 mm belt, measured in version 105. The minimum also holds when the piece slides fully to one side.
+For the 600 mm belt, measured in version 106. The Fusion design has the recommended lengths.
 
-| Part | Quantity | Cut to | Min | Max | Limits |
+| Part | Quantity | Min | Recommended | Max | Limits |
 | --- | --- | --- | --- | --- | --- |
-| Square rod 10 mm, frame | 1 | **368 mm** | 306 mm | 374 mm | Min: 10 mm in `housing_front`, through `pcb_holder`. Max: 1 mm free to both housing walls |
-| Square rod 10 mm, frame, at the power jack | 1 | **328 mm** | 306 mm | 334 mm | Min: as above. Max: the Arduino board, 6 mm behind the end |
-| Square rod 10 mm, paper bail | 1 | **260 mm** | 250 mm | 264 mm | Min: 10 mm in `paper_bail_pusher_front` and `paper_bail_lever`. Max: `pcb_holder`, 9 mm behind the lever |
-| Round rod 6 mm, carriage | 2 | **278 mm** | 259 mm | 284 mm | Min: 10 mm in both frame plates. Max: sticks out 10 mm on both sides, `pcb_holder` is 11 mm behind the frame plate |
-| Tube 12 x 1 mm, paper drive | 1 | **255 mm** | 250 mm | 256 mm | Min: 10 mm in the bought coupling. Max: bottom of the grooves in `shaft_end_flange` and `shaft_connector_flange` |
-| Flat steel 15 x 2 mm, paper support | 2 | **231 mm** | 229 mm | 235 mm | Min: 5 mm under the lid of the pocket. Max: pockets are 236.2 mm apart |
-| Flat steel 15 x 2 mm, pen lift | 1 | **231 mm** | 230.5 mm | 232 mm | Pockets only 4 mm deep, 232.2 mm from bottom to bottom |
+| Square rod 10 mm, frame | 1 | 366 mm | **368 mm** | 374 mm | Min: 10 mm in the sleeves of both housings, wherever it is clamped. Max: 1 mm free to both housing walls |
+| Square rod 10 mm, frame, at the power jack | 1 | 306 mm | **328 mm** | 334 mm | Min: 10 mm in the sleeve of `housing_front`, through `pcb_holder`. Max: the Arduino board, 6 mm behind the end |
+| Square rod 10 mm, paper bail | 1 | 250 mm | **260 mm** | 264 mm | Min: 10 mm in `paper_bail_pusher_front` and `paper_bail_lever`. Max: `pcb_holder`, 9 mm behind the lever |
+| Round rod 6 mm, carriage | 2 | 259 mm | **278 mm** | 284 mm | Min: 10 mm in both frame plates. Max: sticks out 10 mm on both sides, `pcb_holder` is 11 mm behind the frame plate |
+| Tube 12 x 1 mm, paper drive | 1 | 250 mm | **255 mm** | 256 mm | Min: 10 mm in the bought coupling. Max: bottom of the grooves in `shaft_end_flange` and `shaft_connector_flange` |
+| Flat steel 15 x 2 mm, paper support | 2 | 229 mm | **231 mm** | 235 mm | Min: 5 mm under the lid of the pocket. Max: pockets are 236.2 mm apart |
+| Flat steel 15 x 2 mm, pen lift | 1 | 230.5 mm | **231 mm** | 232 mm | Pockets only 4 mm deep, 232.2 mm from bottom to bottom |
 
 - **All three flat steels have the same length.** Saw them a little longer and file them to 231 mm, within 0.5 mm.
   All other parts may be 1 mm off.
@@ -213,6 +213,8 @@ For the 600 mm belt, measured in version 105. The minimum also holds when the pi
   clear distance plus 17 mm.
 - The paper drive is a **tube with 10 mm inside diameter**, not a solid shaft: the printed flanges
   reach into it and around it. Aluminium is fine. The motor shaft reaches into it as well.
-- Without the housing the two frame rods can be shorter: 276 mm, from the front frame plate through `pcb_holder`.
-  Both frame rods can also be 328 mm long, nothing holds the longer one behind `pcb_holder`.
-- Not yet changed in the Fusion design: Square rod 10 mm, paper bail 270 mm, Tube 12 x 1 mm, paper drive 258 mm, Flat steel 15 x 2 mm, paper support 230 mm.
+- The two frame rods can not have the same length. The longer one reaches 16 mm into the sleeve of
+  `housing_back`, so it is held in both housings. On the other side the power jack of the Arduino is in the way,
+  that rod ends in `pcb_holder`.
+- Without the housing, or with a `housing_back` printed before version 106 (no sleeve), 328 mm is enough for both frame rods.
+  Without the housing 276 mm still reaches from the front frame plate through `pcb_holder`.
