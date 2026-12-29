@@ -90,8 +90,8 @@ are rendered too, but not used (see `.gitignore`).
 - `Wagen in Ausgangslage` in the timeline cancels 5 mm from the older `Position5`. Do not delete it: the pen would no longer sit in its holder.
 - Paper feed: `Blatt gleitet` moves `_Paper A4`, 138.6 mm (loaded, Y 0) to -127.4 mm (Y 266, `$131`). `Welle schiebt Blatt` turns the shaft with it, 42.41 mm per turn. For another tube diameter change that
   value. Tube, coupling and flanges turn with `_shaft` (`Welle dreht`), the rollers do not.
-- Animations for `README.md`: run `fusion_frames.py` with the design open and read-only, close it without saving, then run `make_gifs.py`. The lever spring is drawn by the script, because the one in the
-  design does not stretch. Make them again when a mechanism changes.
+- Animations for `README.md`: run `fusion_frames.py` with the design open and read-only, close it without saving, then run `make_gifs.py`. The springs of the paper bail are drawn by the script, because those in the
+  design do not stretch. The script moves forks, rollers and pulleys itself (measures of the paper bail at its top). The rollers leave the sheet at 13° of `Umdrehung 44`, with the forks at their 15° stop. Make them again when a mechanism changes.
 - Never set `Umdrehung 109` or another joint without readable `occurrenceOne`/`occurrenceTwo` from a script: Fusion crashes. Move it with
   the mouse.
 - Known warnings in the timeline: `Abrundung6`, `Starre Gruppe 71`, and "Die Schraube passt nicht mehr" on screws whose hole was
