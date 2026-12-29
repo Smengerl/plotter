@@ -48,7 +48,11 @@ are rendered too, but not used (see `.gitignore`).
   round pins that hold the guides in the frame plates.
 - `_Solenoid_TAU0530` is still 16.5 mm deep, the seller's drawing says 15 mm. The plunger and `solenoid_slider` depend on it.
 - `shaft_connector_flange` is the alternative to the bought coupling and sits in the same place: it is hidden in all views.
-- The frame rod on the side of the Arduino power jack is 328 mm long and ends in `pcb_holder`, 3 mm before the jack. The other one is 368 mm long.
+- The frame rod on the side of the Arduino power jack is 328 mm long and ends in `pcb_holder`, 6 mm before the Arduino board. The other one is 368 mm long and ends in a sleeve of `housing_back`
+  (`Huelse fuer Rahmenstange`, made in version 106). There is no room for a second sleeve behind the power jack.
+- Lengths to cut are in section 7 of the calculation (`cuts` in `calculation.py`), with minimum and maximum. If a length changes in the design, change it there, in `BOM.md` and in the
+  cutting list in `README.md`. `_shaft` is a tube 12 x 1 mm. The joint `Umdrehung 44` holds the paper bail at the rear end of its rod: if you change the
+  length there, change its offset `d583` by the same amount.
 - `_Paper A4` lies upright between the guides, flat over the shaft and under the rollers. It is only visible in `full`: hide it in every other view.
 - The lid of the paper guides covers the sheet by 12 mm, only 2 mm where the pen passes (`Rand am Stift schmaler`, a smooth curve). `Schlitzboden ohne Kanten`
   rounds the floor of the slot. Both are made in `paper_guide_back` before the mirror feature, so both guides get them. The ends of the floor towards
