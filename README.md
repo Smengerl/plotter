@@ -176,6 +176,7 @@ Quick start:
 git clone --recurse-submodules https://github.com/Smengerl/plotter.git
 cd plotter/firmware
 pio run -t upload   # build and flash
+pio run -t settings # write the GRBL settings of the plotter, asks before
 pio device monitor  # open serial console at 115200 baud
 ```
 

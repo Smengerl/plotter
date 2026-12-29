@@ -2,10 +2,11 @@
 
 Every `$` setting below lives in the Arduino's EEPROM. Set one with
 `$<n>=<value>`, list them all with `$$`. They survive re-flashing the
-firmware; a fresh chip starts from GRBL's generic defaults, so run the
-[first-run checklist](README.md#key-grbl-settings-first-run-checklist) once.
+firmware; a fresh chip starts from GRBL's generic defaults, so run
+`pio run -t settings` once, see [README.md](README.md#key-grbl-settings-first-run-checklist).
+It writes the values of [grbl_settings.txt](grbl_settings.txt).
 
-Back up your tuned values by saving the `$$` output somewhere.
+Enter values that you tune in this file as well, it is also your backup.
 
 Compile-time options (`HOMING_CYCLE_0`, `HOMING_FORCE_SET_ORIGIN`, `VARIABLE_SPINDLE`, CPU map) are **not**
 `$` settings — they live in [`src/config.h`](src/config.h).

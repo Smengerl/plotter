@@ -61,15 +61,7 @@
 // toward X_MIN, bit Y: positive space for Y, which is never homed).
 #define HOMING_FORCE_SET_ORIGIN
 
-// ── $-settings to apply on the board after flashing ─────────────────────
-// (power-up defaults come from stock DEFAULTS_GENERIC and are generic; the
-//  values below live in EEPROM — see firmware/README.md)
-//   $100=5   $101=4.72        steps/mm  (2GT 20T pulley, 13.5 mm shaft, full-step)
-//   $110=3000 $111=3000       max rate (mm/min)
-//   $120=200  $121=200        acceleration (mm/s^2)
-//   $130=196  $131=266        max travel (calculated, teach X via TC5b-G)
-//   $5=1                      limit pins: HIGH = triggered (measure, see TODO.md)
-//   $20=0 $21=0 $22=1 $23=3 $24=50 $25=800 $27=3
-//   $30=1000 $31=0            spindle range -> S1000 = full solenoid drive
+// Machine parameters ($ settings) are not here: see grbl_settings.txt, written
+// to the board with `pio run -t settings`.
 
 #endif // PLOTTER_CONFIG_H

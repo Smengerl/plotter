@@ -27,6 +27,9 @@ parameters). The hardware and firmware **test procedure** lives in
 ```
 firmware/
 ├── platformio.ini        ← PlatformIO project (build & flash config)
+├── grbl_settings.txt     ← GRBL `$` settings of the plotter
+├── apply_settings.py     ← Writes them to the board
+├── settings_target.py    ← Makes this available as `pio run -t settings`
 └── src/
     ├── config.h          ← Plotter compile-time overrides (see below)
     ├── main.cpp          ← Arduino-framework entry point (calls grbl_main)
@@ -44,7 +47,7 @@ point at X_MIN; asserts `VARIABLE_SPINDLE`).
 
 **Only compile-time options belong in `config.h`.** Machine parameters
 (steps/mm, feed rates, travel, limit inversion, homing enable/direction)
-are `$` settings stored in EEPROM — set them on the board, see
+are `$` settings stored in EEPROM, written from `grbl_settings.txt`, see
 [Key GRBL settings](#key-grbl-settings-first-run-checklist).
 
 
@@ -108,32 +111,25 @@ Type `$` to list all available commands, or `$$` to print current parameter valu
 
 ## Key GRBL settings (first-run checklist)
 
-**Required after flashing a fresh chip.** The compiled-in power-up defaults
-are GRBL's generic values (250 steps/mm etc.); the plotter values live only
-in EEPROM. This list is the reference for all other documents. The values for
-X, Y and `$27` are calculated in [calculation.md](../docs/design/calculation.md),
-none of them is measured on the real plotter yet. Connect to the serial monitor and set:
+**Required after flashing a fresh chip, and after a change of the values in the repository.**
+GRBL starts with generic values (250 steps/mm etc.), the plotter values live only in the
+EEPROM of the board. They are all in [grbl_settings.txt](grbl_settings.txt), the reference
+for all other documents. This command writes them to the board:
 
-```gcode
-$100=5       ; X steps/mm
-$101=4.72    ; Y steps/mm — calculated for the 13.5 mm shaft, calibrate it
-$110=3000    ; X max rate (mm/min)
-$111=3000    ; Y max rate (mm/min)
-$120=200     ; X acceleration (mm/s²)
-$121=200     ; Y acceleration (mm/s²)
-$130=196     ; X max travel (mm) — calculated, teach it (see below)
-$131=266     ; Y max travel (mm) — calculated, keeps the sheet in the rollers (Y has no endstop)
-$5=1         ; limit pins: HIGH = triggered — not measured yet (see ../TODO.md)
-$20=0        ; Soft limits OFF (enable to 1 only after $130 is taught)
-$21=0        ; Hard limits OFF (enable to 1 after wiring is verified)
-$22=1        ; Homing cycle ON
-$23=3        ; X homes toward X_MIN, X and Y use positive positions
-$24=50       ; Homing feed rate (mm/min)
-$25=800      ; Homing seek rate (mm/min)
-$27=3        ; Homing pull-off (mm) — frees the light barrier
-$30=1000     ; Max spindle "RPM" → maps S1000 to full solenoid drive
-$31=0        ; Min spindle "RPM"
+```bash
+cd firmware
+pio run -t settings
 ```
+
+It shows what differs between board and file, asks, writes only these values and reads them
+back. It refuses to work with an older firmware that does not fit to the values. If it does not
+find the board, add `--upload-port PORT`. Close the serial monitor and other programs that
+use the port first. Afterwards home the plotter with `$H`.
+
+**Calibrated your plotter? Enter the values in `grbl_settings.txt` as well.** Otherwise the next
+run suggests the old ones again. This also applies to `$20` and `$21`: they are 0 in the file until
+`$130` is taught and the endstops are checked. The values for X, Y and `$27` are calculated in
+[calculation.md](../docs/design/calculation.md), none of them is measured on the real plotter yet.
 
 `$H` homes the **X axis only** — Y has no endstop, Z is disabled. X_MAX is
 connected to the free Y limit pin and is only a hard limit, so after homing you must

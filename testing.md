@@ -45,8 +45,8 @@ Run the phases in order:
 
 **GRBL settings** (only needed from Phase 2 onward)
 
-7. After flashing GRBL, walk through the first-run parameter checklist and
-   verify with `$$` — see
+7. After flashing GRBL, write the settings to the board with
+   `pio run -t settings` — see
    [firmware/README.md → Key GRBL settings](firmware/README.md#key-grbl-settings-first-run-checklist).
 
 ---
@@ -224,6 +224,7 @@ The same four functions are tested, this time through the full GRBL stack.
 ```bash
 cd firmware
 pio run -e uno -t upload
+pio run -t settings           # GRBL settings, asks before it writes
 pio device monitor            # 115200 baud
 ```
 
@@ -297,6 +298,9 @@ $130=<that value minus ~3 mm>   ; store X max travel, about 196 expected
 $H                    ; drive away from X_MAX (hard limits are off while homing)
 $20=1                 ; enable soft limits — moves are now bounded
 ```
+
+Enter `$130`, `$20` and `$21` in `firmware/grbl_settings.txt` as well, otherwise
+`pio run -t settings` suggests the old values again.
 
 The drawing needs at least 193 mm (190 mm plus the offset of 3 mm). If you
 measure clearly less, check belt, `$100` and the light barriers first.

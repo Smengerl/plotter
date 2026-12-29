@@ -1,0 +1,24 @@
+; GRBL settings of the plotter. This file is the reference, apply_settings.py writes it to the board.
+; Measured a better value on your plotter? Change it here, then run the script again.
+; X, Y and $27 are calculated (docs/design/calculation.md), nothing is measured on the real plotter yet.
+; All other settings stay as they are on the board, see GRBL.md.
+
+$100=5       ; X steps/mm
+$101=4.72    ; Y steps/mm, for the shaft of 13.5 mm: calibrate it
+$110=3000    ; X max rate (mm/min)
+$111=3000    ; Y max rate (mm/min)
+$120=200     ; X acceleration (mm/s^2)
+$121=200     ; Y acceleration (mm/s^2)
+$130=196     ; X max travel (mm): teach it (testing.md, TC5b-G)
+$131=266     ; Y max travel (mm), keeps the sheet in the rollers (Y has no endstop)
+$3=0         ; direction: 1 inverts X, 2 inverts Y, 3 both
+$5=1         ; limit pins: HIGH = triggered, not measured yet (TODO.md)
+$22=1        ; homing on. Has to come before $20
+$20=0        ; soft limits: set to 1 after $130 is taught
+$21=0        ; hard limits: set to 1 after the endstops are checked
+$23=3        ; X homes toward X_MIN, X and Y use positive positions
+$24=50       ; homing feed rate (mm/min)
+$25=800      ; homing seek rate (mm/min)
+$27=3        ; homing pull-off (mm), frees the light barrier
+$30=1000     ; S1000 = full solenoid drive
+$31=0
