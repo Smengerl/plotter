@@ -22,7 +22,8 @@ params via `$`). Remaining:
 
 - [ ] **Optical-endstop polarity / `$5` is not measured.** The seller states
   LOW = clear, HIGH = blocked, that means `$5=1` and `TRIGGERED_LEVEL = HIGH`
-  in `tc2_endstops`. Measure it and change both if it is the other way round.
+  in `tc2_endstops`. Measure it and change both if it is the other way round (`$5` in
+  `firmware/grbl_settings.txt`).
 - [ ] **Tune the solenoid holding current.** `grbl_a4_pen.toml` now pulls the
   pen up at `S1000` then holds at `S350` (~35 % PWM). Find the lowest hold
   value that reliably keeps the pen up during travel, and check the coil is
