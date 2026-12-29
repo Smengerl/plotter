@@ -80,7 +80,8 @@ Only **2 of the 4 possible axes** on the CNC Shield are used:
 ## Power supply
 
 - **12 V DC** for NEMA 17 motors and solenoid
-- Use a supply rated for the **combined peak current** of both stepper motors and the solenoid
+- Use a supply rated for the **combined peak current** of both stepper motors and the solenoid. The solenoid alone takes 1.85 A
+  (6.5 ohm, measured). With up to 1 A for each stepper (assumed) that is about **4 A**
 
 ### 12 V power supply
 
@@ -212,7 +213,7 @@ MOSFET source    -- GND
 gate --[10 kOhm]-- GND   (pull-down: MOSFET off at power-up)
 ```
 
-- Use a logic-level N-channel MOSFET (e.g. IRLZ44N). A 2N7000 is too small for the solenoid (0.5 to 1.5 A).
+- Use a logic-level N-channel MOSFET (e.g. IRLZ44N). A 2N7000 is too small for the solenoid (1.85 A).
 - The flyback diode (e.g. 1N4007) is **mandatory** to protect the MOSFET from inductive kick.
 - With the [listed MOSFET module](BOM.md#electronics-high-level) the MOSFETs and the parts at the gate are already on the board: D11 to
   `TRIG/PWM`, GND to `GND`, 12 V supply to `VIN+`/`VIN-`, solenoid to `OUT+`/`OUT-`. **No flyback diode is visible on the pictures of the
@@ -263,8 +264,11 @@ more, for example because the USB connection is lost with the pen up.
 | after 8 s | off, the pen is down |
 
 - **Why 35 %:** the seller of the TAU-0530 states that the coil gets 65 K warmer
-  after about 12 s at 18 W, but only after 55 s at 7.2 W. 35 % PWM are at most
-  about 6 W with a coil of 8 ohm. Calculated, not measured.
+  after about 12 s at 18 W, but only after 55 s at 7.2 W. The coil has 6.5 ohm
+  (measured), so 22 W at full current and at most 8 W at 35 % PWM. One pen-up phase of 8 s puts about 70 J into the coil,
+  a third of the 216 J (12 s at 18 W) that make it 65 K warmer. Calculated, the temperature is not measured.
+- **Many short strokes heat the coil too:** the guard limits each pen-up phase, not the breaks between them. Each one costs about 11 J if
+  it lasts 0.5 s at full current. Check the coil during the first plots with many short lines.
 - **Why 8 s:** a move along the whole A4 sheet at 3000 mm/min takes about 6 s.
 - The holding current is only enough if the plunger is pulled in **completely**.
 - If a move with the pen up takes longer than 8 s (slower speed, feed hold), the

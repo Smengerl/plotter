@@ -135,7 +135,7 @@ Read from the curves of the [seller](https://de.aliexpress.com/item/32748229525.
 | 6 mm | 93 gf | 28 gf | - |
 | 8 mm | 47 gf | - | - |
 
-- The seller states both 25 ohm (5.8 W at 12 V) and about 18 W. Measure the resistance of the coil: 8 ohm means 18 W, 25 ohm means 5.8 W.
+- Measured on the solenoid of this build: **6.5 ohm**, so 1.85 A and 22 W at 12 V. The column for 18 W applies, also with a warm coil. The seller states both 25 ohm and about 18 W: if yours has 25 ohm (5.8 W), it is too weak.
 - At the start of the 8.5 mm stroke there is **hardly any force**. This is worked on in [issue 31](https://github.com/Smengerl/plotter/issues/31).
 - Same size, other makers: [Transmotec F0530L](https://transmotec.com/product/F0530L-12V/) has 205 gf at 4 mm and 72 gf at 8 mm with 17 W, but a body of 10 x 15 x 30 mm.
 

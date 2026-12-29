@@ -177,16 +177,15 @@ the end of the stroke. Goal: at least 2, that also covers friction.
 
 | Solenoid | 1 N, steel | 1 N, aluminium | 2 N, steel | 2 N, aluminium | 4 N, steel | 4 N, aluminium |
 | --- | --- | --- | --- | --- | --- | --- |
-| 8 ohm (18 W) | 2.9 | 2.6 | 1.9 | 1.6 | 1.1 | 0.8 |
-| 25 ohm (5.8 W)* | 1.2 | 1.1 | 0.8 | 0.7 | 0.4 | 0.3 |
+| TAU-0530, 6.5 ohm | 2.9 | 2.6 | 1.9 | 1.6 | 1.1 | 0.8 |
 | Takaha CA0630 (8.3 W) | 5.3 | 4.7 | 3.5 | 2.9 | 2.0 | 1.5 |
 
-\* calculated with the curve for 7.2 W, so the real value is lower.
+The coil has **6.5 ohm** (measured): 1.85 A and 22 W at 12 V. The table uses the seller's curve for 18 W. That is what is left
+when the coil is 65 K warmer (18 W), so cold it should be a little stronger. The force itself is not measured yet.
 
-- **With 8 ohm the present solenoid is strong enough**, if the spring has 1 N and the load
+- **The present solenoid is strong enough**, if the spring has 1 N and the load
   starts only 4 mm before the end.
-- **With 25 ohm it is not.** Then a stronger one is needed, for example the
-  [Takaha CA0630](https://takaha-japan.com/products/ca0630) (other dimensions).
+- If the measured force is too low: [Takaha CA0630](https://takaha-japan.com/products/ca0630) (other dimensions).
 - 1 mm gap between flat steel and pen holder costs 1.8 mm of the stroke. In all the
   plunger moves 5.8 mm. **Using the full 10 mm would be worse:** the solenoid has
   hardly any force there.
