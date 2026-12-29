@@ -73,6 +73,8 @@ are rendered too, but not used (see `.gitignore`).
   have to be hidden. Isolating a part and ending it switches them on again.
 - Named views store hidden parts by name. After renaming or replacing a component, hide it again in `paper_bail_roller_assembly` and the other views
   (`fusion_export.py view NAME --keep --hide PART --save`).
+- `carriage_penholder_connector_screw` is open at the bottom (`Huelse_unten_offen`) and has a 120° groove opposite the clamping screw (`V_Nut_gegenueber_Schraube`), for pens from 8 to 11 mm.
+  Thinner pens stand closer to the rollers and hit them when lifted. If the groove changes, change section 4 of the calculation (`GROOVE`) and `README.md`.
 - `_Pen` and `_Timing belt` are simplified bought parts. The pen is 10 mm thick, its tip is on the paper (z 35 mm) and it is
   fixed to `carriage_penholder_base`. For another pen diameter change `d2598` and `d2594` (clamping screw) by the same amount in
   opposite directions, together in one `design.modifyParameters` call: `d2598` alone moves the whole carriage.

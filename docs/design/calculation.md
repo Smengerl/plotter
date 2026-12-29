@@ -124,17 +124,38 @@ flat steel under the pen.
 
 ## 4. Pens
 
-Wanted: deep-hole marker, fineliner, ballpoint and gel pen.
+![Which pens fit](pen_size.svg)
 
-Today the pen stands in a cone with a hole of 3 mm, 14 mm above the paper. The first
-15 mm of a pen must therefore not be thicker than 3 mm. The long metal tip of a
-deep-hole marker fits. Ballpoint, gel pen and most fineliners get thicker earlier: they
-**do not reach the paper**. (No data sheet with these dimensions was found. Measure your
-own pens.)
+The sleeve is open at the bottom since version 112. The clamping screw pushes the pen into a V-groove
+of 120° on the other side. It touches the pen along two lines, so the pen stands upright. Before, a cone with a
+hole of 3 mm held the pen, and only pens with a thin neck of 15 mm reached the paper.
 
-**Proposal:** a sleeve that is open at the bottom, with a V-shaped groove opposite the
-clamping screw. The screw pushes every pen from 5 to 11 mm into the groove, so it stands
-upright without the cone. The height of the tip is set with a gauge.
+| | Limit | Why |
+| --- | --- | --- |
+| Shaft, largest | 11 mm | Bore of the sleeve 12 mm |
+| Shaft, smallest | 8 mm | Thinner pens stand closer to the rollers and hit them when the pen is lifted. Wrap them with tape to 8 mm or more |
+| Shaft, same thickness | from 27 to 35 mm above the tip | Groove up to 35 mm, screw at 31 mm |
+| Tip | at most 4 mm thick up to 4 mm above the paper, 6 mm up to 6 mm | Free space to the rollers with the pen up. Above that the full diameter fits |
+| Weight | about 20 g | Pen and holder are calculated with 30 g. 10 g more press with 0.1 N more on the paper and take the same from the lift |
+| Length | no limit | A long pen shakes more |
+
+Checked in version 111 with cylinders of 5, 8 and 11 mm at the sleeve, pen down and up, at both ends of the travel and beside the
+rollers. With 5 mm the tip touches the roller when it is lifted, with 8 mm there is room.
+
+**Changing pens during a drawing:** the groove holds a pen at a place that depends on its thickness.
+
+| Shaft | Pen beside the middle of the sleeve, towards the rollers |
+| --- | --- |
+| 8 mm | +1.4 mm |
+| 9 mm | +0.8 mm |
+| 10 mm | +0.2 mm |
+| 11 mm | -0.3 mm |
+
+A pen that is 1 mm thicker draws 0.6 mm further away from the rollers. Pens with the same shaft draw at the same place.
+
+- Deep-hole markers only fit if the shaft has its full thickness 27 mm above the tip. Metal tip and cone together must not be longer than that.
+- Measure your own pens. The shops rarely state these dimensions: only for the [STABILO point 88](https://www.digitec.ch/en/s1/product/stabilo-point-88-fineliner-1x-pens-5609860)
+  there was a thickness (about 8 mm, hexagonal) and a weight (about 6 g).
 
 ## 5. Pen lift
 
