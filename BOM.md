@@ -84,19 +84,20 @@ The STL files are already turned into print orientation: load them as they are (
 | `pcb_holder.stl` | <img src="print/png/pcb_holder.png" width="200"/> | 1 | as loaded | 45 min | 8.7 g |
 | `cable_management.stl` | <img src="print/png/cable_management.png" width="200"/> | 1 | as loaded | 17 min | 1.4 g |
 
-## Mechanical hardware 
+## Mechanical hardware
+
+Bold: length to cut. The range behind it still works, for the reasons see the [calculation](docs/design/calculation.md#7-lengths-to-cut).
 
 | Quantity | Part | Notes |
 | ------- | ---- | ----- |
 | 1 | Pull Solenoid 12V TAU-0530 | 10 mm stroke, body 30 x 15 x 13 mm, 2 x M3 thread, plunger 6 mm (seller's drawing). The pen lift uses 8.5 mm of the stroke. For the force see [below](#solenoid-force). [AliExpress](https://de.aliexpress.com/item/32748229525.html). Alternative with the same body and stroke: [JF-0530B](https://www.otronic.nl/en/solenoid-12v-push-and-pull-300ma-jf-0530b), check the mounting holes, they are M2.5 or M3 depending on the seller |
 | 2 | Stepper Motor NEMA 17 | Square body recommended, e.g. McMaster Carr Part No: 6627T64 |
-| 1 | 10 mm square rod aluminium/steel | Frame rod, 368 mm long in the model (with housing). The pockets in the printed parts are 10.3 mm wide |
-| 1 | 10 mm square rod aluminium/steel | Frame rod on the side of the Arduino power jack, 328 mm long in the model. It ends in `pcb_holder`, 3 mm before the jack |
-| 1 | 10 mm square rod aluminium/steel | Paper bail, 270 mm long in the model |
-| 1 | Flat steel 15 x 2 mm | Pen lift, 231 mm long in the model, at most 232 mm |
-| 2 | Flat steel 15 x 2 mm | Paper support, 230 mm long in the model, at most 234 mm |
-| 2 | 6 mm round rod aluminium/steel | Guides of the carriage, 278 mm long in the model |
-| 1 | 12 mm steel shaft | Paper drive, 258 mm long in the model |
+| 1 | 10 mm square rod aluminium/steel, **368 mm** | Frame rod, 306 to 374 mm. The pockets in the printed parts are 10.3 mm wide |
+| 1 | 10 mm square rod aluminium/steel, **328 mm** | Frame rod on the side of the Arduino power jack, 306 to 334 mm. It ends in `pcb_holder`, 6 mm before the Arduino board |
+| 1 | 10 mm square rod aluminium/steel, **260 mm** | Paper bail, 250 to 264 mm. A longer one hits `pcb_holder` |
+| 3 | Flat steel 15 x 2 mm, **231 mm** | Pen lift (1), 230.5 to 232 mm, and paper support (2), 229 to 235 mm |
+| 2 | 6 mm round rod aluminium/steel, **278 mm** | Guides of the carriage, 259 to 284 mm |
+| 1 | 12 mm tube aluminium/steel, 1 mm wall (10 mm inside), **255 mm** | Paper drive, 250 to 256 mm. A solid shaft does not fit the printed flanges |
 | 1 | Non-slip heat-shrink tube 18 mm, black, 210 mm long | Grip for the paper on the drive shaft. Shrinks to 11 mm or less, so it sits tight on 12 mm. 13.5 mm outside after shrinking (measured). With another tube measure it before you print the frame plates, see [calculation](docs/design/calculation.md#shaft-and-flat-steels). Cut it longer, shrink it (60 to 105 °C), then trim it to 210 mm: it must not run into the frames. [AliExpress](https://de.aliexpress.com/item/1005008548313778.html), choose 18 mm. Alternative: [Quadrios 23CA218](https://www.rapidonline.com/quadrios-23ca218-heatshrink-1m-black-18mm-non-slip-2-1-shrinkage-06-3447), 18 mm, 2:1, non-slip |
 | 2 | Linear ball Bearing (6mm ID, 12mm OD, 19mm length) | example McMaster Carr Part No: 3766n13 |
 | optional: 1 | 5mm/12mm shaft diameter couplings | Alternatively use printed version |

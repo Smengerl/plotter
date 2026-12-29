@@ -43,7 +43,7 @@ def reach(event):
 
 
 beam, fork = reach("beam"), reach("fork")
-TUBE = 13.5                # shaft 12 mm with heat-shrink tube, measured on the real shaft
+TUBE = 13.5                # 12 mm tube with heat-shrink tube, measured on the real shaft
 STEEL_GAP = 8.5            # shaft axis to flat steel
 LID_AIR = 1.25             # height of the slot in the paper guides
 to_lid = SHEET_W / 2 - LID_PEN - NECK / 2 - max(beam)   # pen down, after the trigger
@@ -118,16 +118,29 @@ force_up = rate * (FREE - INSTALLED + squeeze)
 stress = 8 * force_up * mean / (pi * WIRE**3)
 solid = (COILS + 2) * WIRE
 
-# ── Lengths: now, and how far the ends may move ──────────────────────────────
-rods = [
-    ("Square rod 10 mm, frame", 380, 0, "ends as today"),
-    ("Square rod 10 mm, frame, at the power jack", 380, -40, "ends in `pcb_holder`, 3 mm before the jack"),
-    ("Square rod 10 mm, paper bail", 282, 0, "ends as today"),
-    ("Round rod 6 mm, carriage (2)", 290, 0, "ends as today"),
-    ("Shaft 12 mm", 270, 0, "ends as today"),
-    ("Flat steel 15 x 2 mm, paper support (2)", 242, 0, "at most 234 mm"),
-    ("Flat steel 15 x 2 mm, pen lift", 242, 1, "held by about 3.4 mm on each side, at most 232 mm: the pockets are 4 mm deep"),
+# ── Lengths to cut ───────────────────────────────────────────────────────────
+# Measured in version 105 along the carriage, front to back, in mm.
+FRONT, BACK = 11.85, 250.0    # inner faces of the frame plates
+CLEAR = BACK - FRONT
+# part, quantity, cut, model, min, max, what limits it
+cuts = [
+    ("Square rod 10 mm, frame", 1, 368, 368, 306, 374,
+     "Min: 10 mm in `housing_front`, through `pcb_holder`. Max: 1 mm free to both housing walls"),
+    ("Square rod 10 mm, frame, at the power jack", 1, 328, 328, 306, 334,
+     "Min: as above. Max: the Arduino board, 6 mm behind the end"),
+    ("Square rod 10 mm, paper bail", 1, 260, 270, 250, 264,
+     "Min: 10 mm in `paper_bail_pusher_front` and `paper_bail_lever`. Max: `pcb_holder`, 9 mm behind the lever"),
+    ("Round rod 6 mm, carriage", 2, 278, 278, 259, 284,
+     "Min: 10 mm in both frame plates. Max: sticks out 10 mm on both sides, `pcb_holder` is 11 mm behind the frame plate"),
+    ("Tube 12 x 1 mm, paper drive", 1, 255, 258, 250, 256,
+     "Min: 10 mm in the bought coupling. Max: bottom of the grooves in `shaft_end_flange` and `shaft_connector_flange`"),
+    ("Flat steel 15 x 2 mm, paper support", 2, 231, 230, 229, 235,
+     f"Min: 5 mm under the lid of the pocket. Max: pockets are {249 - 12.85:.1f} mm apart"),
+    ("Flat steel 15 x 2 mm, pen lift", 1, 231, 231, 230.5, 232,
+     f"Pockets only 4 mm deep, {247 - 14.85:.1f} mm from bottom to bottom"),
 ]
+old = [f"{n} {m} mm" for n, q, c, m, lo, hi, t in cuts if m != c]
+model_note = "- Not yet changed in the Fusion design: " + ", ".join(old) + ".\n" if old else ""
 
 
 def table(head, rows):
@@ -311,12 +324,22 @@ lets you filter by diameter, wire, length and rate. Similar values are fine: 0.8
 
 ## 7. Lengths to cut
 
-For the {BELT} mm belt, as built in version 101. Final minimum and maximum lengths come with
-[issue 27](https://github.com/Smengerl/plotter/issues/27). **Do not cut yet.**
+For the {BELT} mm belt, measured in version 105. The minimum also holds when the piece slides fully to one side.
 
-{table(["Part", "Before", "Now", "Note"],
-       [(n, f"{l} mm", f"{round(l + WIDER + d)} mm", t) for n, l, d, t in rods])}
-"""
+{table(["Part", "Quantity", "Cut to", "Min", "Max", "Limits"],
+       [(n, q, f"**{c} mm**", f"{lo:g} mm", f"{hi:g} mm", t) for n, q, c, m, lo, hi, t in cuts])}
+
+- **All three flat steels have the same length.** Saw them a little longer and file them to 231 mm, within 0.5 mm.
+  All other parts may be 1 mm off.
+- The pen lift is the tight one, and its pockets move apart when the belt is tensioned. The lengths are for
+  {CLEAR:.0f} mm clear distance between the frame plates. If yours differs with a tight belt, change the flat steel of
+  the pen lift by the same amount: **clear distance minus 7 mm**. For the tube of the paper drive it is
+  clear distance plus 17 mm.
+- The paper drive is a **tube with 10 mm inside diameter**, not a solid shaft: the printed flanges
+  reach into it and around it. Aluminium is fine. The motor shaft reaches into it as well.
+- Without the housing the two frame rods can be shorter: 276 mm, from the front frame plate through `pcb_holder`.
+  Both frame rods can also be 328 mm long, nothing holds the longer one behind `pcb_holder`.
+{model_note}"""
 
 
 def sketch():

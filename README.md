@@ -74,7 +74,7 @@ Refer to the `print/stl/` and `print/png/` folders for all printable parts and p
 - 10 mm square rods
 - 15 x 2 mm flat steel
 - 6 mm round rods
-- 12 mm steel shaft with a non-slip heat-shrink tube
+- 12 mm tube (1 mm wall) with a non-slip heat-shrink tube
 - 2x 6mm linear ball bearings
 - 2x NEMA 17 stepper motors
 - 2GT timing belt (closed loop, 6 mm wide, 600 mm long), timing pulley and idler pulley (20 teeth)
@@ -90,6 +90,27 @@ For a complete part list including quantities and McMaster/AliExpress references
 The pictures show how the parts fit together.
 
 ![View without housing](./print/rendering/inside.png)
+
+### Cut the rods first
+
+| Part | Quantity | Length |
+| ---- | -------- | ------ |
+| 10 mm square rod, frame | 1 | 368 mm |
+| 10 mm square rod, frame, on the side of the power jack | 1 | 328 mm |
+| 10 mm square rod, paper bail | 1 | 260 mm |
+| 6 mm round rod, carriage | 2 | 278 mm |
+| 12 mm tube, 1 mm wall, paper drive | 1 | 255 mm |
+| 15 x 2 mm flat steel, pen lift and paper support | 3 | 231 mm |
+
+- Saw the flat steels a little longer and file them to length, within 0.5 mm. The other parts may be 1 mm off.
+- Remove the burrs, also inside the tube.
+- Try every piece in its pockets before you assemble anything. The carriage has to slide freely on the round rods.
+- The flat steel of the pen lift sits only 4 mm deep. Check its length again when the belt is tight (step 4): clear distance
+  between the frame plates minus 7 mm.
+
+Minimum and maximum lengths are in the [BOM](BOM.md#mechanical-hardware).
+
+### Steps
 
 The high-level assembly steps are:
 
