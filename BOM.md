@@ -59,8 +59,8 @@ The STL files are already turned into print orientation: load them as they are (
 | `flat_steel_lever.stl` | <img src="print/png/flat_steel_lever.png" width="200"/> | 1 | as loaded | 15 min | 1.0 g |
 | `frame_back.stl` | <img src="print/png/frame_back.png" width="200"/> | 1 | as loaded | 1 h 05 min | 26 g |
 | `frame_front.stl` | <img src="print/png/frame_front.png" width="200"/> | 1 | as loaded | 2 h 10 min | 46 g |
-| `paper_guide_back.stl` | <img src="print/png/paper_guide_back.png" width="200"/> | 1 | as loaded | 48 min | 10 g |
-| `paper_guide_front.stl` | <img src="print/png/paper_guide_front.png" width="200"/> | 1 | as loaded | 48 min | 10 g |
+| `paper_guide_back.stl` | <img src="print/png/paper_guide_back.png" width="200"/> | 1 | as loaded | 49 min | 10 g |
+| `paper_guide_front.stl` | <img src="print/png/paper_guide_front.png" width="200"/> | 1 | as loaded | 49 min | 10 g |
 | `paper_bail_lever.stl` | <img src="print/png/paper_bail_lever.png" width="200"/> | 1 | as loaded | 20 min | 3.0 g |
 | `paper_bail_pusher_front.stl` | <img src="print/png/paper_bail_pusher_front.png" width="200"/> | 1 | as loaded | 18 min | 2.0 g |
 | `paper_bail_pusher_back.stl` | <img src="print/png/paper_bail_pusher_back.png" width="200"/> | 1 | as loaded | 18 min | 2.0 g |
@@ -69,7 +69,7 @@ The STL files are already turned into print orientation: load them as they are (
 | `paper_bail_roll_holder.stl` | <img src="print/png/paper_bail_roll_holder.png" width="200"/> | 2 | as loaded | 29 min | 4.3 g |
 | `shaft_end_flange.stl` | <img src="print/png/shaft_end_flange.png" width="200"/> | 1 | as loaded | 12 min | 0.8 g |
 | `solenoid_slider.stl` | <img src="print/png/solenoid_slider.png" width="200"/> | 1 | as loaded | 14 min | 1.5 g |
-| **Total** | | | | **10 h 27 min** | **137 g** |
+| **Total** | | | | **10 h 29 min** | **137 g** |
 
 **Tip:** print the small parts on one plate. Two `flat_steel_flange`, two `paper_bail_roll`, `flat_steel_lever`, `shaft_end_flange`, `solenoid_slider` and `carriage_penholder_connector_screw` take 39 min together instead of about 2 h one by one.
 
@@ -94,10 +94,10 @@ The STL files are already turned into print orientation: load them as they are (
 | 1 | 10 mm square rod aluminium/steel | Frame rod on the side of the Arduino power jack, 328 mm long in the model. It ends in `pcb_holder`, 3 mm before the jack |
 | 1 | 10 mm square rod aluminium/steel | Paper bail, 270 mm long in the model |
 | 1 | Flat steel 15 x 2 mm | Pen lift, 231 mm long in the model, at most 232 mm |
-| 2 | Flat steel 15 x 2 mm | Paper support, 230 mm long in the model, at most 234 mm. File a bevel of 1 mm along both edges of the long side that faces the shaft, otherwise the paper can catch there |
+| 2 | Flat steel 15 x 2 mm | Paper support, 230 mm long in the model, at most 234 mm |
 | 2 | 6 mm round rod aluminium/steel | Guides of the carriage, 278 mm long in the model |
 | 1 | 12 mm steel shaft | Paper drive, 258 mm long in the model |
-| 1 | Non-slip heat-shrink tube 18 mm, black, 210 mm long | Grip for the paper on the drive shaft. Shrinks to 11 mm or less, so it sits tight on 12 mm. About 13.5 mm outside after shrinking (calculated): measure it before you print the frame plates, see [calculation](docs/design/calculation.md#shaft-and-flat-steels). Cut it longer, shrink it (60 to 105 °C), then trim it to 210 mm: it must not run into the frames. [AliExpress](https://de.aliexpress.com/item/1005008548313778.html), choose 18 mm. Alternative: [Quadrios 23CA218](https://www.rapidonline.com/quadrios-23ca218-heatshrink-1m-black-18mm-non-slip-2-1-shrinkage-06-3447), 18 mm, 2:1, non-slip |
+| 1 | Non-slip heat-shrink tube 18 mm, black, 210 mm long | Grip for the paper on the drive shaft. Shrinks to 11 mm or less, so it sits tight on 12 mm. 13.5 mm outside after shrinking (measured). With another tube measure it before you print the frame plates, see [calculation](docs/design/calculation.md#shaft-and-flat-steels). Cut it longer, shrink it (60 to 105 °C), then trim it to 210 mm: it must not run into the frames. [AliExpress](https://de.aliexpress.com/item/1005008548313778.html), choose 18 mm. Alternative: [Quadrios 23CA218](https://www.rapidonline.com/quadrios-23ca218-heatshrink-1m-black-18mm-non-slip-2-1-shrinkage-06-3447), 18 mm, 2:1, non-slip |
 | 2 | Linear ball Bearing (6mm ID, 12mm OD, 19mm length) | example McMaster Carr Part No: 3766n13 |
 | optional: 1 | 5mm/12mm shaft diameter couplings | Alternatively use printed version |
 | 7 | F624ZZ flanged bearings (4mm ID, 13mm OD) | example McMaster Carr Part No: 57155K563 |

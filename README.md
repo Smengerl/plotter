@@ -96,7 +96,7 @@ The high-level assembly steps are:
 
 2. Prepare the front frame: press in M3 nuts, install bearings, attach stepper motor and shaft coupler, and mount the drive pulley and endstop.
 
-3. Join both frame halves: insert the paper guide rods, the shaft, the two flat steels that support the paper and the movable flat-steel strip used for pen lifting. The bevelled edges of the two paper steels face the shaft.
+3. Join both frame halves: insert the paper guide rods, the shaft, the two flat steels that support the paper and the movable flat-steel strip used for pen lifting.
 
 Fully assembled lever mechanism:
 <img src="./print/rendering/lever_assembly.png">

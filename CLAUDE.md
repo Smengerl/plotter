@@ -38,19 +38,19 @@ are rendered too, but not used (see `.gitignore`).
 - Optical endstops, button module and MOSFET module are simplified. Button module: holes, button positions and slot come from the
   printed parts, heights are assumed.
 - `_Optical endstop` follows the seller's drawing: board 35 x 11 mm, slot 6 mm wide and 3.2 mm off the middle, plug on the side of the
-  fork. Height (10 mm), slot depth and slits come from the data sheet of the ITR9606, which has the same footprint. Its beam is 7.5 mm
-  above the board. Without that data assume 2 mm in the middle of the fork, to be covered completely.
+  fork. Height (10 mm) comes from the data sheet of the ITR9606, which has the same footprint. Checked on the real part: slot 7.5 mm deep, the middle
+  of the sensor is at least 4 mm below the top edge of the fork, the flag has to go in 5 mm.
 - `_MOSFET module` (34 x 17 x 12 mm): size from the seller, details measured in photos. Its place is still assumed, there is no fixing.
-- `_shaft_heat_shrink_tube` is 210 mm long and 13.5 mm thick (wall 0.75 mm, calculated from the seller's table). `d2777` in `Frame_Vorne` puts the
+- `_shaft_heat_shrink_tube` is 210 mm long and 13.5 mm thick (measured). `d2777` in `Frame_Vorne` puts the
   shaft axis half of that (6.75 mm) below the paper. Frame plates, motor holes and guides follow, but motor, its four M3x20, both couplings, the
   rear bearing and the tube have to be moved by hand.
-- Flat steels of the paper support: `d198` in `Frame_Vorne` is the distance between the two (29 mm), they stay symmetric to the shaft. `d195` is the distance of the
+- Flat steels of the paper support: `d198` in `Frame_Vorne` is the distance between the two (32 mm), they stay symmetric to the shaft. The steels are used as bought: no bevel, no other work on them. `d195` is the distance of the
   round pins that hold the guides in the frame plates.
 - `_Solenoid_TAU0530` is still 16.5 mm deep, the seller's drawing says 15 mm. The plunger and `solenoid_slider` depend on it.
 - `shaft_connector_flange` is the alternative to the bought coupling and sits in the same place: it is hidden in all views.
 - The frame rod on the side of the Arduino power jack is 328 mm long and ends in `pcb_holder`, 3 mm before the jack. The other one is 368 mm long.
 - `_Paper A4` lies upright between the guides, flat over the shaft and under the rollers. It is only visible in `full`: hide it in every other view.
-- The lid of the paper guides covers the sheet by 12 mm, only 3 mm where the pen passes (`Rand am Stift schmaler`, a smooth curve). `Schlitzboden ohne Kanten`
+- The lid of the paper guides covers the sheet by 12 mm, only 2 mm where the pen passes (`Rand am Stift schmaler`, a smooth curve). `Schlitzboden ohne Kanten`
   rounds the floor of the slot. Both are made in `paper_guide_back` before the mirror feature, so both guides get them. The ends of the floor towards
   the shaft have a bevel of 45° (`Lippe zur Welle schraeg links/rechts`): a rounded edge catches curled paper earlier. The slot is 1.25 mm high (`d2068`), `Abrundung12` has to stay
   below that (`d2300`). `d2779` ties the floor of the slot to the pins: without it a change of `d2068` lifts the floor instead of the lid.
@@ -67,7 +67,7 @@ are rendered too, but not used (see `.gitignore`).
 - Pen lift: drive `Solenoid hebt Schieber`, 0 (off, pen on the paper) to 8.5 mm (pulled in, pen tip 5.5 mm up). Two motion links turn
   the lever with the flat steel (`Umdrehung 50`, 0 to 23°) and the pen holder (`Stifthalter wippt`, 0 to -8.6°). The TAU-0530 has a stroke
   of 10 mm, but the ribs of `solenoid_slider` hit its frame after 8.5 mm. If one of these parts changes, calculate the link values again.
-- Carriage: `Wagen faehrt`, -89.5 to 107.9 mm, where the light beams are covered. The flag touches the bottom of the fork at -94.5 and 112.7 mm. The compression spring and the belt do not change their shape.
+- Carriage: `Wagen faehrt`, -92.0 to 110.1 mm, where the light beams are covered. The flag touches the bottom of the fork at -94.5 and 112.7 mm. The compression spring and the belt do not change their shape.
 - `Wagen in Ausgangslage` in the timeline cancels 5 mm from the older `Position5`. Do not delete it: the pen would no longer sit in its holder.
 - Never set `Umdrehung 109` or another joint without readable `occurrenceOne`/`occurrenceTwo` from a script: Fusion crashes. Move it with
   the mouse.
