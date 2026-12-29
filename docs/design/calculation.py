@@ -9,7 +9,7 @@ the real plotter. All lengths in mm, forces in N.
 """
 
 from cmath import exp
-from math import cos, pi, radians
+from math import asin, atan2, cos, degrees, pi, radians, tan
 from pathlib import Path
 
 G = 9.81
@@ -40,7 +40,7 @@ NECK = 2.4                 # neck of the pen in the model
 # ── Pens: sleeve in version 112, heights above the paper ─────────────────────
 BORE, GROOVE = 12.0, 5.2   # bore, distance from its middle to both sides of the groove (120 degrees)
 PEN_MIN, PEN_MAX = 8.0, 11.0
-SLEEVE_BOTTOM, SCREW_H, SHAFT_FROM, SHAFT_TO = 14.0, 31.0, 27.0, 35.0
+SLEEVE_BOTTOM, SCREW_H, SHAFT_FROM, SHAFT_TO = 14.0, 32.0, 27.0, 35.0
 
 
 def pen_shift(d):
@@ -95,7 +95,6 @@ INERTIA = 15 * 2**3 / 12
 COIL = 6.5                 # ohm, measured on the real solenoid
 SOLENOID = {               # gf over the way still to go, from the seller's curves
     "TAU-0530, 6.5 ohm": {0: 600, 1: 300, 2: 235, 3: 190, 4: 152, 5: 120, 6: 93, 7: 69, 8: 47},
-    "Takaha CA0630 (8.3 W)": {4: 2.7 / G * 1000},
 }
 
 
@@ -108,16 +107,74 @@ def pen_lift(spring, material):
     return tip, lost, CLEARANCE + PLAY + lost
 
 
-def safety(spring, material, solenoid, stroke):
-    """Force of the solenoid divided by the force needed, at the start of the load."""
-    tip, _, lift = pen_lift(spring, material)
-    return SOLENOID[solenoid][stroke] / 1000 * G / (tip * lift / stroke)
+def turn(point, centre, degrees):
+    return centre + (point - centre) * exp(1j * radians(degrees))
 
 
-GAP = 1.0                  # wanted between flat steel and pen holder, solenoid off
-LOAD_STROKE = 4
+# Movement, version 114, x + z*1j. The slider pushes the lever with a ridge, the flat steel turns with the lever
+# and lifts the pen holder with its front upper edge.
+GAP = 0.5                  # between flat steel and pen holder, solenoid off
+STROKE = 6.0               # of the plunger, from resting on the solenoid to fully pulled in
+STEEL, HOLDER, TIP = -12.1 + 61.0j, -24.13 + 60.5j, 10.9 + 35.0j
+EDGE = 7.5 + 1.0j          # upper edge of the flat steel from its axis
+UNDER, SLOPE = 7.99 + 54.75j, -20.0    # lower side of the lever with the flat steel level: point, angle
+RIDGE, RIDGE_R = 2.5, 1.0  # ridge of the slider: x of its middle, radius
+SLIDER_TILT = 1.23         # friction, because the ridge pushes beside the middle of the slider (estimate)
+
+
+def solve(f, low, high):
+    """Zero of a growing function."""
+    for _ in range(60):
+        mid = (low + high) / 2
+        low, high = (low, mid) if f(mid) > 0 else (mid, high)
+    return low
+
+
+def edge(angle):
+    return turn(STEEL + EDGE, STEEL, angle)
+
+
+def ridge_height(angle):
+    """Height of the ridge when it touches the lever."""
+    p, a = turn(UNDER, STEEL, angle), radians(SLOPE + angle)
+    return p.imag + (RIDGE - p.real) * tan(a) - RIDGE_R / cos(a)
+
+
+def holder_angle(angle):
+    d = edge(angle) - HOLDER
+    return max(0.0, degrees(atan2(d.imag, d.real) - asin(1.5 / abs(d))))
+
+
+def tip_lift(angle):
+    return (turn(TIP, HOLDER, holder_angle(angle)) - TIP).imag
+
+
+REST = solve(lambda a: edge(a).imag - (62 - GAP), -40, 0)
+stroke_at = lambda a: ridge_height(a) - ridge_height(REST)
+UP = solve(lambda a: stroke_at(a) - STROKE, REST, 40)
+free_stroke = stroke_at(0)
+LOAD_STROKE = STROKE - free_stroke
+tip_up = tip_lift(UP)
+
+
+def curve(solenoid, way):
+    """Force in N, way still to go."""
+    c, i = SOLENOID[solenoid], min(int(way), max(SOLENOID[solenoid]) - 1)
+    return (c[i] + (c[i + 1] - c[i]) * (way - i)) / 1000 * G
+
+
+def reserve(spring, material):
+    """Smallest ratio of force to load over the whole way with load."""
+    force, worst = pen_lift(spring, material)[0], 99
+    for i in range(50):
+        a = UP * i / 50
+        ratio = (tip_lift(a + .01) - tip_lift(a)) / (stroke_at(a + .01) - stroke_at(a))
+        worst = min(worst, curve(NOW, STROKE - stroke_at(a)) / (force * ratio * SLIDER_TILT))
+    return worst
+
+
+NOW = "TAU-0530, 6.5 ohm"
 tip1, lost1, lift1 = pen_lift(1.0, "aluminium")
-free_stroke = GAP / (lift1 * ARM_STEEL / ARM_PEN / LOAD_STROKE)
 
 # ── Spring at the pen holder ─────────────────────────────────────────────────
 INSTALLED = 10.5           # measured, length with the pen down
@@ -125,7 +182,7 @@ WIRE, OUTER, COILS, FREE = 0.4, 7.1, 8, 21.0
 mean = OUTER - WIRE
 rate = 71500 * WIRE**4 / (8 * mean**3 * COILS)
 force_down = rate * (FREE - INSTALLED)
-squeeze = lift1 / ARM_PEN * ARM_SPRING
+squeeze = tip_up / ARM_PEN * ARM_SPRING
 force_up = rate * (FREE - INSTALLED + squeeze)
 stress = 8 * force_up * mean / (pi * WIRE**3)
 solid = (COILS + 2) * WIRE
@@ -158,10 +215,6 @@ levers = {
 ROLLER_SPRING, LEVER_SPRING = next(iter(rollers)), next(iter(levers))
 SCREW_ARM = 4.0            # loop of the lever spring to the plastic
 SCREW_CORE = 2.39          # core diameter of an M3 thread
-
-
-def turn(point, centre, degrees):
-    return centre + (point - centre) * exp(1j * radians(degrees))
 
 
 def arm(centre, a, b):
@@ -387,23 +440,30 @@ bending of the flat steel (15 x 2 mm, {FLAT:.0f} mm, carriage in the middle) and
        [(f"{s} N", m, "{:.2f} N".format(pen_lift(s, m)[0]), "{:.1f} mm".format(pen_lift(s, m)[1]), "{:.1f} mm".format(pen_lift(s, m)[2]))
         for s in (1, 2, 4) for m in MODULUS])}
 
-Force of the solenoid divided by the force needed, when the load starts {LOAD_STROKE} mm before
-the end of the stroke. Goal: at least 2, that also covers friction.
+**How the parts move** (version 114, checked for collisions at five positions of the stroke, with the carriage in the middle and at both ends):
 
-{table(["Solenoid", *(f"{s} N, {m}" for s in (1, 2, 4) for m in MODULUS)],
-       [(k, *(f"{safety(s, m, k, LOAD_STROKE):.1f}" for s in (1, 2, 4) for m in MODULUS)) for k in SOLENOID])}
+| Way of the plunger | Flat steel | Tip of the pen |
+| --- | --- | --- |
+| 0 mm, solenoid off | {REST:.1f}°, {GAP} mm below the pen holder | on the paper |
+| {free_stroke:.1f} mm | touches the pen holder | on the paper |
+| {STROKE:.0f} mm, plunger fully pulled in | {UP:.1f}° | {tip_up:.1f} mm up |
 
-The coil has **{COIL} ohm** (measured): {12 / COIL:.2f} A and {144 / COIL:.0f} W at 12 V. The table uses the seller's curve for 18 W. That is what is left
+So the carriage runs without touching the flat steel while drawing, and the plunger starts without load.
+
+{table(["Spring, pen down", "Flat steel", "Tip above the paper, worst case", "Smallest force reserve"],
+       [(f"{s} N", m, f"{tip_up - PLAY - pen_lift(s, m)[1]:.1f} mm", f"{reserve(s, m):.1f} x") for s in (1, 2, 4) for m in MODULUS])}
+
+Force reserve: force of the solenoid divided by the force needed, at the worst point of the way. It contains {SLIDER_TILT - 1:.0%} for
+the friction of the slider, because the ridge pushes beside its middle (estimated). The aim is 2, for all other friction.
+
+The coil has **{COIL} ohm** (measured): {12 / COIL:.2f} A and {144 / COIL:.0f} W at 12 V. The calculation uses the seller's curve for 18 W. That is what is left
 when the coil is 65 K warmer ({144 / COIL / (1 + 0.0039 * 65):.0f} W), so cold it should be a little stronger. The force itself is not measured yet.
 
-- **The present solenoid is strong enough**, if the spring has 1 N and the load
-  starts only {LOAD_STROKE} mm before the end.
-- If the measured force is too low: [Takaha CA0630](https://takaha-japan.com/products/ca0630) (other dimensions).
-- {GAP:.0f} mm gap between flat steel and pen holder costs {free_stroke:.1f} mm of the stroke. In all the
-  plunger moves {free_stroke + LOAD_STROKE:.1f} mm. **Using the full 10 mm would be worse:** the solenoid has
-  hardly any force there.
-- Per millimetre of the plunger the tip has to rise {lift1 / LOAD_STROKE:.2f} mm, today it is {5.52 / 8.5:.2f} mm. The
-  lever ratio has to change.
+- **The spring has to be weak:** about 1 N, see the next section. With 4 N the solenoid may not lift the pen.
+- Steel or aluminium makes little difference with that spring.
+- **The plunger has to reach its end.** In the design its hole is {STROKE:.0f} mm below that position when the slider rests on the solenoid. How far the hole
+  is from the body when the plunger is fully pulled in is assumed (6.5 mm): measure it before you print the slider.
+- The plunger has 10 mm stroke, only {STROKE:.0f} mm are used on purpose: further out it has hardly any force.
 
 ## 6. Spring at the pen holder
 

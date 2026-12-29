@@ -155,7 +155,7 @@ The animations come from the 3D design. The names of the parts are the same as i
 
 <img src="./docs/mechanisms/carriage.gif" alt="The carriage moves between both optical endstops" width="640">
 
-**Pen lift.** Without power a small spring presses the pen onto the paper. The solenoid pulls the slider up, the lever turns the flat steel, and the flat steel lifts the pen holder at any position of the carriage. In the design the tip rises by 5.5 mm.
+**Pen lift.** Without power a small spring presses the pen onto the paper. The solenoid pulls the slider up, the lever turns the flat steel, and the flat steel lifts the pen holder at any position of the carriage. While drawing there is a gap of 0.5 mm between flat steel and pen holder, so the carriage runs freely. The solenoid closes the gap first and then lifts the tip by 4.4 mm.
 
 <img src="./docs/mechanisms/pen_lift.gif" alt="The solenoid lifts the pen" width="640">
 
