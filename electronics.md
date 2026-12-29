@@ -45,7 +45,8 @@ match this table.
   [testing.md → TC5b-G "Teach the X-axis length"](testing.md#tc5b-g--teach-the-x-axis-length).
 - **Y has no reference.** `Y = 0` is wherever the axis sits at power-up or
   after `$X`. Load the paper, then treat that as the origin.
-- Firmware: `HOMING_CYCLE_0 = (1 << X_AXIS)` (X only).
+- Firmware: `HOMING_CYCLE_0 = (1 << X_AXIS)` (X only), `HOMING_FORCE_SET_ORIGIN`
+  (X = 0 at the home position, positive positions).
 
 ### Solenoid polarity
 
@@ -134,7 +135,7 @@ Verify pin assignments against `firmware/src/config.h` and the
 ## Microstepping jumpers
 
 **Leave all MS jumpers unpopulated** (MS1, MS2, MS3 all open) for **full-step operation**.
-This matches `$100`/`$101` = 5 steps/mm (see
+This matches `$100=5` and `$101=4.72` steps/mm (see
 [firmware/README.md → Key GRBL settings](firmware/README.md#key-grbl-settings-first-run-checklist)).
 
 | MS1 | MS2 | MS3 | Mode |

@@ -28,7 +28,9 @@ params via `$`). Remaining:
   value that reliably keeps the pen up during travel, and check the coil is
   no more than warm after a long plot. Update `S_HOLD` in both
   `document_start` and `line_end`.
-- [ ] **`$130` (X max travel) must be taught** — testing.md TC5b-G. Verify the
+- [ ] **`$130` (X max travel) must be taught** — testing.md TC5b-G, 196 mm are
+  calculated. Clean and flash the firmware first
+  (new zero point, see firmware/README.md). Verify the
   teach procedure (home X_MIN, jog to X_MAX, read MPos) works on the hardware.
 - [ ] **Verify homing + solenoid on the real board** now that `config.h` is
   wired in: `$H` homes X only (no Z/Y move), `M3`/`M5` drive the pen on D11.

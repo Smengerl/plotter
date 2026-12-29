@@ -49,6 +49,7 @@ LID_AIR = 1.25             # height of the slot in the paper guides
 to_lid = SHEET_W / 2 - LID_PEN - NECK / 2 - max(beam)   # pen down, after the trigger
 travel = sum(beam)
 PULL_OFF = 3.0             # with 5 mm the way would be shorter than the drawing width of 190 mm
+DRAW_W, OFFSET_X = 190.0, 3.0   # target_width_mm and offset_x of the software
 home_inside = SHEET_W / 2 - (beam[0] - PULL_OFF)   # home position inside the sheet edge
 
 # ── Y: paper feed ────────────────────────────────────────────────────────────
@@ -172,8 +173,9 @@ Pen position, measured from the middle of the sheet:
   tip of {NECK} mm reaches the lid {to_lid:.1f} mm after the trigger.
 - Way between the trigger points: {travel:.1f} mm. With {PULL_OFF:.0f} mm pull-off after homing and
   3 mm reserve that gives `$130` = {travel - PULL_OFF - 3:.0f}.
-- The home position is {home_inside:.1f} mm inside the edge of the sheet.
-- The drawing width of 190 mm fits with 10 mm margin on both sides.
+- The home position (X = 0) is {home_inside:.1f} mm inside the edge of the sheet.
+- The drawing width of {DRAW_W:.0f} mm fits with 10 mm margin on both sides: offset {OFFSET_X:.0f} mm, so X goes
+  from {OFFSET_X:.0f} to {OFFSET_X + DRAW_W:.0f} mm. `$130` must not be smaller than that.
 
 Home with the pen up: then the pen passes above the lids.
 
@@ -200,7 +202,10 @@ The pen draws {PEN_TO_CLAMP} mm beside the line where shaft and rollers hold the
 rollers need about {HOLD:.0f} mm of paper (assumed).
 
 - Strip without drawing: {y_first:.1f} mm on the roller side, {FREE_END:.0f} mm on the other side
-- **Drawing length: {y_len:.0f} mm.** The software uses 277 mm today. Proposal: 270 mm
+- **Drawing length: {y_len:.0f} mm.** The software uses 270 mm
+- Paper feed: the shaft with its tube moves {pi * TUBE:.1f} mm of paper per turn. With 200 full steps
+  that gives `$101` = {200 / (pi * TUBE):.2f} steps/mm (`$100` = 5 for the belt). Calibrate it, the rollers
+  press into the tube
 
 ## 4. Pens
 

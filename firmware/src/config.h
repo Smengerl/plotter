@@ -55,15 +55,21 @@
 #undef  HOMING_CYCLE_1   // stock: (X|Y) — not wanted, Y is not homed
 #endif
 
+// Homing sets X = 0 and the machine space is positive (0 to $130). Stock GRBL
+// uses negative space: soft limits would refuse every plot with ALARM:2,
+// because the G-code of this project is positive. Needs $23=3 (bit X: home
+// toward X_MIN, bit Y: positive space for Y, which is never homed).
+#define HOMING_FORCE_SET_ORIGIN
+
 // ── $-settings to apply on the board after flashing ─────────────────────
 // (power-up defaults come from stock DEFAULTS_GENERIC and are generic; the
 //  values below live in EEPROM — see firmware/README.md)
-//   $100=5   $101=5           steps/mm  (2GT 20T pulley, A4988 full-step)
+//   $100=5   $101=4.72        steps/mm  (2GT 20T pulley, 13.5 mm shaft, full-step)
 //   $110=3000 $111=3000       max rate (mm/min)
 //   $120=200  $121=200        acceleration (mm/s^2)
-//   $130=<taught> $131=300    max travel (X via TC5b-G)
+//   $130=196  $131=300        max travel (X calculated, teach it via TC5b-G)
 //   $5=1                      limit pins: HIGH = triggered (measure, see TODO.md)
-//   $20=0 $21=0 $22=1 $23=0 $24=50 $25=800 $27=5
+//   $20=0 $21=0 $22=1 $23=3 $24=50 $25=800 $27=3
 //   $30=1000 $31=0            spindle range -> S1000 = full solenoid drive
 
 #endif // PLOTTER_CONFIG_H

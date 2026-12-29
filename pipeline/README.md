@@ -213,7 +213,7 @@ steps:
     config:
       profile: grbl_a4_pen           # profile name from TOML file
       target_width_mm: 190.0
-      target_height_mm: 277.0
+      target_height_mm: 270.0
 
   - step: save_gcode
     config:
@@ -251,8 +251,8 @@ default_profile = "my_profile"
 [gwrite.my_profile]
 unit          = "mm"
 vertical_flip = true       # SVG origin top-left → GCode origin bottom-left
-offset_x      = 5.0        # left margin in mm
-offset_y      = 5.0        # bottom margin in mm
+offset_x      = 3.0        # from the home position, in mm
+offset_y      = -5.0       # applied before the flip: negative = up
 
 document_start = """..."""  # GCode header (initialization, homing, pen up)
 segment_first  = """..."""  # emitted before first point of each path
@@ -458,7 +458,7 @@ The default profile is `pipeline/configs/grbl_a4_pen.toml`.
 | `profile` | `"grbl_a4_pen"` | Profile name inside the TOML file |
 | `toml_path` | built-in default | Path to TOML profile file |
 | `target_width_mm` | `190.0` | Drawing width in mm (A4 minus margins) |
-| `target_height_mm` | `277.0` | Drawing height in mm (A4 minus margins) |
+| `target_height_mm` | `270.0` | Drawing height in mm (limit of the paper feed, see [calculation.md](../docs/design/calculation.md)) |
 | `keep_aspect` | `true` | Maintain image aspect ratio |
 | `linesort` | `true` | Optimize path order to minimize travel distance |
 

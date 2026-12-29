@@ -39,7 +39,8 @@ firmware/
 `platformio.ini` force-includes it into every translation unit
 (`build_flags = ... -include src/config.h`). It `#include`s the stock
 `grbl/grbl/config.h` unchanged and then overrides only the settings this
-machine needs (`HOMING_CYCLE_0` = X only; asserts `VARIABLE_SPINDLE`).
+machine needs (`HOMING_CYCLE_0` = X only, `HOMING_FORCE_SET_ORIGIN` = zero
+point at X_MIN; asserts `VARIABLE_SPINDLE`).
 
 **Only compile-time options belong in `config.h`.** Machine parameters
 (steps/mm, feed rates, travel, limit inversion, homing enable/direction)
@@ -70,6 +71,9 @@ git submodule update --init --recursive
 
 
 ## Build and flash
+
+**After a change of `src/config.h` (also after `git pull`) run `pio run -t clean` first.**
+PlatformIO does not notice changes in this file and would flash the old firmware.
 
 ```bash
 cd firmware
@@ -106,25 +110,27 @@ Type `$` to list all available commands, or `$$` to print current parameter valu
 
 **Required after flashing a fresh chip.** The compiled-in power-up defaults
 are GRBL's generic values (250 steps/mm etc.); the plotter values live only
-in EEPROM. Connect to the serial monitor and set:
+in EEPROM. This list is the reference for all other documents. The values for
+X, Y and `$27` are calculated in [calculation.md](../docs/design/calculation.md),
+none of them is measured on the real plotter yet. Connect to the serial monitor and set:
 
 ```gcode
 $100=5       ; X steps/mm
-$101=5       ; Y steps/mm
+$101=4.72    ; Y steps/mm — calculated for the 13.5 mm shaft, calibrate it
 $110=3000    ; X max rate (mm/min)
 $111=3000    ; Y max rate (mm/min)
 $120=200     ; X acceleration (mm/s²)
 $121=200     ; Y acceleration (mm/s²)
-$130=220     ; X max travel (mm) — PLACEHOLDER, teach it (see below)
+$130=196     ; X max travel (mm) — calculated, teach it (see below)
 $131=300     ; Y max travel (mm) — soft-limit bound only (Y has no endstop)
 $5=1         ; limit pins: HIGH = triggered — not measured yet (see ../TODO.md)
 $20=0        ; Soft limits OFF (enable to 1 only after $130 is taught)
 $21=0        ; Hard limits OFF (enable to 1 after wiring is verified)
 $22=1        ; Homing cycle ON
-$23=0        ; Homing direction: X toward MIN
+$23=3        ; X homes toward X_MIN, X and Y use positive positions
 $24=50       ; Homing feed rate (mm/min)
 $25=800      ; Homing seek rate (mm/min)
-$27=5        ; Homing pull-off (mm)
+$27=3        ; Homing pull-off (mm) — frees the light barrier
 $30=1000     ; Max spindle "RPM" → maps S1000 to full solenoid drive
 $31=0        ; Min spindle "RPM"
 ```
@@ -147,6 +153,13 @@ steps/mm = (200 steps/rev × 1 full step) / (20 teeth × 2 mm/tooth) = 5
 
 No MS jumpers are installed on the CNC Shield — the A4988 operates in full-step mode.  
 Adjust `$100` / `$101` if you change the pulley tooth count or enable microstepping.
+
+The paper feed has no pulley, the paper moves with the surface of the shaft
+(13.5 mm with the heat-shrink tube):
+
+```
+steps/mm = 200 steps/rev / (π × 13.5 mm) = 4.72
+```
 
 ### Pen lift G-code
 
