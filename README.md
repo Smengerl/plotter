@@ -147,6 +147,38 @@ Fully assembled paper bail:
 
 Important: some assembly steps (press-fitting nuts and bearings, re-threading printed holes) may require light machining or careful rework for reliable operation.
 
+## How it works
+
+The animations come from the 3D design. The names of the parts are the same as in the [bill of materials](BOM.md).
+
+**Carriage (X axis).** A stepper motor pulls the carriage along two round rods with a closed belt. At each end a flag on the carriage enters an optical endstop before anything touches.
+
+<img src="./docs/mechanisms/carriage.gif" alt="The carriage moves between both optical endstops" width="640">
+
+**Pen lift.** Without power a small spring presses the pen onto the paper. The solenoid pulls the slider up, the lever turns the flat steel, and the flat steel lifts the pen holder at any position of the carriage. In the design the tip rises by 5.5 mm.
+
+<img src="./docs/mechanisms/pen_lift.gif" alt="The solenoid lifts the pen" width="640">
+
+**Clamping the paper.** A spring pulls the lever down, so two rollers press the sheet onto the drive shaft. The rollers sit in sprung forks that adapt to the paper. Lift the lever to load a sheet.
+
+<img src="./docs/mechanisms/clamping.gif" alt="The paper bail opens and closes" width="640">
+
+**Paper feed (Y axis).** The second motor turns the drive shaft, which moves the sheet under the pen: 42.4 mm per turn. The paper guides hold it at both sides.
+
+<img src="./docs/mechanisms/paper_feed.gif" alt="The drive shaft moves the sheet under the pen" width="640">
+
+### Drawing area
+
+190 x 264 mm on an A4 sheet, see the picture in [Loading paper](#loading-paper).
+
+| Side of the sheet | Margin | What limits it |
+| ----------------- | ------ | -------------- |
+| Left and right | 10 mm each | The endstops: home is 6.9 mm inside the edge of the sheet, 196 mm of travel are left |
+| Top | 10 mm | The loading position: there the pen stands 9.9 mm below the edge |
+| Bottom | 23 mm | The rollers have to hold the sheet until the last line |
+
+The numbers are calculated from the design and not tested on the real plotter yet, see [calculation.md](docs/design/calculation.md).
+
 ## Choosing and inserting a pen
 
 <img src="./docs/design/pen_size.svg" alt="Dimensions of a pen that fits" width="720">

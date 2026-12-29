@@ -5,6 +5,7 @@
 | Files | Source |
 | ----- | ------ |
 | `print/stl`, `print/png`, `print/zsb/full.png`, `print/rendering` | Fusion design `Plotter_V2`, [AutoExporter](#exporting-the-print-files) |
+| `docs/mechanisms/*.gif` | Fusion design `Plotter_V2`, `docs/mechanisms/fusion_frames.py` (runs in Fusion), then `make_gifs.py` |
 | `print/full_export.f3z` | Fusion design `Plotter_V2`, *File > Export*, not in Git (see `.gitignore`) |
 
 ## Exporting the print files
@@ -87,6 +88,10 @@ are rendered too, but not used (see `.gitignore`).
   of 10 mm, but the ribs of `solenoid_slider` hit its frame after 8.5 mm. If one of these parts changes, calculate the link values again.
 - Carriage: `Wagen faehrt`, -92.0 to 110.1 mm, where the light beams are covered. The flag touches the bottom of the fork at -94.5 and 112.7 mm. The compression spring and the belt do not change their shape.
 - `Wagen in Ausgangslage` in the timeline cancels 5 mm from the older `Position5`. Do not delete it: the pen would no longer sit in its holder.
+- Paper feed: `Blatt gleitet` moves `_Paper A4`, 138.6 mm (loaded, Y 0) to -127.4 mm (Y 266, `$131`). `Welle schiebt Blatt` turns the shaft with it, 42.41 mm per turn. For another tube diameter change that
+  value. Tube, coupling and flanges turn with `_shaft` (`Welle dreht`), the rollers do not.
+- Animations for `README.md`: run `fusion_frames.py` with the design open and read-only, close it without saving, then run `make_gifs.py`. The lever spring is drawn by the script, because the one in the
+  design does not stretch. Make them again when a mechanism changes.
 - Never set `Umdrehung 109` or another joint without readable `occurrenceOne`/`occurrenceTwo` from a script: Fusion crashes. Move it with
   the mouse.
 - Known warnings in the timeline: `Abrundung6`, `Starre Gruppe 71`, and "Die Schraube passt nicht mehr" on screws whose hole was
