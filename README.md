@@ -133,6 +133,10 @@ Fully assembled carriage and timing belt mechanism:
 
 5. Assemble and install the paper bail rollers and springs that hold and move the paper.
 
+   - Hook each roller spring in between its two M3 x 16 screws, in the middle of the fork.
+   - The lever spring hangs on two more M3 x 16 screws: one in `paper_bail_lever`, one in the **lowest** of the four holes in `frame_back`. Do not turn them in all the way: leave 6.5 mm between head and lever and 5 mm between head and frame, so that the spring does not rub on the frame.
+   - The lever spring pulls the paper bail down. Hold it open while you load a sheet (about 2 kg at the rollers) and lower it slowly. Keep your fingers away from the lever.
+
 Detail for each paper bail roller:
 <img src="./print/rendering/paper_bail_roller_assembly.png">
 

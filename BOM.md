@@ -111,13 +111,15 @@ What limits the lengths is in the [calculation](docs/design/calculation.md#7-len
 | optional: 1 | 5mm/12mm shaft diameter couplings | Alternatively use printed version |
 | 7 | F624ZZ flanged bearings (4mm ID, 13mm OD) | example McMaster Carr Part No: 57155K563 |
 | 1 | Compression spring, >=10 mm Long, 7-9 mm OD | McMaster Carr Part No: 94125K203 |
-| 1 | Extension Spring with Loop Ends 30mm idle / >=50mm extended, loops for M3 screws | Paper bail lever. Hooked in it is 50, 45, 41 or 36 mm long (inside the loops), depending on which of the four holes in `frame_back` is used. Example McMaster Carr Part No: 8464n179 |
-| 2 | Extension Spring with Loop Ends 17mm idle / >=25mm extended, loops for M3 screws | Paper bail rollers. Hooked in it is 25 mm long (inside the loops). Example McMaster Carr Part No: 5108N951. In its CAD model the loops are only 2.5 mm wide: bend them open for the M3 screws |
+| 1 | Extension spring 0.79 x 6.1 x 38.1 mm (wire, outside, free length inside the loops) | Paper bail lever, **lowest hole** in `frame_back`. Rate 0.74 N/mm, initial tension 2.2 N, up to 67 mm long and 23.6 N, loops 4.5 mm wide inside. Hooked in it is 47.5 mm long, 61 mm with the paper bail open. [Sodemann](https://www.sodemann-federn.de/produkte/zugfedern) E02400311500M, sells to private customers. Alternatives: Sodemann 31480, [Gutekunst Z-075FI](https://www.federnshop.com/de/produkte/zugfedern/z-075fi.html) (companies only) |
+| 2 | Extension spring 0.61 x 4.57 x 19.05 mm (wire, outside, free length inside the loops) | Paper bail rollers. Rate 1.01 N/mm, initial tension 1.15 N, up to 30.5 mm long and 12.8 N, loops 3.35 mm wide inside. Hooked in it is 25.7 mm long. Not thicker than 6 mm. [Sodemann](https://www.sodemann-federn.de/produkte/zugfedern) E01800240750S, stainless. Alternatives: Sodemann E01800220750M (softer), [Gutekunst Z-060E-01I](https://www.federnshop.com/de/produkte/zugfedern/z-060e-01i.html) (companies only) |
 | optional: 4 | Rubber foam dampers | Optional; can also be 3D-printed. [AliExpress](https://de.aliexpress.com/item/1005008240903321.html) |
 | 1 | 2GT timing belt pulley, 20 teeth, 5 mm bore, for 6 mm belt | Example for the dimensions: McMaster Carr Part No: 3684N12. That part has the HTD tooth shape: buy pulley, idler and belt with the same one (2GT) |
 | 1 | 2GT timing belt, closed loop, 600 mm (300 teeth), 2 mm pitch, 6 mm wide | Standard length, fits an axis distance of 280 mm. Tension it by pulling the frame halves apart on the rods. Example: [3D Printing USA](https://3dprintingusa.com/products/gt2-6mm-timing-belt-loop-600mm). An open belt of at least 610 mm works as well, if both ends are held in the clamp of the carriage |
 | 1 | 2GT timing belt idler pulley, 20 teeth, for 6 mm belt | Example for the dimensions: McMaster Carr Part No: 3693N11 (HTD as well) |
 | 1 | Pen, up to 11 mm in diameter | The model shows a simple pen with 10 mm |
+
+How the extension springs were chosen, and what to change if the paper slips: [calculation](docs/design/calculation.md#8-springs-of-the-paper-bail).
 
 
 ### Solenoid force
@@ -145,10 +147,9 @@ Read from the curves of the [seller](https://de.aliexpress.com/item/32748229525.
 | 1 | M2 x 12 hex socket screw (DIN EN ISO 4762) | For solenoid pin |
 | 1 | M2 x 0.4 hex nut (DIN 439-2) | For solenoid pin |
 | 4 | M3 x 4 hex socket screws (DIN EN ISO 4762) | Optical endstops |
-| 1 | M3 x 5 hex socket screw (DIN EN ISO 4762) | Holds the spring of the paper bail lever at `frame_back`. Leave 2 mm between head and frame for the loop, also at the M3 x 6 in `paper_bail_lever` |
-| 42 | M3 x 6 hex socket screws (DIN EN ISO 4762) | General assembly, including solenoid and carriage stepper |
+| 41 | M3 x 6 hex socket screws (DIN EN ISO 4762) | General assembly, including solenoid and carriage stepper |
 | optional: 8 | M3 x 6 hex socket screws (DIN EN ISO 4762) | Housing and PCB holder (4), Arduino (4) |
-| 5 | M3 x 16 hex socket screws (DIN EN ISO 4762) | Tension springs in the rollers (4), pen holder (1) |
+| 7 | M3 x 16 hex socket screws (DIN EN ISO 4762) | Springs of the rollers (4), spring of the paper bail lever (2, one in `paper_bail_lever`, one in `frame_back`), pen holder (1) |
 | 4 | M3 x 20 hex socket screws (DIN EN ISO 4762) | Shaft stepper. They go 4 mm into the motor, NEMA 17 threads are typically at least 4.5 mm deep |
 | 10 | M3 x 0.5 hex nuts (DIN 439-2) | Press into printed part to counter screws where indicated |
 | optional: 4 | M3 x 0.5 hex nuts (DIN 439-2) | Housing and PCB holder |

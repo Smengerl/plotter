@@ -62,8 +62,12 @@ are rendered too, but not used (see `.gitignore`).
   0.5 mm deep, made in `paper_guide_back` before the mirror feature. The line is flush with the rear edge of the flat steel under the pen (x 1 mm). If that steel
   or the pen moves, move the line and change section 3 of the calculation, `target_height_mm` and `$131` in `firmware/grbl_settings.txt`.
 - The numbers behind frame, belt and guides are in [docs/design/calculation.md](docs/design/calculation.md).
-- The three extension springs are drawn hooked in and stretched: rollers 25 mm, lever 50 mm (inside the loops). They do not stretch
-  when parts move. If a screw moves, build the spring again.
+- The three extension springs (`_Extension spring ...`) are drawn hooked in and stretched: rollers 25 mm, lever 49 mm (inside the loops). They do not stretch
+  when parts move. If a screw moves, build the spring again and swap the body in the base feature `Feder gespannt ...` (`updateBody`). The mirrored roller spring follows.
+- The lever spring hangs on two M3x16. `d548` (5 mm, `frame_back`) and `d1930` (6.5 mm, lever) are the gaps under the screw heads. The head at `frame_back` has only
+  1 mm to `pcb_holder`. Section 8 of the calculation has the forces.
+- Named views store hidden parts by name. After renaming or replacing a component, hide it again in `paper_bail_roller_assembly` and the other views
+  (`fusion_export.py view NAME --keep --hide PART --save`).
 - `_Pen` and `_Timing belt` are simplified bought parts. The pen is 10 mm thick, its tip is on the paper (z 35 mm) and it is
   fixed to `carriage_penholder_base`. For another pen diameter change `d2598` and `d2594` (clamping screw) by the same amount in
   opposite directions, together in one `design.modifyParameters` call: `d2598` alone moves the whole carriage.
@@ -87,6 +91,6 @@ are rendered too, but not used (see `.gitignore`).
 
 - Look at the pictures, then check `git diff --stat`. An STL can differ only in how finely curves are divided: that is not a change.
 - Compare the hardware in `BOM.md` with `fusion_export.py --doc Plotter_V2 bom` and the components `_Cylinder head screw *`:
-  4 x M3x4, 1 x M3x5, 50 x M3x6, 5 x M3x16, 4 x M3x20, 14 x M3 nut, M2x12 with nut, M4x16 pin.
+  4 x M3x4, 49 x M3x6, 7 x M3x16, 4 x M3x20, 14 x M3 nut, M2x12 with nut, M4x16 pin.
 - If an STL changed, slice it again and update weight and print time in `BOM.md`.
 - The design is kept read-only (limit of 10 editable documents). If you unlock it for a change, save and lock it again.
