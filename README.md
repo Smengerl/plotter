@@ -135,7 +135,7 @@ Fully assembled carriage and timing belt mechanism:
 
    - Hook each roller spring in between its two M3 x 16 screws, in the middle of the fork.
    - The lever spring hangs on two more M3 x 16 screws: one in `paper_bail_lever`, one in the **lowest** of the four holes in `frame_back`. Do not turn them in all the way: leave 6.5 mm between head and lever and 5 mm between head and frame, so that the spring does not rub on the frame.
-   - The lever spring pulls the paper bail down. Hold it open while you load a sheet (about 2 kg at the rollers) and lower it slowly. Keep your fingers away from the lever.
+   - The lever spring pulls the paper bail down. To open it, press down the levers at both ends and hold them while you load a sheet, then let go slowly. Keep your fingers away from the rollers and the springs.
 
 Detail for each paper bail roller:
 <img src="./print/rendering/paper_bail_roller_assembly.png">
@@ -146,6 +146,40 @@ Fully assembled paper bail:
 6. Optionally assemble and attach the housing halves for a finished enclosure.
 
 Important: some assembly steps (press-fitting nuts and bearings, re-threading printed holes) may require light machining or careful rework for reliable operation.
+
+## How it works
+
+The animations come from the 3D design. The names of the parts are the same as in the [bill of materials](BOM.md).
+
+**Carriage (X axis).** A stepper motor turns a pulley and pulls the carriage along two round rods with a closed belt. The orange mark shows how the pulley turns. At each end a flag on the carriage enters an optical endstop before anything touches.
+
+<img src="./docs/mechanisms/carriage.gif" alt="The carriage moves between both optical endstops" width="640">
+
+**Pen lift.** Without power a small spring presses the pen onto the paper. The solenoid pulls the slider up, the lever turns the flat steel, and the flat steel lifts the pen holder at any position of the carriage. In the design the tip rises by 5.5 mm.
+
+<img src="./docs/mechanisms/pen_lift.gif" alt="The solenoid lifts the pen" width="640">
+
+**Clamping the paper.** At rest the rollers clamp the sheet on the drive shaft: the lever spring pulls the paper bail down, and the roller springs press the rollers on the sheet through the forks.
+
+To load a sheet, press down the levers at both ends of the paper bail. First only the forks give way: their springs keep the rollers on the sheet. When the forks reach their stop, after about half of the way, the rollers lift and the sheet is free.
+
+<img src="./docs/mechanisms/clamping.gif" alt="Pressing both levers: first the forks give way, then the rollers lift off the sheet" width="640">
+
+**Paper feed (Y axis).** The second motor turns the drive shaft, which moves the sheet under the pen: 42.4 mm per turn. The paper guides hold it at both sides.
+
+<img src="./docs/mechanisms/paper_feed.gif" alt="The drive shaft moves the sheet under the pen" width="640">
+
+### Drawing area
+
+190 x 264 mm on an A4 sheet, see the picture in [Loading paper](#loading-paper).
+
+| Side of the sheet | Margin | What limits it |
+| ----------------- | ------ | -------------- |
+| Left and right | 10 mm each | The endstops: home is 6.9 mm inside the edge of the sheet, 196 mm of travel are left |
+| Top | 10 mm | The loading position: there the pen stands 9.9 mm below the edge |
+| Bottom | 23 mm | The rollers have to hold the sheet until the last line |
+
+The numbers are calculated from the design and not tested on the real plotter yet, see [calculation.md](docs/design/calculation.md).
 
 ## Choosing and inserting a pen
 
@@ -173,10 +207,10 @@ Sit in front of the plotter, on the side of the rollers, with the motors on your
 
 1. Leave about 25 cm free in front of the plotter and 20 cm behind it: the sheet moves through while drawing.
 2. Home the X axis with `$H`, before the sheet is in: without power the pen is down and would draw a line. After a complete plot the carriage already stands there.
-3. Open the paper bail with its lever.
+3. Press down the levers at both ends of the paper bail and hold them.
 4. Lift the pen holder by hand and push an A4 sheet into both paper guides, the upper edge of the drawing first.
 5. Push it until its edge lies at the lines on both guides. If both sides match, the sheet is straight.
-6. Close the paper bail. The rollers now hold the sheet.
+6. Let go of the levers slowly. The rollers now hold the sheet.
 7. Press the reset button of the Arduino or plug in USB again. The carriage and the sheet now stand at X = 0 and Y = 0. After a complete plot this is not needed.
 
 The plotter draws on 190 x 264 mm, from top to bottom. The strip of 23 mm at the lower edge stays empty, the rollers need it. At the end the sheet comes back to the front: open the paper bail and take it out.

@@ -27,3 +27,6 @@ pipeline/input/*
 output/
 # Renderings of older named views, not used in the documentation
 print/rendering/Focus_*.png
+
+# Single pictures of the animations, made in Fusion
+docs/mechanisms/frames/
