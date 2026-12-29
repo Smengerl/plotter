@@ -33,6 +33,51 @@ def test_dry_run_returns_ok_without_serial():
 
 
 # ---------------------------------------------------------------------------
+# drawing size, checked before a port is opened
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def travel(monkeypatch, tmp_path):
+    """Travel of 196 x 266 mm, independent of the calibration in the repository."""
+    file = tmp_path / "grbl_settings.txt"
+    file.write_text("; $130=1\n$130=196  ; X\n$131=266\n")
+    monkeypatch.setattr(send_gcode_step, "_SETTINGS_FILE", file)
+    return file
+
+
+@pytest.mark.parametrize("line, message", [
+    ("G1 X196.1 Y10", r"X goes from 0.0 to 196.1 mm, allowed is 0 to 196\."),
+    ("G1 X10 Y300 F3000", r"Y goes from 0.0 to 300.0 mm, allowed is 0 to 266\."),
+    ("G1 X-0.5", "X goes from -0.5"),
+    ("g0x10y266.5", "Y goes from 0.0 to 266.5"),
+])
+def test_refuses_a_drawing_that_is_too_large(travel, line, message):
+    with pytest.raises(RuntimeError, match=message):
+        SendGcodeStep({"dry_run": True}).process(_ctx(["G21", "G90", "G1 X0 Y0", line, "M5"]))
+
+
+def test_accepts_the_whole_travel_and_ignores_comments(travel):
+    lines = ["; X999", "G1 X0 Y0", "G1 X196 Y266 ; Y999", "(X999) G4 P0.5", "M3 S1000"]
+    SendGcodeStep({"dry_run": True}).process(_ctx(lines))
+
+
+@pytest.mark.parametrize("line", ["G91", "G20", "G2 X1 Y1 I5 J0"])
+def test_warns_if_the_size_cannot_be_checked(travel, caplog, line):
+    SendGcodeStep({"dry_run": True}).process(_ctx([line, "G1 X999"]))
+    assert "size is not checked" in caplog.text
+
+
+def test_warns_without_the_settings_file(travel, caplog):
+    travel.unlink()
+    SendGcodeStep({"dry_run": True}).process(_ctx(["G1 X999"]))
+    assert "size is not checked" in caplog.text
+
+
+def test_limits_come_from_the_file_in_the_repository():
+    assert send_gcode_step._travel() is not None
+
+
+# ---------------------------------------------------------------------------
 # fake pygrbl_streamer for the real path
 # ---------------------------------------------------------------------------
 
