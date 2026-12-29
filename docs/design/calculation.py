@@ -92,9 +92,9 @@ PLAY = 0.3                 # estimate, all joints together
 CLEARANCE = 3.0            # wanted between tip and paper, worst case
 MODULUS = {"steel": 210e3, "aluminium": 70e3}
 INERTIA = 15 * 2**3 / 12
+COIL = 6.5                 # ohm, measured on the real solenoid
 SOLENOID = {               # gf over the way still to go, from the seller's curves
-    "8 ohm (18 W)": {0: 600, 1: 300, 2: 235, 3: 190, 4: 152, 5: 120, 6: 93, 7: 69, 8: 47},
-    "25 ohm (5.8 W)*": {0: 530, 1: 190, 2: 130, 3: 90, 4: 62, 5: 42, 6: 28},
+    "TAU-0530, 6.5 ohm": {0: 600, 1: 300, 2: 235, 3: 190, 4: 152, 5: 120, 6: 93, 7: 69, 8: 47},
     "Takaha CA0630 (8.3 W)": {4: 2.7 / G * 1000},
 }
 
@@ -393,12 +393,12 @@ the end of the stroke. Goal: at least 2, that also covers friction.
 {table(["Solenoid", *(f"{s} N, {m}" for s in (1, 2, 4) for m in MODULUS)],
        [(k, *(f"{safety(s, m, k, LOAD_STROKE):.1f}" for s in (1, 2, 4) for m in MODULUS)) for k in SOLENOID])}
 
-\\* calculated with the curve for 7.2 W, so the real value is lower.
+The coil has **{COIL} ohm** (measured): {12 / COIL:.2f} A and {144 / COIL:.0f} W at 12 V. The table uses the seller's curve for 18 W. That is what is left
+when the coil is 65 K warmer ({144 / COIL / (1 + 0.0039 * 65):.0f} W), so cold it should be a little stronger. The force itself is not measured yet.
 
-- **With 8 ohm the present solenoid is strong enough**, if the spring has 1 N and the load
+- **The present solenoid is strong enough**, if the spring has 1 N and the load
   starts only {LOAD_STROKE} mm before the end.
-- **With 25 ohm it is not.** Then a stronger one is needed, for example the
-  [Takaha CA0630](https://takaha-japan.com/products/ca0630) (other dimensions).
+- If the measured force is too low: [Takaha CA0630](https://takaha-japan.com/products/ca0630) (other dimensions).
 - {GAP:.0f} mm gap between flat steel and pen holder costs {free_stroke:.1f} mm of the stroke. In all the
   plunger moves {free_stroke + LOAD_STROKE:.1f} mm. **Using the full 10 mm would be worse:** the solenoid has
   hardly any force there.
