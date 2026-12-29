@@ -15,7 +15,7 @@ For the hardware test procedure see [testing.md](testing.md).
 - [Stepper drivers](#stepper-drivers)
 - [Power supply](#power-supply)
 - [5 V / GND distribution board](#5-v--gnd-distribution-board)
-- [Pin mapping](#pin-mapping-cnc-shield-v3--arduino-uno)
+- [Pin mapping](#pin-mapping-cnc-shield-v3---arduino-uno)
 - [Microstepping jumpers](#microstepping-jumpers)
 - [Wiring steps](#wiring-steps)
 - [Hardware verification before flashing GRBL](#hardware-verification-before-flashing-grbl)
@@ -156,7 +156,7 @@ This matches `$100=5` and `$101=4.72` steps/mm (see
 6. Route stepper motor and endstop cables through the frame openings into the enclosure.
 7. Connect stepper motors to the X and Y terminals on the shield.
 8. Connect the X optical endstops (3-pin: GND / 5 V / Signal): signal of **X_MIN** to the **X-** header (D9), signal of **X_MAX** to the **Y-** header (D10); take GND and 5 V from the distribution board. Connect **D12** ("SpnEn" header) to GND, see [Endstops](#endstops).
-9. Connect the solenoid MOSFET gate circuit to **D11** (tap the Z-endstop header or solder the D11 pin — see [pin mapping](#pin-mapping-cnc-shield-v3--arduino-uno)); connect the gate pull-down GND to the distribution board (see solenoid section below).
+9. Connect the solenoid MOSFET gate circuit to **D11** (tap the Z-endstop header or solder the D11 pin — see [pin mapping](#pin-mapping-cnc-shield-v3---arduino-uno)); connect the gate pull-down GND to the distribution board (see solenoid section below).
 10. Connect the 12 V supply to the **screw terminals on the CNC Shield** (not the Arduino barrel jack).
 11. Secure all cables with cable ties and cable management clips to avoid interference with moving parts.
 12. Screw the Arduino/Shield assembly onto the PCB holder, slide it onto the rods, and attach the housing.
