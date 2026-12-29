@@ -54,6 +54,9 @@ are rendered too, but not used (see `.gitignore`).
   rounds the floor of the slot. Both are made in `paper_guide_back` before the mirror feature, so both guides get them. The ends of the floor towards
   the shaft have a bevel of 45° (`Lippe zur Welle schraeg links/rechts`): a rounded edge catches curled paper earlier. The slot is 1.25 mm high (`d2068`), `Abrundung12` has to stay
   below that (`d2300`). `d2779` ties the floor of the slot to the pins: without it a change of `d2068` lifts the floor instead of the lid.
+- The sheet is loaded from the front (rollers, model +x), upper edge first. Arrow and stop line on top of both guides: `Skizze_Einlegerichtung`,
+  0.5 mm deep, made in `paper_guide_back` before the mirror feature. The line is flush with the rear edge of the flat steel under the pen (x 1 mm). If that steel
+  or the pen moves, move the line and change section 3 of the calculation, `target_height_mm` and `$131`.
 - The numbers behind frame, belt and guides are in [docs/design/calculation.md](docs/design/calculation.md).
 - The three extension springs are drawn hooked in and stretched: rollers 25 mm, lever 50 mm (inside the loops). They do not stretch
   when parts move. If a screw moves, build the spring again.

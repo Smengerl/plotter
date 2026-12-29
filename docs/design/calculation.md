@@ -82,8 +82,42 @@ height. The flat steels are only 0.15 mm lower, so they support the paper where 
 The pen draws 13.6 mm beside the line where shaft and rollers hold the sheet. The
 rollers need about 5 mm of paper (assumed).
 
-- Strip without drawing: 18.6 mm on the roller side, 5 mm on the other side
-- **Drawing length: 273 mm.** The software uses 270 mm
+![Loading and drawing area](drawing_area.svg)
+
+**Direction.** The sheet is loaded from the front, the side of the rollers and the bail, upper edge first.
+It moves away from you while Y grows and comes back to the front at the end. X_MIN is on your left, so X runs to the
+right and Y down the sheet, like in the image. Loading from the pen side would work too, with the image flipped.
+Reasons for the front:
+
+- You load and take out the sheet on the same side
+- Growing Y moves fresh ink away from the rollers. From the other side it would pass under them after 13.6 mm
+- The plot ends where it began, at X = 0 and Y = 0, ready for the next sheet
+
+Two disadvantages:
+
+- Growing Y pushes the sheet under the pen instead of pulling it. The other direction would have the same problem when
+  drawing back
+- On the way back at the end, and whenever the drawing goes back, the ink passes under the two rollers. The last lines are
+  only seconds old then: ink that dries slowly can smear in the two tracks of 19 mm
+
+**Y = 0.** The upper edge of the sheet lies at the stop line on both paper guides. That is flush with the rear edge of the
+flat steel under the pen.
+
+| Position | Pen below the upper edge | Paper in front of the clamping line |
+| --- | --- | --- |
+| Y = 0, start and end | 9.9 mm | 273.5 mm |
+| Y = 264, last line | 273.9 mm | 9.5 mm |
+| Y = 266, `$131` | 275.9 mm | 7.5 mm |
+
+- **Drawing length: 264 mm.** Up to 268 mm would keep the assumed 5 mm in the rollers. With 264 mm the
+  lower edge also stays 1 mm on the front flat steel, so it does not have to climb onto it on the way back
+- Strip without drawing: 10 mm at the upper edge, 23 mm at the lower edge (rollers)
+- The sheet needs 235 mm of free space in front and 200 mm behind, measured from the housing
+- The distance of 13.6 mm between pen and clamping line cannot get smaller: a pen of 10 mm has only
+  1.3 mm of air to the rollers
+- The way back at the end takes up to 6.8 s at 3000 mm/min. The firmware switches the solenoid off after 8 s
+- **Not calculated:** how much paper can be pushed without buckling. That depends on friction and on how curled the paper is, so it
+  needs the test on the real plotter
 - Paper feed: the shaft with its tube moves 42.4 mm of paper per turn. With 200 full steps
   that gives `$101` = 4.72 steps/mm (`$100` = 5 for the belt). Calibrate it, the rollers
   press into the tube

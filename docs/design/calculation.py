@@ -1,6 +1,6 @@
 """Design calculation for the mechanics of the plotter.
 
-Run it to write calculation.md next to this file:
+Run it to write calculation.md and drawing_area.svg next to this file:
 
     python docs/design/calculation.py
 
@@ -55,9 +55,22 @@ home_inside = SHEET_W / 2 - (beam[0] - PULL_OFF)   # home position inside the sh
 # ── Y: paper feed ────────────────────────────────────────────────────────────
 PEN_TO_CLAMP = 13.6        # measured, pen beside the line shaft / rollers
 HOLD = 5.0                 # assumed, paper the rollers need to hold the sheet
-FREE_END = 5.0             # chosen, distance to the edge at the other end
-y_first = PEN_TO_CLAMP + HOLD
-y_len = SHEET_L - y_first - FREE_END
+DRAW_H = 264.0             # target_height_mm of the software, it starts at Y = 0
+ROLLER_W = 19.0             # width of a roller
+STEEL_W = 15.0             # width of a flat steel
+y_top = STEEL_GAP + STEEL_W - PEN_TO_CLAMP   # loading: edge of the sheet at the stop line, flush with the rear steel
+y_strip = SHEET_L - y_top - DRAW_H
+Y_MAX = 266.0              # $131
+SHAFT_POS, HOUSING = 24.5, 63.0   # measured from the middle of the machine: shaft axis, end of the housing
+STOP = SHAFT_POS - STEEL_GAP - STEEL_W       # stop line
+before = SHEET_L + STOP - HOUSING
+behind = DRAW_H - STOP - HOUSING
+
+
+def clamped(y):
+    """Paper that is still in front of the clamping line."""
+    return SHEET_L - y_top - y - PEN_TO_CLAMP
+
 
 # ── Pen lift ─────────────────────────────────────────────────────────────────
 ARM_SPRING, ARM_STEEL, ARM_PEN = 9.77, 19.53, 35.03   # measured from the pivot of the pen holder
@@ -201,8 +214,39 @@ height. The flat steels are only 0.15 mm lower, so they support the paper where 
 The pen draws {PEN_TO_CLAMP} mm beside the line where shaft and rollers hold the sheet. The
 rollers need about {HOLD:.0f} mm of paper (assumed).
 
-- Strip without drawing: {y_first:.1f} mm on the roller side, {FREE_END:.0f} mm on the other side
-- **Drawing length: {y_len:.0f} mm.** The software uses 270 mm
+![Loading and drawing area](drawing_area.svg)
+
+**Direction.** The sheet is loaded from the front, the side of the rollers and the bail, upper edge first.
+It moves away from you while Y grows and comes back to the front at the end. X_MIN is on your left, so X runs to the
+right and Y down the sheet, like in the image. Loading from the pen side would work too, with the image flipped.
+Reasons for the front:
+
+- You load and take out the sheet on the same side
+- Growing Y moves fresh ink away from the rollers. From the other side it would pass under them after {PEN_TO_CLAMP} mm
+- The plot ends where it began, at X = 0 and Y = 0, ready for the next sheet
+
+Two disadvantages:
+
+- Growing Y pushes the sheet under the pen instead of pulling it. The other direction would have the same problem when
+  drawing back
+- On the way back at the end, and whenever the drawing goes back, the ink passes under the two rollers. The last lines are
+  only seconds old then: ink that dries slowly can smear in the two tracks of {ROLLER_W:.0f} mm
+
+**Y = 0.** The upper edge of the sheet lies at the stop line on both paper guides. That is flush with the rear edge of the
+flat steel under the pen.
+
+{table(["Position", "Pen below the upper edge", "Paper in front of the clamping line"],
+       [(n, f"{y_top + y:.1f} mm", f"{clamped(y):.1f} mm") for n, y in (("Y = 0, start and end", 0), (f"Y = {DRAW_H:.0f}, last line", DRAW_H), (f"Y = {Y_MAX:.0f}, `$131`", Y_MAX))])}
+
+- **Drawing length: {DRAW_H:.0f} mm.** Up to {SHEET_L - y_top - PEN_TO_CLAMP - HOLD:.0f} mm would keep the assumed {HOLD:.0f} mm in the rollers. With {DRAW_H:.0f} mm the
+  lower edge also stays {clamped(DRAW_H) - STEEL_GAP:.0f} mm on the front flat steel, so it does not have to climb onto it on the way back
+- Strip without drawing: {y_top:.0f} mm at the upper edge, {y_strip:.0f} mm at the lower edge (rollers)
+- The sheet needs {before:.0f} mm of free space in front and {behind:.0f} mm behind, measured from the housing
+- The distance of {PEN_TO_CLAMP} mm between pen and clamping line cannot get smaller: a pen of 10 mm has only
+  1.3 mm of air to the rollers
+- The way back at the end takes up to {((DRAW_W + OFFSET_X)**2 + DRAW_H**2)**.5 / 50 + .25:.1f} s at 3000 mm/min. The firmware switches the solenoid off after 8 s
+- **Not calculated:** how much paper can be pushed without buckling. That depends on friction and on how curled the paper is, so it
+  needs the test on the real plotter
 - Paper feed: the shaft with its tube moves {pi * TUBE:.1f} mm of paper per turn. With 200 full steps
   that gives `$101` = {200 / (pi * TUBE):.2f} steps/mm (`$100` = 5 for the belt). Calibrate it, the rollers
   press into the tube
@@ -274,5 +318,49 @@ For the {BELT} mm belt, as built in version 101. Final minimum and maximum lengt
        [(n, f"{l} mm", f"{round(l + WIDER + d)} mm", t) for n, l, d, t in rods])}
 """
 
+
+def sketch():
+    """Top view while loading, and the drawing area on the sheet. 1 unit = 1 mm."""
+    cy = 85                                    # middle of the machine in the picture
+    edge, shaft = cy + STOP, cy + SHAFT_POS
+    pen_x, pen_y = 26 + home_inside, shaft - PEN_TO_CLAMP
+    sx, sy = 420, edge                         # second sheet, right
+    ax, ay = sx + (SHEET_W - DRAW_W) / 2, sy + y_top
+    guide = lambda x: f'<rect x="{x}" y="{cy - 67}" width="24" height="134" fill="#e57373"/>'
+    mark = lambda x: (f'<path d="M{x - 7} {edge}h14" stroke="#7f0000" stroke-width="2"/>'
+                      f'<path d="M{x} {edge + 22}v-17" stroke="#7f0000" stroke-width="2.5" marker-end="url(#d)"/>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 0 790 412" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#222">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c62828"/></marker>
+<marker id="d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7f0000"/></marker></defs>
+<rect x="-70" y="0" width="790" height="412" fill="#fff"/>
+<rect x="12" y="{edge}" width="238" height="{STEEL_W}" fill="#b8c4ce"/><rect x="12" y="{shaft + STEEL_GAP}" width="238" height="{STEEL_W}" fill="#b8c4ce"/>
+<rect x="26" y="{shaft - TUBE / 2}" width="210" height="{TUBE}" fill="#777"/>
+<rect x="26" y="{edge}" width="{SHEET_W}" height="{SHEET_L}" fill="#fffbe9" fill-opacity=".85" stroke="#a08c4a"/>
+{guide(12)}{guide(226)}
+<rect x="-58" y="{cy - HOUSING}" width="70" height="{2 * HOUSING}" rx="6" fill="#e6e6e6" stroke="#999"/>
+<rect x="250" y="{cy - HOUSING}" width="70" height="{2 * HOUSING}" rx="6" fill="#e6e6e6" stroke="#999"/>
+{mark(21)}{mark(241)}
+<text x="-23" y="{cy - 12}" text-anchor="middle">Motors<tspan x="-23" dy="14">X_MIN</tspan></text>
+<text x="285" y="{cy - 12}" text-anchor="middle">Arduino<tspan x="285" dy="14">X_MAX</tspan></text>
+<rect x="56" y="{shaft - 8}" width="19" height="16" rx="3" fill="#c62828"/><rect x="187" y="{shaft - 8}" width="19" height="16" rx="3" fill="#c62828"/>
+<text x="131" y="{shaft + 4}" text-anchor="middle" font-size="10">shaft and rollers</text>
+<text x="131" y="{edge - 22}" text-anchor="middle">Upper edge of the sheet at the<tspan x="131" dy="13">lines on both guides = Y 0</tspan></text>
+<circle cx="{pen_x + 8}" cy="{pen_y}" r="4" fill="#111"/><text x="{pen_x + 16}" y="{pen_y + 3}">pen</text>
+<path d="M131 330V215" stroke="#c62828" stroke-width="3" marker-end="url(#a)"/><text x="141" y="262">Sheet moves<tspan x="141" dy="14">this way</tspan><tspan x="141" dy="14">while Y grows</tspan></text>
+<text x="131" y="402" text-anchor="middle" font-weight="bold">You sit here, on the side of the rollers</text>
+<rect x="{sx}" y="{sy}" width="{SHEET_W}" height="{SHEET_L}" fill="#fffbe9" stroke="#a08c4a"/>
+<rect x="{ax}" y="{ay}" width="{DRAW_W}" height="{DRAW_H}" fill="#dcebfa" stroke="#1565c0"/>
+<text x="{sx + 105}" y="{sy + 135}" text-anchor="middle" font-size="14" font-weight="bold">Drawing area<tspan x="{sx + 105}" dy="18">{DRAW_W:.0f} x {DRAW_H:.0f} mm</tspan></text>
+<path d="M{ax + 6} {ay + 6}h60" stroke="#c62828" stroke-width="2" marker-end="url(#a)"/><path d="M{ax + 6} {ay + 6}v60" stroke="#c62828" stroke-width="2" marker-end="url(#a)"/>
+<text x="{ax + 72}" y="{ay + 10}">X</text><text x="{ax + 3}" y="{ay + 80}">Y</text>
+<text x="{sx + SHEET_W + 6}" y="{sy + 9}">{y_top:.0f} mm</text><text x="{sx + SHEET_W + 6}" y="{sy + 160}">10 mm</text><text x="{sx - 6}" y="{sy + 160}" text-anchor="end">10 mm</text>
+<text x="{sx + SHEET_W + 6}" y="{sy + SHEET_L - 8}">{y_strip:.0f} mm</text>
+<text x="{sx + 105}" y="{sy + SHEET_L - 8}" text-anchor="middle" font-size="10">needed by the rollers</text>
+<text x="{sx + 105}" y="{sy - 10}" text-anchor="middle">A4 sheet, 210 x 297 mm, as you see it</text>
+</svg>
+"""
+
+
 if __name__ == "__main__":
+    Path(__file__).with_name("drawing_area.svg").write_text(sketch(), encoding="utf-8")
     Path(__file__).with_name("calculation.md").write_text(doc, encoding="utf-8")

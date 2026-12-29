@@ -163,10 +163,10 @@ pio run -e tc3_y_axis -t upload
 
 | Step | Action | Expected |
 |------|--------|----------|
-| 1 | Prompts operator to insert a sheet of paper into the paper bail | — |
-| 2 | Drives Y axis IN (DIR=HIGH), 100 steps (~20 mm) | Paper pulled into plotter |
+| 1 | Prompts operator to insert a sheet of paper into the paper bail | [Loading paper](README.md#loading-paper) |
+| 2 | Drives Y axis IN (DIR=HIGH), 100 steps (~20 mm) | Paper moves away from you, from the rollers towards the pen |
 | 3 | Asks: "Was paper pulled IN?" | Operator confirms |
-| 4 | Drives Y axis OUT (DIR=LOW), 100 steps (~20 mm) | Paper ejected |
+| 4 | Drives Y axis OUT (DIR=LOW), 100 steps (~20 mm) | Paper moves back to the start |
 | 5 | Asks: "Was paper pushed OUT?" | Operator confirms |
 | 6 | Prints PASS / FAIL | — |
 
@@ -406,10 +406,9 @@ If you had soft limits on, switch them on again: `$20=1` after `$H`.
 
 **Goal:** Verify GRBL feeds paper correctly in both directions.
 
-Y has no endstop and is never homed — GRBL treats the current position as
-`Y = 0`. Insert a sheet of paper into the paper bail first; that position is
-your origin. If soft limits are on (`$20=1`), a `Y-` move past 0 is refused,
-so send `G92 Y0` after loading paper if you need headroom for the OUT move.
+Y has no endstop and is never homed. `Y = 0` is the position after a reset.
+[Load a sheet](README.md#loading-paper), press the reset button of the Arduino,
+then unlock. If soft limits are on (`$20=1`), a `Y-` move past 0 is refused.
 
 ```gcode
 $X                  ; clear alarm
@@ -417,14 +416,16 @@ G91                 ; relative mode
 G1 Y30 F500         ; feed paper IN 30 mm
 ```
 
-> Confirm: paper is pulled into the plotter.
+> Confirm: the paper moves **away from you, from the rollers towards the pen**,
+> about 30 mm. If not, set `$3`, see below: otherwise the first move of a plot
+> pushes the sheet out.
 
 ```gcode
 G1 Y-30 F500        ; feed paper OUT 30 mm
 G90
 ```
 
-> Confirm: paper is ejected.
+> Confirm: the paper is back at the start, its edge at the lines on the guides.
 
 **Failure hints:**
 
@@ -631,7 +632,6 @@ A real image is processed by the pipeline and the resulting G-code is streamed l
 - [ ] Phase 2 passed (GRBL firmware running, homing and axes verified)
 - [ ] Phase 3 passed (pipeline software verified on test image)
 - [ ] Plotter connected via USB and recognised by the OS
-- [ ] Paper loaded into the paper bail
 - [ ] Pen inserted into the carriage
 
 ### Phase 4 Prerequisites
@@ -699,6 +699,7 @@ In `pipeline/configs/plotter.yaml`, set the `send_gcode` step's
 
 Connect with UGS (or any G-code sender), send `$H`, and run **TC5b-G** if you
 have not stored `$130` yet. Confirm homing completes without `ALARM:`. Then
+[load a sheet](README.md#loading-paper), press the reset button of the Arduino and
 close the G-code sender (only one process may hold the serial port).
 
 **Step 3 — Run:**
@@ -718,7 +719,7 @@ close the G-code sender (only one process may hold the serial port).
 | First draw move | `M5` — pen lowers (de-energized), carriage starts drawing |
 | Travel moves | Pen raises (`M3`) between strokes, no dragging marks on paper |
 | Paper feed | Y-axis advances paper smoothly |
-| Plot completion | Paper advances to the sheet end with the pen up, then the final `M5` switches the solenoid off at once and the pen rests on the sheet. No line across the drawing; console prints `✓ Pipeline OK` (exit 0) |
+| Plot completion | Paper comes back to the front (X = 0, Y = 0) with the pen up, then the final `M5` switches the solenoid off at once and the pen rests on the sheet. No line across the drawing; console prints `✓ Pipeline OK` (exit 0) |
 
 **Expected result:** A recognisable line drawing of the test image on the
 paper, with no skipped lines, no crash alarms, and no solenoid misfires.
@@ -738,6 +739,8 @@ job `error`).
 | Pen too faint / not touching | Solenoid stuck energized, or spring too strong | Check `M5` de-energizes; check the return spring |
 | Solenoid hot after the plot | Long travels keep it energized | Confirm the file ends on `M5`; consider the holding-current change (see electronics.md) |
 | Paper slips or jams | Roller tension too low | Adjust paper bail spring; check paper is straight |
+| `Y is at … mm instead of 0` | Y still has the value of a plot that was stopped | Follow [Loading paper](README.md#loading-paper): home, load a sheet, press the reset button of the Arduino |
+| Sheet runs out to the front, or the drawing is mirrored | Paper moves the wrong way for `Y+` | TC8-G, invert Y with `$3` |
 | Serial timeout | GRBL not responding within `completion_timeout` | Raise `completion_timeout`; check USB cable / baud |
 
 ---
@@ -782,7 +785,7 @@ also mean more solenoid-energized time.
 | Too many fine lines / long plot time | `min_path_px` (vectorise) | Increase (e.g. 15–30) |
 | Lines too jagged | `simplify_eps` (vectorise) | Increase (e.g. 2.0–3.0) |
 | Drawing too small on paper | `target_width_mm` / `target_height_mm` (gcode_from_svg) | Increase toward A4 limits |
-| Drawing clipped / off the paper | `offset_x` / `offset_y` in `grbl_a4_pen.toml` | `offset_x`: larger = right. `offset_y`: more negative = up |
+| Drawing clipped / off the paper | `offset_x` / `offset_y` in `grbl_a4_pen.toml` | `offset_x`: larger = right. `offset_y`: larger = down |
 | Pen marks too faint | drawing feedrate in `grbl_a4_pen.toml` `segment_first` (`G1 F1500`) | Decrease (slower = more ink) |
 
 ---

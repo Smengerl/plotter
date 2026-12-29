@@ -43,8 +43,9 @@ match this table.
 - `$H` homes X toward X_MIN and does not look at X_MAX.
   The usable X length must be **measured once and stored in `$130`** — see
   [testing.md → TC5b-G "Teach the X-axis length"](testing.md#tc5b-g--teach-the-x-axis-length).
-- **Y has no reference.** `Y = 0` is wherever the axis sits at power-up or
-  after `$X`. Load the paper, then treat that as the origin.
+- **Y has no reference.** `Y = 0` is wherever the axis stands at power-up or
+  after a reset of the Arduino. How to place the sheet for it:
+  [Loading paper](README.md#loading-paper).
 - Firmware: `HOMING_CYCLE_0 = (1 << X_AXIS)` (X only), `HOMING_FORCE_SET_ORIGIN`
   (X = 0 at the home position, positive positions).
 

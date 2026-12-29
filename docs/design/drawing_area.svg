@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 0 790 412" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#222">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c62828"/></marker>
+<marker id="d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7f0000"/></marker></defs>
+<rect x="-70" y="0" width="790" height="412" fill="#fff"/>
+<rect x="12" y="86.0" width="238" height="15.0" fill="#b8c4ce"/><rect x="12" y="118.0" width="238" height="15.0" fill="#b8c4ce"/>
+<rect x="26" y="102.75" width="210" height="13.5" fill="#777"/>
+<rect x="26" y="86.0" width="210.0" height="297.0" fill="#fffbe9" fill-opacity=".85" stroke="#a08c4a"/>
+<rect x="12" y="18" width="24" height="134" fill="#e57373"/><rect x="226" y="18" width="24" height="134" fill="#e57373"/>
+<rect x="-58" y="22.0" width="70" height="126.0" rx="6" fill="#e6e6e6" stroke="#999"/>
+<rect x="250" y="22.0" width="70" height="126.0" rx="6" fill="#e6e6e6" stroke="#999"/>
+<path d="M14 86.0h14" stroke="#7f0000" stroke-width="2"/><path d="M21 108.0v-17" stroke="#7f0000" stroke-width="2.5" marker-end="url(#d)"/><path d="M234 86.0h14" stroke="#7f0000" stroke-width="2"/><path d="M241 108.0v-17" stroke="#7f0000" stroke-width="2.5" marker-end="url(#d)"/>
+<text x="-23" y="73" text-anchor="middle">Motors<tspan x="-23" dy="14">X_MIN</tspan></text>
+<text x="285" y="73" text-anchor="middle">Arduino<tspan x="285" dy="14">X_MAX</tspan></text>
+<rect x="56" y="101.5" width="19" height="16" rx="3" fill="#c62828"/><rect x="187" y="101.5" width="19" height="16" rx="3" fill="#c62828"/>
+<text x="131" y="113.5" text-anchor="middle" font-size="10">shaft and rollers</text>
+<text x="131" y="64.0" text-anchor="middle">Upper edge of the sheet at the<tspan x="131" dy="13">lines on both guides = Y 0</tspan></text>
+<circle cx="40.92500000000001" cy="95.9" r="4" fill="#111"/><text x="48.92500000000001" y="98.9">pen</text>
+<path d="M131 330V215" stroke="#c62828" stroke-width="3" marker-end="url(#a)"/><text x="141" y="262">Sheet moves<tspan x="141" dy="14">this way</tspan><tspan x="141" dy="14">while Y grows</tspan></text>
+<text x="131" y="402" text-anchor="middle" font-weight="bold">You sit here, on the side of the rollers</text>
+<rect x="420" y="86.0" width="210.0" height="297.0" fill="#fffbe9" stroke="#a08c4a"/>
+<rect x="430.0" y="95.9" width="190.0" height="264.0" fill="#dcebfa" stroke="#1565c0"/>
+<text x="525" y="221.0" text-anchor="middle" font-size="14" font-weight="bold">Drawing area<tspan x="525" dy="18">190 x 264 mm</tspan></text>
+<path d="M436.0 101.9h60" stroke="#c62828" stroke-width="2" marker-end="url(#a)"/><path d="M436.0 101.9v60" stroke="#c62828" stroke-width="2" marker-end="url(#a)"/>
+<text x="502.0" y="105.9">X</text><text x="433.0" y="175.9">Y</text>
+<text x="636.0" y="95.0">10 mm</text><text x="636.0" y="246.0">10 mm</text><text x="414" y="246.0" text-anchor="end">10 mm</text>
+<text x="636.0" y="375.0">23 mm</text>
+<text x="525" y="375.0" text-anchor="middle" font-size="10">needed by the rollers</text>
+<text x="525" y="76.0" text-anchor="middle">A4 sheet, 210 x 297 mm, as you see it</text>
+</svg>

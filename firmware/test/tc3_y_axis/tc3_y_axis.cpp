@@ -12,8 +12,8 @@
   Drives the Y stepper (paper feed) in both directions so the operator
   can verify:
     - The correct motor moves  (Y = paper feed, not the carriage)
-    - Paper is pulled IN  when driving one direction
-    - Paper is pushed OUT when driving the other direction
+    - IN:  paper moves from the rollers towards the pen (Y+ in GRBL)
+    - OUT: paper moves back
 
   Pins (CNC Shield v3 on Arduino Uno)
   ------------------------------------

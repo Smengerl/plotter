@@ -113,9 +113,18 @@ def test_raises_on_grbl_problem(fake_streamer, scenario):
         SendGcodeStep({"port": "x"}).process(_ctx(["G21", "M5"]))
 
 
+def test_refuses_to_plot_when_y_is_not_zero(fake_streamer):
+    """Y keeps its position after a cancelled plot if the Arduino was not reset."""
+    fake_streamer.scenario = "stream"
+    fake_streamer.idle_response = "<Idle|MPos:0.000,120.000,0.000|FS:0,0>"
+    with pytest.raises(RuntimeError, match="Y is at 120.0 mm"):
+        SendGcodeStep({"port": "x"}).process(_ctx(["G1 X10", "M5"]))
+    assert "G1 X10" not in fake_streamer.written
+
+
 def test_raises_when_not_idle_afterwards(fake_streamer):
     # send_file runs clean, but the ? status query never shows Idle
-    fake_streamer.idle_response = "<Run|MPos:1.0,2.0,3.0>"
+    fake_streamer.idle_response = "<Run|MPos:1.000,0.000,0.000>"
     with pytest.raises(RuntimeError, match="did not report Idle"):
         SendGcodeStep({"port": "x"}).process(_ctx(["G21", "M5"]))
 
@@ -141,7 +150,7 @@ def test_alarm_stops_streaming_and_keeps_grbl_locked(fake_streamer):
     fake_streamer.scenario = "alarm_then_more"
     with pytest.raises(RuntimeError, match="GRBL alarm"):
         SendGcodeStep({"port": "x"}).process(_ctx(["G21"]))
-    assert fake_streamer.written == [b"\x18"]
+    assert fake_streamer.written == ["?", b"\x18"]  # "?": position before the start
 
 
 def test_cancel_stops_streaming(fake_streamer):
@@ -151,4 +160,4 @@ def test_cancel_stops_streaming(fake_streamer):
     ctx.metadata["cancel_event"].set()
     with pytest.raises(RuntimeError, match="cancelled by user"):
         SendGcodeStep({"port": "x"}).process(ctx)
-    assert fake_streamer.written == [b"\x18"]
+    assert fake_streamer.written == ["?", b"\x18"]  # "?": position before the start

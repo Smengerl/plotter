@@ -47,9 +47,8 @@ class GCodeGenStep(PipelineStep):
 
     Coordinate transformation:
       Image coordinate system:   Origin top-left,    Y down
-      Plotter coordinates:       Origin bottom-left, Y up (standard GCode)
-      → Y is mirrored: y_mm = origin_y + scale * (img_height - py)
-      → X runs normally:  x_mm = origin_x + scale * px
+      Plotter coordinates:       the same, the sheet is loaded upper edge first
+      → x_mm = origin_x + scale * px,  y_mm = origin_y + scale * py
 
     config keys             Default         Corresponds to CLI flag
     ---------------------------------------------------------------
@@ -119,8 +118,7 @@ class GCodeGenStep(PipelineStep):
 
         def px_to_mm(px: float, py: float) -> tuple[float, float]:
             x_mm = origin_x + px * scale_x
-            # Y mirroring: image origin top-left, plotter origin bottom-left
-            y_mm = origin_y + (img_h - py) * scale_y
+            y_mm = origin_y + py * scale_y
             return round(x_mm, 3), round(y_mm, 3)
 
         logger.debug(
@@ -173,7 +171,7 @@ class GCodeGenStep(PipelineStep):
         # ---------- Completion ----------
         lines.append("; Done - pen up and return to start position")
         lines.append(pen_up_cmd)
-        lines.append(f"G1 X{origin_x:.3f} Y{origin_y + actual_h:.3f} F{feedrate_travel}  ; Paper advance")
+        lines.append(f"G1 X{origin_x:.3f} Y{origin_y:.3f} F{feedrate_travel}  ; Sheet out to the front")
         lines.append("M5  ; Solenoid off")
         lines.append("")
 

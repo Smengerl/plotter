@@ -51,7 +51,7 @@ GRBL default.
 | `$121` | Y acceleration | mm/s² | 200 | |
 | `$122` | Z acceleration | mm/s² | — | |
 | `$130` | X max travel | mm | 196, **teach it** | calculated, measure it — see below / testing.md TC5b-G |
-| `$131` | Y max travel | mm | 300 | no endstop; only bounds soft limits |
+| `$131` | Y max travel | mm | 266 | no endstop, only for soft limits: later the sheet leaves the rollers |
 | `$132` | Z max travel | mm | — | |
 
 ---
@@ -68,10 +68,14 @@ All positions of a plot are positive. Two things are needed for that:
   are negative, and with `$20=1` every plot ends in `ALARM:2`.
 - `$23=3`. With `$23=0` the carriage homes toward X_MAX.
 
-Y is never homed: Y = 0 is the position at power-up. Opening the serial port
-normally resets the Arduino, that sets **X and Y** to 0 where they stand. The
-plot therefore ends at X = 0, and after moving the carriage by hand or an
-aborted plot you have to home again.
+Y is never homed: Y = 0 is the position at power-up or after the reset button of
+the Arduino. Home, load the sheet, then reset, see
+[Loading paper](../README.md#loading-paper). `$H` and a soft reset do not change Y.
+
+A reset sets **X and Y** to 0 where they stand, and opening the serial port
+normally causes one. The plot therefore ends at X = 0 and Y = 0, and after moving the carriage by hand
+or an aborted plot you have to home again. `send_gcode` checks Y before it starts
+and refuses to plot if it is not 0.
 
 ### Direction (`$3`)
 
