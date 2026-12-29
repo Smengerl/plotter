@@ -114,7 +114,7 @@ Minimum and maximum lengths are in the [BOM](BOM.md#rods-to-cut).
 
 The high-level assembly steps are:
 
-1. Prepare the back frame: press in M3 nuts, install bearings, fit the timing-belt pulley and mount the optical endstop and solenoid.
+1. Prepare the back frame: press in M3 nuts, install bearings, fit the timing-belt pulley and mount the optical endstop and solenoid. Fix the solenoid with two M3 x 4 screws: longer ones press into its coil.
 
 2. Prepare the front frame: press in M3 nuts, install bearings, attach stepper motor and shaft coupler, and mount the drive pulley and endstop.
 
@@ -184,9 +184,13 @@ Assembly steps:
 
 1. Route the stepper motor and endstop cables through the frame openings into the enclosure.
 2. Secure cables with cable ties and cable management clips to avoid interference with moving parts.
-3. Prepare the PCB holder by pressing in the M3 nuts. Screw the Arduino to it. Add the CNC Shield and the stepper drivers. Finally slide the PCB holder over the rods.
-4. Assemble all wires according to [electronics.md](electronics.md).
-5. Attach the housing and fix it to the PCB holder and rods with M3 screws. Make sure the USB port and power jack are accessible. The frame rod on that side is the shorter one, it ends before the power jack. The longer one goes into the sleeve at the end of the back housing.
+3. Prepare the PCB holder by pressing in the M3 nuts. Screw the Arduino to it. Add the CNC Shield and the stepper drivers.
+4. Solder the signal wires to the MOSFET module. Then push it from above into the slot of the PCB holder, screw terminals up and to the outside, and fix it with a cable tie in the two notches. The two small holes of the module are not used. Finally slide the PCB holder over the rods.
+
+   ![Electronics without housing](./print/rendering/electronics.png)
+
+5. Assemble all wires according to [electronics.md](electronics.md).
+6. Attach the housing and fix it to the PCB holder and rods with M3 screws. Make sure the USB port and power jack are accessible. The frame rod on that side is the shorter one, it ends before the power jack. The longer one goes into the sleeve at the end of the back housing.
 
 ## Firmware
 

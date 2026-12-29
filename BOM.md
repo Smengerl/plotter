@@ -39,7 +39,7 @@ Material and colour are as in the pictures. Other colours work as well.
 | optional | `./print/stl/shaft_connector_flange.stl`</BR><img src="./print/png/shaft_connector_flange.png"> | PETG, red | Only required if standard couplers are not used. |
 | 1 | `./print/stl/shaft_end_flange.stl`</BR><img src="./print/png/shaft_end_flange.png"> | PETG, red |  |
 | 1 | `./print/stl/solenoid_slider.stl`</BR><img src="./print/png/solenoid_slider.png"> | PETG, red | If a pull solenoid is used. |
-| optional | `./print/stl/pcb_holder.stl`</BR><img src="./print/png/pcb_holder.png"/> | PETG, red |  |
+| optional | `./print/stl/pcb_holder.stl`</BR><img src="./print/png/pcb_holder.png"/> | PETG, red | Holds the Arduino and the MOSFET module. |
 | optional | `./print/stl/cable_management.stl`</BR><img src="./print/png/cable_management.png"> | PETG, red | Print as needed |
 
 ### Print time and material
@@ -81,7 +81,7 @@ The STL files are already turned into print orientation: load them as they are (
 | `housing_back.stl` | <img src="print/png/housing_back.png" width="200"/> | 1 | as loaded, enable supports | 2 h 21 min | 51 g |
 | `housing_feet.stl` | <img src="print/png/housing_feet.png" width="200"/> | 4 | as loaded | 13 min | 2.4 g |
 | `shaft_connector_flange.stl` | <img src="print/png/shaft_connector_flange.png" width="200"/> | 1 | as loaded | 19 min | 1.7 g |
-| `pcb_holder.stl` | <img src="print/png/pcb_holder.png" width="200"/> | 1 | as loaded | 45 min | 8.7 g |
+| `pcb_holder.stl` | <img src="print/png/pcb_holder.png" width="200"/> | 1 | as loaded | 55 min | 11 g |
 | `cable_management.stl` | <img src="print/png/cable_management.png" width="200"/> | 1 | as loaded | 17 min | 1.4 g |
 
 ## Mechanical hardware
@@ -146,8 +146,8 @@ Read from the curves of the [seller](https://de.aliexpress.com/item/32748229525.
 | ------- | ---- | ----- |
 | 1 | M2 x 12 hex socket screw (DIN EN ISO 4762) | For solenoid pin |
 | 1 | M2 x 0.4 hex nut (DIN 439-2) | For solenoid pin |
-| 4 | M3 x 4 hex socket screws (DIN EN ISO 4762) | Optical endstops |
-| 41 | M3 x 6 hex socket screws (DIN EN ISO 4762) | General assembly, including solenoid and carriage stepper |
+| 6 | M3 x 4 hex socket screws (DIN EN ISO 4762) | Optical endstops (4), solenoid (2). **Do not use longer ones for the solenoid:** they press into its coil |
+| 39 | M3 x 6 hex socket screws (DIN EN ISO 4762) | General assembly, including carriage stepper |
 | optional: 8 | M3 x 6 hex socket screws (DIN EN ISO 4762) | Housing and PCB holder (4), Arduino (4) |
 | 7 | M3 x 16 hex socket screws (DIN EN ISO 4762) | Springs of the rollers (4), spring of the paper bail lever (2, one in `paper_bail_lever`, one in `frame_back`), pen holder (1) |
 | 4 | M3 x 20 hex socket screws (DIN EN ISO 4762) | Shaft stepper. They go 4 mm into the motor, NEMA 17 threads are typically at least 4.5 mm deep |
@@ -165,6 +165,7 @@ Read from the curves of the [seller](https://de.aliexpress.com/item/32748229525.
 | 1 | Arduino Uno CNC Shield incl. 2 Stepper Drivers (DRV8825, A4988, or similar) |  |
 | 1 | 12V Power supply, 5.5 x 2.1mm | e.g. aliexpress.com/item/32874871456.html |
 | 1 | MOSFET switch module "XY-MOS", 2 x AOD4184 (D4184) in parallel, 5-36 V, 15 A | Switches the solenoid. Trigger 3.3-20 V, PWM up to 20 kHz, 34 x 17 x 12 mm, two 2 mm holes. [AliExpress](https://de.aliexpress.com/item/32803005422.html). The same type is sold by many shops as "D4184 dual MOSFET module 15 A 400 W", e.g. [Bastelgarage](https://www.bastelgarage.ch/15a-400w-mosfet-driver-5-36v-dc) or [ProtoSupplies](https://protosupplies.com/product/high-power-dual-mosfet-switch-module/) |
+| 1 | Cable tie 2.5 x 100 mm | Holds the MOSFET module in `pcb_holder` |
 | 1 | Diode 1N4007 | Flyback diode across the solenoid, mandatory. None is visible on the MOSFET module, see [electronics.md](electronics.md#solenoid-pen-lift) |
 | 1 | 4 pushbutton module | aliexpress.com/item/1005007272677522.html |
 | 2 | Optical endstop, 35 x 11 mm board, holes 28 mm apart, 6 mm slot, 3-pin XH plug, 1 m cable | 2.7-5 V, output HIGH when the beam is blocked (seller's data). [AliExpress](https://de.aliexpress.com/item/1005006173344380.html), shown as no longer available in December 2026. Alternatives must have the same board: the pocket in the frame is 36 x 12 mm. The [PiBot endstop Rev2.3](https://www.pibot.com/laser-engraver/pibot-optical-endstop-rev2-3.html) has the same holes, but is 15 mm wide and **does not fit**. The fork itself looks like the standard type [ITR9606](https://datasheet.chipsmall.com/ITR9606-F/131535.pdf) (14 x 6 x 10 mm, 5 mm slot) |

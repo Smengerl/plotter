@@ -21,14 +21,14 @@ With `Plotter_V2` open and active in Fusion, show the view `full`, then run from
 ```
 
 Expected result: the 23 STL files and part pictures listed in `BOM.md`, `print/zsb/full.png` and the renderings `full`, `inside`,
-`lever_assembly`, `drive_assembly`, `carriage_assembly`, `paper_bail_roller_assembly` and `paper_bail_assembly`. The renderings
+`electronics`, `lever_assembly`, `drive_assembly`, `carriage_assembly`, `paper_bail_roller_assembly` and `paper_bail_assembly`. The renderings
 take several minutes. `--no-zsb` leaves out pictures of sub assemblies, the renderings replace them. The older views `Focus_*`
 are rendered too, but not used (see `.gitignore`).
 
 ### Settings in the Fusion design
 
 - The 23 printed parts have a print bed face. All bought and mirrored parts (names start with `_`) are excluded from print.
-- Materials: `PETG`, housing feet `TPU`, metal parts steel. A new material also resets the colour.
+- Materials: `PETG`, housing feet `TPU`, metal parts steel. A new material also resets the colour, also of electronic parts.
 - Colours: all printed parts red (`Kunststoff - matt (Rot)`), only `frame_front`, `frame_back`, `housing_front` and `housing_back` white (`Kunststoff - matt (Weiß)`), feet black.
 - Stepper motors: laminated core (`Körper11`) matt black, end caps, shaft and screws metal, connector white. The cables are hidden.
 - Holes: 2.53 mm where an M3 screw cuts into the plastic, 3.3 mm and more where it goes through.
@@ -40,13 +40,16 @@ are rendered too, but not used (see `.gitignore`).
 - `_Optical endstop` follows the seller's drawing: board 35 x 11 mm, slot 6 mm wide and 3.2 mm off the middle, plug on the side of the
   fork. Height (10 mm) comes from the data sheet of the ITR9606, which has the same footprint. Checked on the real part: slot 7.5 mm deep, the middle
   of the sensor is at least 4 mm below the top edge of the fork, the flag has to go in 5 mm.
-- `_MOSFET module` (34 x 17 x 12 mm): size from the seller, details measured in photos. Its place is still assumed, there is no fixing.
+- `_MOSFET module` (34 x 17 x 12 mm): size from the seller, details measured in photos. It stands in a slot of `pcb_holder` (features `MOSFET_...`,
+  17.4 mm wide, printable without supports) and is held by `_Cable tie 2.5 x 100 mm`. The sellers state different distances for its two 2 mm holes, so they are not used.
 - `_shaft_heat_shrink_tube` is 210 mm long and 13.5 mm thick (measured). `d2777` in `Frame_Vorne` puts the
   shaft axis half of that (6.75 mm) below the paper. Frame plates, motor holes and guides follow, but motor, its four M3x20, both couplings, the
   rear bearing and the tube have to be moved by hand.
 - Flat steels of the paper support: `d198` in `Frame_Vorne` is the distance between the two (32 mm), they stay symmetric to the shaft. The steels are used as bought: no bevel, no other work on them. `d195` is the distance of the
   round pins that hold the guides in the frame plates.
-- `_Solenoid_TAU0530` is still 16.5 mm deep, the seller's drawing says 15 mm. The plunger and `solenoid_slider` depend on it.
+- `_Solenoid_TAU0530` follows the seller's photos. It is 16.5 mm deep (`d1147`) as in the seller's text, but the seller's drawing says 15 mm: not measured yet. `solenoid_slider` depends on it.
+  How far the plunger reaches into the coil is assumed (10 mm stroke). The return spring on the plunger does not compress when the slider moves.
+- The solenoid is held by two M3x4 (3 mm plate, 1 mm sheet). The M3x6 used before went 1.25 mm into the coil.
 - `shaft_connector_flange` is the alternative to the bought coupling and sits in the same place: it is hidden in all views.
 - The frame rod on the side of the Arduino power jack is 328 mm long and ends in `pcb_holder`, 6 mm before the Arduino board. The other one is 368 mm long and ends in a sleeve of `housing_back`
   (`Huelse fuer Rahmenstange`, made in version 106). There is no room for a second sleeve behind the power jack.
@@ -66,6 +69,8 @@ are rendered too, but not used (see `.gitignore`).
   when parts move. If a screw moves, build the spring again and swap the body in the base feature `Feder gespannt ...` (`updateBody`). The mirrored roller spring follows.
 - The lever spring hangs on two M3x16. `d548` (5 mm, `frame_back`) and `d1930` (6.5 mm, lever) are the gaps under the screw heads. The head at `frame_back` has only
   1 mm to `pcb_holder`. Section 8 of the calculation has the forces.
+- `print/zsb/full.png` shows what is visible on the screen. The motor cables (`Körper4` to `Körper7`, `Körper16` to `Körper19` of both steppers) and `shaft_connector_flange`
+  have to be hidden. Isolating a part and ending it switches them on again.
 - Named views store hidden parts by name. After renaming or replacing a component, hide it again in `paper_bail_roller_assembly` and the other views
   (`fusion_export.py view NAME --keep --hide PART --save`).
 - `_Pen` and `_Timing belt` are simplified bought parts. The pen is 10 mm thick, its tip is on the paper (z 35 mm) and it is
@@ -91,6 +96,6 @@ are rendered too, but not used (see `.gitignore`).
 
 - Look at the pictures, then check `git diff --stat`. An STL can differ only in how finely curves are divided: that is not a change.
 - Compare the hardware in `BOM.md` with `fusion_export.py --doc Plotter_V2 bom` and the components `_Cylinder head screw *`:
-  4 x M3x4, 49 x M3x6, 7 x M3x16, 4 x M3x20, 14 x M3 nut, M2x12 with nut, M4x16 pin.
+  6 x M3x4, 47 x M3x6, 7 x M3x16, 4 x M3x20, 14 x M3 nut, M2x12 with nut, M4x16 pin.
 - If an STL changed, slice it again and update weight and print time in `BOM.md`.
 - The design is kept read-only (limit of 10 editable documents). If you unlock it for a change, save and lock it again.
