@@ -56,6 +56,7 @@ home_inside = SHEET_W / 2 - (beam[0] - PULL_OFF)   # home position inside the sh
 PEN_TO_CLAMP = 13.6        # measured, pen beside the line shaft / rollers
 HOLD = 5.0                 # assumed, paper the rollers need to hold the sheet
 DRAW_H = 264.0             # target_height_mm of the software, it starts at Y = 0
+ROLLER_W = 19.0             # width of a roller
 STEEL_W = 15.0             # width of a flat steel
 y_top = STEEL_GAP + STEEL_W - PEN_TO_CLAMP   # loading: edge of the sheet at the stop line, flush with the rear steel
 y_strip = SHEET_L - y_top - DRAW_H
@@ -221,11 +222,15 @@ right and Y down the sheet, like in the image. Loading from the pen side would w
 Reasons for the front:
 
 - You load and take out the sheet on the same side
-- Growing Y moves fresh ink away from the rollers, from the other side it would pass under them after {PEN_TO_CLAMP} mm
+- Growing Y moves fresh ink away from the rollers. From the other side it would pass under them after {PEN_TO_CLAMP} mm
 - The plot ends where it began, at X = 0 and Y = 0, ready for the next sheet
 
-The disadvantage: growing Y pushes the sheet under the pen instead of pulling it. The other direction would have the same
-problem when drawing back.
+Two disadvantages:
+
+- Growing Y pushes the sheet under the pen instead of pulling it. The other direction would have the same problem when
+  drawing back
+- On the way back at the end, and whenever the drawing goes back, the ink passes under the two rollers. The last lines are
+  only seconds old then: ink that dries slowly can smear in the two tracks of {ROLLER_W:.0f} mm
 
 **Y = 0.** The upper edge of the sheet lies at the stop line on both paper guides. That is flush with the rear edge of the
 flat steel under the pen.

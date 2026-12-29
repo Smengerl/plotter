@@ -60,7 +60,7 @@ The STL files are already turned into print orientation: load them as they are (
 | `frame_back.stl` | <img src="print/png/frame_back.png" width="200"/> | 1 | as loaded | 1 h 05 min | 26 g |
 | `frame_front.stl` | <img src="print/png/frame_front.png" width="200"/> | 1 | as loaded | 2 h 10 min | 46 g |
 | `paper_guide_back.stl` | <img src="print/png/paper_guide_back.png" width="200"/> | 1 | as loaded | 49 min | 10 g |
-| `paper_guide_front.stl` | <img src="print/png/paper_guide_front.png" width="200"/> | 1 | as loaded | 49 min | 10 g |
+| `paper_guide_front.stl` | <img src="print/png/paper_guide_front.png" width="200"/> | 1 | as loaded | 50 min | 10 g |
 | `paper_bail_lever.stl` | <img src="print/png/paper_bail_lever.png" width="200"/> | 1 | as loaded | 20 min | 3.0 g |
 | `paper_bail_pusher_front.stl` | <img src="print/png/paper_bail_pusher_front.png" width="200"/> | 1 | as loaded | 18 min | 2.0 g |
 | `paper_bail_pusher_back.stl` | <img src="print/png/paper_bail_pusher_back.png" width="200"/> | 1 | as loaded | 18 min | 2.0 g |
@@ -69,7 +69,7 @@ The STL files are already turned into print orientation: load them as they are (
 | `paper_bail_roll_holder.stl` | <img src="print/png/paper_bail_roll_holder.png" width="200"/> | 2 | as loaded | 29 min | 4.3 g |
 | `shaft_end_flange.stl` | <img src="print/png/shaft_end_flange.png" width="200"/> | 1 | as loaded | 12 min | 0.8 g |
 | `solenoid_slider.stl` | <img src="print/png/solenoid_slider.png" width="200"/> | 1 | as loaded | 14 min | 1.5 g |
-| **Total** | | | | **10 h 29 min** | **137 g** |
+| **Total** | | | | **10 h 30 min** | **137 g** |
 
 **Tip:** print the small parts on one plate. Two `flat_steel_flange`, two `paper_bail_roll`, `flat_steel_lever`, `shaft_end_flange`, `solenoid_slider` and `carriage_penholder_connector_screw` take 39 min together instead of about 2 h one by one.
 

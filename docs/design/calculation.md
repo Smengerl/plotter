@@ -90,11 +90,15 @@ right and Y down the sheet, like in the image. Loading from the pen side would w
 Reasons for the front:
 
 - You load and take out the sheet on the same side
-- Growing Y moves fresh ink away from the rollers, from the other side it would pass under them after 13.6 mm
+- Growing Y moves fresh ink away from the rollers. From the other side it would pass under them after 13.6 mm
 - The plot ends where it began, at X = 0 and Y = 0, ready for the next sheet
 
-The disadvantage: growing Y pushes the sheet under the pen instead of pulling it. The other direction would have the same
-problem when drawing back.
+Two disadvantages:
+
+- Growing Y pushes the sheet under the pen instead of pulling it. The other direction would have the same problem when
+  drawing back
+- On the way back at the end, and whenever the drawing goes back, the ink passes under the two rollers. The last lines are
+  only seconds old then: ink that dries slowly can smear in the two tracks of 19 mm
 
 **Y = 0.** The upper edge of the sheet lies at the stop line on both paper guides. That is flush with the rear edge of the
 flat steel under the pen.
