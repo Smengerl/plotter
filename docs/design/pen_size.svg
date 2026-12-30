@@ -4,7 +4,7 @@
 <rect x="182" y="120.0" width="96" height="168.0" fill="#fff"/>
 <path d="M186.0 40V352H206V368H214V400H246V368H254V352H274.0V40z" fill="#dcebfa" stroke="#1565c0" stroke-dasharray="5 3"/>
 <path d="M186.0 40V240L220.4 360V392L230 400L239.6 392V360L274.0 240V40z" fill="#444"/>
-<rect x="110" y="140.0" width="76.0" height="24" fill="#9e9e9e"/><text x="102" y="156.0" text-anchor="end">clamping screw</text>
+<rect x="110" y="132.0" width="76.0" height="24" fill="#9e9e9e"/><text x="102" y="148.0" text-anchor="end">clamping screw</text>
 <text x="166" y="240" text-anchor="end">sleeve</text>
 <path d="M40 400H400" stroke="#a08c4a" stroke-width="3"/><text x="40" y="418">paper</text>
 <path d="M186.0 30H274.0" stroke="#222"/><text x="230" y="22" text-anchor="middle">shaft 8 to 11 mm</text>

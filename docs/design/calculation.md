@@ -134,7 +134,7 @@ hole of 3 mm held the pen, and only pens with a thin neck of 15 mm reached the p
 | --- | --- | --- |
 | Shaft, largest | 11 mm | Bore of the sleeve 12 mm |
 | Shaft, smallest | 8 mm | Thinner pens stand closer to the rollers and hit them when the pen is lifted. Wrap them with tape to 8 mm or more |
-| Shaft, same thickness | from 27 to 35 mm above the tip | Groove up to 35 mm, screw at 31 mm |
+| Shaft, same thickness | from 27 to 35 mm above the tip | Groove up to 35 mm, screw at 32 mm |
 | Tip | at most 4 mm thick up to 4 mm above the paper, 6 mm up to 6 mm | Free space to the rollers with the pen up. Above that the full diameter fits |
 | Weight | about 20 g | Pen and holder are calculated with 30 g. 10 g more press with 0.1 N more on the paper and take the same from the lift |
 | Length | no limit | A long pen shakes more |
@@ -172,25 +172,36 @@ bending of the flat steel (15 x 2 mm, 232 mm, carriage in the middle) and 0.3 mm
 | 4 N | steel | 1.41 N | 0.6 mm | 3.9 mm |
 | 4 N | aluminium | 1.41 N | 1.7 mm | 5.0 mm |
 
-Force of the solenoid divided by the force needed, when the load starts 4 mm before
-the end of the stroke. Goal: at least 2, that also covers friction.
+**How the parts move** (version 114, checked for collisions at five positions of the stroke, with the carriage in the middle and at both ends):
 
-| Solenoid | 1 N, steel | 1 N, aluminium | 2 N, steel | 2 N, aluminium | 4 N, steel | 4 N, aluminium |
-| --- | --- | --- | --- | --- | --- | --- |
-| TAU-0530, 6.5 ohm | 2.9 | 2.6 | 1.9 | 1.6 | 1.1 | 0.8 |
-| Takaha CA0630 (8.3 W) | 5.3 | 4.7 | 3.5 | 2.9 | 2.0 | 1.5 |
+| Way of the plunger | Flat steel | Tip of the pen |
+| --- | --- | --- |
+| 0 mm, solenoid off | -3.8°, 0.5 mm below the pen holder | on the paper |
+| 1.1 mm | touches the pen holder | on the paper |
+| 6 mm, plunger fully pulled in | 18.3° | 4.4 mm up |
 
-The coil has **6.5 ohm** (measured): 1.85 A and 22 W at 12 V. The table uses the seller's curve for 18 W. That is what is left
+So the carriage runs without touching the flat steel while drawing, and the plunger starts without load.
+
+| Spring, pen down | Flat steel | Tip above the paper, worst case | Smallest force reserve |
+| --- | --- | --- | --- |
+| 1 N | steel | 3.9 mm | 2.1 x |
+| 1 N | aluminium | 3.4 mm | 2.1 x |
+| 2 N | steel | 3.8 mm | 1.4 x |
+| 2 N | aluminium | 3.1 mm | 1.4 x |
+| 4 N | steel | 3.6 mm | 0.9 x |
+| 4 N | aluminium | 2.4 mm | 0.9 x |
+
+Force reserve: force of the solenoid divided by the force needed, at the worst point of the way. It contains 23% for
+the friction of the slider, because the ridge pushes beside its middle (estimated). The aim is 2, for all other friction.
+
+The coil has **6.5 ohm** (measured): 1.85 A and 22 W at 12 V. The calculation uses the seller's curve for 18 W. That is what is left
 when the coil is 65 K warmer (18 W), so cold it should be a little stronger. The force itself is not measured yet.
 
-- **The present solenoid is strong enough**, if the spring has 1 N and the load
-  starts only 4 mm before the end.
-- If the measured force is too low: [Takaha CA0630](https://takaha-japan.com/products/ca0630) (other dimensions).
-- 1 mm gap between flat steel and pen holder costs 1.8 mm of the stroke. In all the
-  plunger moves 5.8 mm. **Using the full 10 mm would be worse:** the solenoid has
-  hardly any force there.
-- Per millimetre of the plunger the tip has to rise 1.00 mm, today it is 0.65 mm. The
-  lever ratio has to change.
+- **The spring has to be weak:** about 1 N, see the next section. With 4 N the solenoid may not lift the pen.
+- Steel or aluminium makes little difference with that spring.
+- **The plunger has to reach its end.** In the design its hole is 6 mm below that position when the slider rests on the solenoid. How far the hole
+  is from the body when the plunger is fully pulled in is assumed (6.5 mm): measure it before you print the slider.
+- The plunger has 10 mm stroke, only 6 mm are used on purpose: further out it has hardly any force.
 
 ## 6. Spring at the pen holder
 
@@ -200,9 +211,9 @@ when the coil is 65 K warmer (18 W), so cold it should be a little stronger. The
 | Wire, outer diameter | 0.4 mm, 7.1 mm |
 | Active coils, free length | 8, 21 mm |
 | Rate | 0.10 N/mm |
-| Force pen down / up | 1.00 N / 1.10 N |
-| Length pen up, length fully compressed | 9.4 mm, 4.0 mm |
-| Stress in the wire | 294 N/mm² |
+| Force pen down / up | 1.00 N / 1.12 N |
+| Length pen up, length fully compressed | 9.3 mm, 4.0 mm |
+| Stress in the wire | 297 N/mm² |
 
 A soft, long spring is better than a short, stiff one: the force then hardly changes when
 the pen is lifted or not exactly at the right height.

@@ -24,6 +24,8 @@ BAIL, FORK, ROLLER = (46.5, 56.0), (47.07, 42.51), (25.04, 42.59)
 FORK_SCREW, HOLDER_SCREW = (59.05, 43.01), (58.13, 65.0)      # roller spring
 LEVER_SCREW, FRAME_SCREW = (22.3, 50.6), (22.1, 4.6)          # lever spring
 FORK_TURN = 15.0                            # travel of the fork to both sides
+# Pen lift: middle of the flat steel, pivot of the pen holder (x, z), stroke of the solenoid, turn of the flat steel
+STEEL, HOLDER, LIFT_STROKE, STEEL_REST, STEEL_UP = (-12.1, 61.0), (-24.13, 60.5), 6.0, -3.8, 18.27
 PRESS = (60.0, 67.0)                        # where the hands press on both levers
 # Carriage: axes of the pulleys and the strand of the belt that is clamped
 MOTOR, IDLER, STRAND = (-24.1, -23.3), (-24.1, 256.5), 40 / (2 * math.pi)
@@ -76,6 +78,13 @@ def fork_turn(bail):
         mid = (low + high) / 2
         low, high = (low, mid) if turned(roller, pivot, mid)[1] < ROLLER[1] else (mid, high)
     return high
+
+
+def holder_turn(stroke):
+    """The flat steel lifts the pen holder with its front upper edge, after it has closed the gap."""
+    edge = turned((STEEL[0] + 7.5, STEEL[1] + 1), STEEL, STEEL_REST + (STEEL_UP - STEEL_REST) * stroke / LIFT_STROKE)
+    x, z = edge[0] - HOLDER[0], edge[1] - HOLDER[1]
+    return max(0.0, math.degrees(math.atan2(z, x) - math.asin(1.5 / math.hypot(x, z))))
 
 
 def lift_off():
@@ -172,9 +181,13 @@ def poses(d, name, frames):
             yield pose, {}
     elif name == "pen_lift":
         motion = d.joint("Solenoid hebt Schieber")
-        for v in ease(0, 8.5, frames):
+        holder = [d.part(n) for n in ("carriage_penholder_base", "carriage_penholder_connector_screw", "_Pen:", "carriage_assembly:1+Innensechskantschraube DIN EN ISO 4762 - M3 x 16")]
+        for v in ease(0, LIFT_STROKE, frames):
             def pose(v=v):
                 motion.slideValue = v / 10
+                adsk.doEvents()
+                # the motion link lifts the holder from the start, really there is a gap first
+                d.place([(o, rotation(-holder_turn(v), point(HOLDER[0], 0, HOLDER[1]), (0, 1, 0))) for o in holder])
                 return []
             yield pose, {}
     elif name == "paper_feed":

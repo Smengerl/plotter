@@ -53,7 +53,7 @@ The STL files are already turned into print orientation: load them as they are (
 | Part | On the print bed | Qty | Orientation | Time each | Weight each |
 | ---- | ---------------- | --- | ----------- | --------- | ----------- |
 | `carriage_penholder_base.stl` | <img src="print/png/carriage_penholder_base.png" width="200"/> | 1 | as loaded | 21 min | 4.0 g |
-| `carriage_penholder_connector_screw.stl` | <img src="print/png/carriage_penholder_connector_screw.png" width="200"/> | 1 | as loaded | 21 min | 1.2 g |
+| `carriage_penholder_connector_screw.stl` | <img src="print/png/carriage_penholder_connector_screw.png" width="200"/> | 1 | as loaded | 20 min | 1.2 g |
 | `carriage.stl` | <img src="print/png/carriage.png" width="200"/> | 1 | as loaded, enable supports | 54 min | 12 g |
 | `flat_steel_flange.stl` | <img src="print/png/flat_steel_flange.png" width="200"/> | 2 | as loaded | 12 min | 0.6 g |
 | `flat_steel_lever.stl` | <img src="print/png/flat_steel_lever.png" width="200"/> | 1 | as loaded | 15 min | 1.0 g |
@@ -68,7 +68,7 @@ The STL files are already turned into print orientation: load them as they are (
 | `paper_bail_roll_fork.stl` | <img src="print/png/paper_bail_roll_fork.png" width="200"/> | 2 | as loaded | 14 min | 2.0 g |
 | `paper_bail_roll_holder.stl` | <img src="print/png/paper_bail_roll_holder.png" width="200"/> | 2 | as loaded | 29 min | 4.3 g |
 | `shaft_end_flange.stl` | <img src="print/png/shaft_end_flange.png" width="200"/> | 1 | as loaded | 12 min | 0.8 g |
-| `solenoid_slider.stl` | <img src="print/png/solenoid_slider.png" width="200"/> | 1 | as loaded | 14 min | 1.5 g |
+| `solenoid_slider.stl` | <img src="print/png/solenoid_slider.png" width="200"/> | 1 | as loaded | 16 min | 1.8 g |
 | **Total** | | | | **10 h 30 min** | **137 g** |
 
 **Tip:** print the small parts on one plate. Two `flat_steel_flange`, two `paper_bail_roll`, `flat_steel_lever`, `shaft_end_flange`, `solenoid_slider` and `carriage_penholder_connector_screw` take 39 min together instead of about 2 h one by one.
@@ -104,13 +104,13 @@ What limits the lengths is in the [calculation](docs/design/calculation.md#7-len
 
 | Quantity | Part | Notes |
 | ------- | ---- | ----- |
-| 1 | Pull Solenoid 12V TAU-0530 | 10 mm stroke, body 30 x 15 x 13 mm, 2 x M3 thread, plunger 6 mm (seller's drawing). The pen lift uses 8.5 mm of the stroke. For the force see [below](#solenoid-force). [AliExpress](https://de.aliexpress.com/item/32748229525.html). Alternative with the same body and stroke: [JF-0530B](https://www.otronic.nl/en/solenoid-12v-push-and-pull-300ma-jf-0530b), check the mounting holes, they are M2.5 or M3 depending on the seller |
+| 1 | Pull Solenoid 12V TAU-0530 | 10 mm stroke, body 30 x 15 x 13 mm, 2 x M3 thread, plunger 6 mm (seller's drawing). The pen lift uses the last 6 mm of the stroke, where the solenoid is strong. For the force see [below](#solenoid-force). [AliExpress](https://de.aliexpress.com/item/32748229525.html). Alternative with the same body and stroke: [JF-0530B](https://www.otronic.nl/en/solenoid-12v-push-and-pull-300ma-jf-0530b), check the mounting holes, they are M2.5 or M3 depending on the seller |
 | 2 | Stepper Motor NEMA 17 | Square body recommended, e.g. McMaster Carr Part No: 6627T64 |
 | 1 | Non-slip heat-shrink tube 18 mm, black, 210 mm long | Grip for the paper on the drive shaft. Shrinks to 11 mm or less, so it sits tight on 12 mm. 13.5 mm outside after shrinking (measured). With another tube measure it before you print the frame plates, see [calculation](docs/design/calculation.md#shaft-and-flat-steels). Cut it longer, shrink it (60 to 105 °C), then trim it to 210 mm: it must not run into the frames. [AliExpress](https://de.aliexpress.com/item/1005008548313778.html), choose 18 mm. Alternative: [Quadrios 23CA218](https://www.rapidonline.com/quadrios-23ca218-heatshrink-1m-black-18mm-non-slip-2-1-shrinkage-06-3447), 18 mm, 2:1, non-slip |
 | 2 | Linear ball Bearing (6mm ID, 12mm OD, 19mm length) | example McMaster Carr Part No: 3766n13 |
 | optional: 1 | 5mm/12mm shaft diameter couplings | Alternatively use printed version |
 | 7 | F624ZZ flanged bearings (4mm ID, 13mm OD) | example McMaster Carr Part No: 57155K563 |
-| 1 | Compression spring, >=10 mm Long, 7-9 mm OD | McMaster Carr Part No: 94125K203 |
+| 1 | Compression spring, 0.8 to 1.2 N at 10.5 mm length, 7 to 7.5 mm outer diameter | Presses the pen on the paper. It has to be weak: from about 2 N the solenoid may be too weak. Example: wire 0.4 mm, 8 active coils, 21 mm long, see the [calculation](docs/design/calculation.md#6-spring-at-the-pen-holder). The force of the part used before (McMaster-Carr 94125K203) is not known |
 | 1 | Extension spring 0.79 x 6.1 x 38.1 mm (wire, outside, free length inside the loops) | Paper bail lever, **lowest hole** in `frame_back`. Rate 0.74 N/mm, initial tension 2.2 N, up to 67 mm long and 23.6 N, loops 4.5 mm wide inside. Hooked in it is 47.5 mm long, 61 mm with the paper bail open. [Sodemann](https://www.sodemann-federn.de/produkte/zugfedern) E02400311500M, sells to private customers. Alternatives: Sodemann 31480, [Gutekunst Z-075FI](https://www.federnshop.com/de/produkte/zugfedern/z-075fi.html) (companies only) |
 | 2 | Extension spring 0.61 x 4.57 x 19.05 mm (wire, outside, free length inside the loops) | Paper bail rollers. Rate 1.01 N/mm, initial tension 1.15 N, up to 30.5 mm long and 12.8 N, loops 3.35 mm wide inside. Hooked in it is 25.7 mm long. Not thicker than 6 mm. [Sodemann](https://www.sodemann-federn.de/produkte/zugfedern) E01800240750S, stainless. Alternatives: Sodemann E01800220750M (softer), [Gutekunst Z-060E-01I](https://www.federnshop.com/de/produkte/zugfedern/z-060e-01i.html) (companies only) |
 | optional: 4 | Rubber foam dampers | Optional; can also be 3D-printed. [AliExpress](https://de.aliexpress.com/item/1005008240903321.html) |
@@ -136,7 +136,8 @@ Read from the curves of the [seller](https://de.aliexpress.com/item/32748229525.
 | 8 mm | 47 gf | - | - |
 
 - Measured on the solenoid of this build: **6.5 ohm**, so 1.85 A and 22 W at 12 V. The column for 18 W applies, also with a warm coil. The seller states both 25 ohm and about 18 W: if yours has 25 ohm (5.8 W), it is too weak.
-- At the start of the 8.5 mm stroke there is **hardly any force**. This is worked on in [issue 31](https://github.com/Smengerl/plotter/issues/31).
+- Fully pulled out there is **hardly any force**. That is why the pen lift only uses the last 6 mm, see the [calculation](docs/design/calculation.md#5-pen-lift).
+- Measure before you print `solenoid_slider`: with the plunger fully pulled in, the middle of its hole has to be 6.5 mm from the body (assumed).
 - Same size, other makers: [Transmotec F0530L](https://transmotec.com/product/F0530L-12V/) has 205 gf at 4 mm and 72 gf at 8 mm with 17 W, but a body of 10 x 15 x 30 mm.
 
 ### Fasteners and small hardware
