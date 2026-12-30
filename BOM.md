@@ -68,7 +68,7 @@ The STL files are already turned into print orientation: load them as they are (
 | `paper_bail_roll_fork.stl` | <img src="print/png/paper_bail_roll_fork.png" width="200"/> | 2 | as loaded | 14 min | 2.0 g |
 | `paper_bail_roll_holder.stl` | <img src="print/png/paper_bail_roll_holder.png" width="200"/> | 2 | as loaded | 29 min | 4.3 g |
 | `shaft_end_flange.stl` | <img src="print/png/shaft_end_flange.png" width="200"/> | 1 | as loaded | 12 min | 0.8 g |
-| `solenoid_slider.stl` | <img src="print/png/solenoid_slider.png" width="200"/> | 1 | as loaded | 16 min | 1.8 g |
+| `solenoid_slider.stl` | <img src="print/png/solenoid_slider.png" width="200"/> | 1 | as loaded | 15 min | 1.8 g |
 | **Total** | | | | **10 h 30 min** | **137 g** |
 
 **Tip:** print the small parts on one plate. Two `flat_steel_flange`, two `paper_bail_roll`, `flat_steel_lever`, `shaft_end_flange`, `solenoid_slider` and `carriage_penholder_connector_screw` take 39 min together instead of about 2 h one by one.
@@ -104,7 +104,7 @@ What limits the lengths is in the [calculation](docs/design/calculation.md#7-len
 
 | Quantity | Part | Notes |
 | ------- | ---- | ----- |
-| 1 | Pull Solenoid 12V TAU-0530 | 10 mm stroke, body 30 x 15 x 13 mm, 2 x M3 thread, plunger 6 mm (seller's drawing). The pen lift uses the last 6 mm of the stroke, where the solenoid is strong. For the force see [below](#solenoid-force). [AliExpress](https://de.aliexpress.com/item/32748229525.html). Alternative with the same body and stroke: [JF-0530B](https://www.otronic.nl/en/solenoid-12v-push-and-pull-300ma-jf-0530b), check the mounting holes, they are M2.5 or M3 depending on the seller |
+| 1 | Pull Solenoid 12V TAU-0530 | 10 mm stroke (8 mm measured), body 30 x 15 x 13 mm, 2 x M3 thread, plunger 6 mm (seller's drawing). The pen lift uses the last 6 mm of the stroke, where the solenoid is strong. For the force see [below](#solenoid-force). [AliExpress](https://de.aliexpress.com/item/32748229525.html). Alternative with the same body and stroke: [JF-0530B](https://www.otronic.nl/en/solenoid-12v-push-and-pull-300ma-jf-0530b), check the mounting holes, they are M2.5 or M3 depending on the seller |
 | 2 | Stepper Motor NEMA 17 | Square body recommended, e.g. McMaster Carr Part No: 6627T64 |
 | 1 | Non-slip heat-shrink tube 18 mm, black, 210 mm long | Grip for the paper on the drive shaft. Shrinks to 11 mm or less, so it sits tight on 12 mm. 13.5 mm outside after shrinking (measured). With another tube measure it before you print the frame plates, see [calculation](docs/design/calculation.md#shaft-and-flat-steels). Cut it longer, shrink it (60 to 105 °C), then trim it to 210 mm: it must not run into the frames. [AliExpress](https://de.aliexpress.com/item/1005008548313778.html), choose 18 mm. Alternative: [Quadrios 23CA218](https://www.rapidonline.com/quadrios-23ca218-heatshrink-1m-black-18mm-non-slip-2-1-shrinkage-06-3447), 18 mm, 2:1, non-slip |
 | 2 | Linear ball Bearing (6mm ID, 12mm OD, 19mm length) | example McMaster Carr Part No: 3766n13 |
@@ -137,7 +137,7 @@ Read from the curves of the [seller](https://de.aliexpress.com/item/32748229525.
 
 - Measured on the solenoid of this build: **6.5 ohm**, so 1.85 A and 22 W at 12 V. The column for 18 W applies, also with a warm coil. The seller states both 25 ohm and about 18 W: if yours has 25 ohm (5.8 W), it is too weak.
 - Fully pulled out there is **hardly any force**. That is why the pen lift only uses the last 6 mm, see the [calculation](docs/design/calculation.md#5-pen-lift).
-- Measure before you print `solenoid_slider`: with the plunger fully pulled in, the middle of its hole has to be 6.5 mm from the body (assumed).
+- Measured from the body to the middle of the hole in the plunger: 17 mm at rest, **9 mm fully pulled in**. `solenoid_slider` is made for that. Check yours before you print the slider.
 - Same size, other makers: [Transmotec F0530L](https://transmotec.com/product/F0530L-12V/) has 205 gf at 4 mm and 72 gf at 8 mm with 17 W, but a body of 10 x 15 x 30 mm.
 
 ### Fasteners and small hardware
