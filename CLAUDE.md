@@ -48,8 +48,9 @@ are rendered too, but not used (see `.gitignore`).
   rear bearing and the tube have to be moved by hand.
 - Flat steels of the paper support: `d198` in `Frame_Vorne` is the distance between the two (32 mm), they stay symmetric to the shaft. The steels are used as bought: no bevel, no other work on them. `d195` is the distance of the
   round pins that hold the guides in the frame plates.
-- `_Solenoid_TAU0530` follows the seller's photos. It is 16.5 mm deep (`d1147`) as in the seller's text, but the seller's drawing says 15 mm: not measured yet. `solenoid_slider` depends on it.
-  How far the plunger reaches into the coil is assumed. The return spring on the plunger does not compress when the slider moves.
+- `_Solenoid_TAU0530` follows the seller's photos. It is 15 mm deep (`d1147`) and 13 mm wide, both measured (the seller's text says 16.5 mm). `solenoid_slider` and the plunger follow `d1147`,
+  but coil, label and cable (`Spule_Etikett_Kabel`), tip, ring and spring (`Spitze_Ring_Rueckholfeder`) and the length of the cap (`d2840` = `d1147` - 2 mm) have to be changed too.
+  Measured from the body to the middle of the hole in the plunger: 17 mm at rest, 9 mm fully pulled in. The return spring on the plunger does not compress when the slider moves.
 - The solenoid is held by two M3x4 (3 mm plate, 1 mm sheet). The M3x6 used before went 1.25 mm into the coil.
 - `shaft_connector_flange` is the alternative to the bought coupling and sits in the same place: it is hidden in all views.
 - The frame rod on the side of the Arduino power jack is 328 mm long and ends in `pcb_holder`, 6 mm before the Arduino board. The other one is 368 mm long and ends in a sleeve of `housing_back`
@@ -83,10 +84,10 @@ are rendered too, but not used (see `.gitignore`).
 - After moving a joint for good, capture the position (`snapshots.add()`), otherwise it jumps back at the next recompute.
 - Paper bail: `Umdrehung 44` turns it, from 31° (lower stop) to -1° (open). It is drawn at 27.4°, where the rollers touch the paper on the shaft. The stops are where the lever hits its window in
   `frame_back`. The forks turn by 15° to both sides (`Umdrehung 109`, `Gabel links dreht`), the rollers turn on their bearings.
-- Pen lift (version 114): drive `Solenoid hebt Schieber`, 0 (off, the slider rests on the solenoid) to 6 mm (plunger fully pulled in). Two motion links turn the lever with the flat steel
+- Pen lift (since version 114): drive `Solenoid hebt Schieber`, 0 (off, the slider rests on the solenoid) to 6 mm (plunger fully pulled in). Two motion links turn the lever with the flat steel
   (`Umdrehung 50`, -3.8° to 18.3°) and the pen holder (`Stifthalter wippt`, 0 to -6.93°, tip 4.4 mm up). Off, the front edge of the flat steel is 0.5 mm below the pen holder. The link lifts the holder
   from the start, really it only moves after 1.1 mm. If one of these parts changes, change section 5 of the calculation and the links.
-- `d1137` in `Solenoid_Hebel` is how far the plunger is out (6 mm). Hole of the slider and plunger follow, but its length (`d1266` = 9 mm + `d1137`), tip, ring and return spring have to be changed too.
+- `d1137` in `Solenoid_Hebel` is how far the plunger is out (6 mm), `d1139` (11.5 mm) how far it stands out when fully pulled in, `d1141` (2.5 mm) hole to end. Hole of the slider and plunger follow, but its length (`d1266` = `d1139` + `d1137`), tip, ring and return spring have to be changed too.
 - `solenoid_slider` pushes the lever with a ridge at x 2.5 mm (`Kappe_mit_Steg`), closer to the shaft than its middle: that gives more lift per millimetre. `Freischnitt_Flachstahl` in `carriage_penholder_base`
   gives room for the tilted flat steel, the plastic there is only 1.1 mm thick.
 - `d2549` (3 mm) is the height of the clamping screw of the pen above the holder. With 2 mm its head was 0.75 mm inside the plastic.

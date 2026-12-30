@@ -172,7 +172,7 @@ bending of the flat steel (15 x 2 mm, 232 mm, carriage in the middle) and 0.3 mm
 | 4 N | steel | 1.41 N | 0.6 mm | 3.9 mm |
 | 4 N | aluminium | 1.41 N | 1.7 mm | 5.0 mm |
 
-**How the parts move** (version 114, checked for collisions at five positions of the stroke, with the carriage in the middle and at both ends):
+**How the parts move** (version 115, checked for collisions at three positions of the stroke, with the carriage in the middle and at both ends):
 
 | Way of the plunger | Flat steel | Tip of the pen |
 | --- | --- | --- |
@@ -199,9 +199,9 @@ when the coil is 65 K warmer (18 W), so cold it should be a little stronger. The
 
 - **The spring has to be weak:** about 1 N, see the next section. With 4 N the solenoid may not lift the pen.
 - Steel or aluminium makes little difference with that spring.
-- **The plunger has to reach its end.** In the design its hole is 6 mm below that position when the slider rests on the solenoid. How far the hole
-  is from the body when the plunger is fully pulled in is assumed (6.5 mm): measure it before you print the slider.
-- The plunger has 10 mm stroke, only 6 mm are used on purpose: further out it has hardly any force.
+- **The plunger has to reach its end.** Measured from the solenoid to the middle of the hole in the plunger: 17 mm at rest, 9 mm fully pulled in.
+  With the slider resting on the solenoid the hole is at 15 mm, so 6 mm are left. If your solenoid differs, change the hole in `solenoid_slider`.
+- The plunger could move 8 mm (the seller says 10 mm). Only 6 mm are used on purpose: further out it has hardly any force.
 
 ## 6. Spring at the pen holder
 

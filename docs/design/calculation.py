@@ -115,6 +115,7 @@ def turn(point, centre, degrees):
 # and lifts the pen holder with its front upper edge.
 GAP = 0.5                  # between flat steel and pen holder, solenoid off
 STROKE = 6.0               # of the plunger, from resting on the solenoid to fully pulled in
+HOLE_OUT, HOLE_IN = 17.0, 9.0  # measured: solenoid to the middle of the hole in the plunger, at rest and fully pulled in
 STEEL, HOLDER, TIP = -12.1 + 61.0j, -24.13 + 60.5j, 10.9 + 35.0j
 EDGE = 7.5 + 1.0j          # upper edge of the flat steel from its axis
 UNDER, SLOPE = 7.99 + 54.75j, -20.0    # lower side of the lever with the flat steel level: point, angle
@@ -440,7 +441,7 @@ bending of the flat steel (15 x 2 mm, {FLAT:.0f} mm, carriage in the middle) and
        [(f"{s} N", m, "{:.2f} N".format(pen_lift(s, m)[0]), "{:.1f} mm".format(pen_lift(s, m)[1]), "{:.1f} mm".format(pen_lift(s, m)[2]))
         for s in (1, 2, 4) for m in MODULUS])}
 
-**How the parts move** (version 114, checked for collisions at five positions of the stroke, with the carriage in the middle and at both ends):
+**How the parts move** (version 115, checked for collisions at three positions of the stroke, with the carriage in the middle and at both ends):
 
 | Way of the plunger | Flat steel | Tip of the pen |
 | --- | --- | --- |
@@ -461,9 +462,9 @@ when the coil is 65 K warmer ({144 / COIL / (1 + 0.0039 * 65):.0f} W), so cold i
 
 - **The spring has to be weak:** about 1 N, see the next section. With 4 N the solenoid may not lift the pen.
 - Steel or aluminium makes little difference with that spring.
-- **The plunger has to reach its end.** In the design its hole is {STROKE:.0f} mm below that position when the slider rests on the solenoid. How far the hole
-  is from the body when the plunger is fully pulled in is assumed (6.5 mm): measure it before you print the slider.
-- The plunger has 10 mm stroke, only {STROKE:.0f} mm are used on purpose: further out it has hardly any force.
+- **The plunger has to reach its end.** Measured from the solenoid to the middle of the hole in the plunger: {HOLE_OUT:.0f} mm at rest, {HOLE_IN:.0f} mm fully pulled in.
+  With the slider resting on the solenoid the hole is at {HOLE_IN + STROKE:.0f} mm, so {STROKE:.0f} mm are left. If your solenoid differs, change the hole in `solenoid_slider`.
+- The plunger could move {HOLE_OUT - HOLE_IN:.0f} mm (the seller says 10 mm). Only {STROKE:.0f} mm are used on purpose: further out it has hardly any force.
 
 ## 6. Spring at the pen holder
 
